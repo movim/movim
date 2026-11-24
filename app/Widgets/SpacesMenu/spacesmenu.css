@@ -65,3 +65,25 @@ ul#spacesmenu_widget li span.primary.locked::before {
     border-radius: 2rem;
     left: 0;
 }
+
+/* Call going on in one of the Space rooms */
+ul#spacesmenu_widget li span.primary[data-call] > a::after {
+    display: block;
+    position: absolute;
+    top: 0;
+    right: -0.25rem;
+    width: 2rem;
+    height: 2rem;
+    line-height: 2rem;
+    border-radius: 1rem;
+    font-family: 'Material Symbols';
+    font-variation-settings: 'FILL' 1;
+    font-size: 1.5rem;
+    text-align: center;
+    content: '\e050';
+    color: white;
+    background-color: rgb(var(--movim-background-main), 0.7);
+    box-shadow: var(--elevation-1);
+    pointer-events: none;
+    backdrop-filter: blur(0.5rem);
+}
