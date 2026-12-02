@@ -55,7 +55,7 @@
                         <i class="material-symbols">search</i>
                     </span>
                     <div>
-                        <input name="uri" placeholder="https://… or xmpp:server.com?;node=key" {if="isset($uri)"}value="{$uri}"{/if} oninput="MovimUtils.addClass('#spacesmenu_discover_add', 'disabled')" onblur="SpacesMenu_ajaxDiscoSpace(this.value)" required/>
+                        <input name="uri" placeholder="https://… or xmpp:server.com?;node=key" {if="isset($uri)"}value="{$uri}"{/if} oninput="MovimUtils.addClass('#spacesmenu_discover_add', 'disabled')" onpaste="SpacesMenu_ajaxDiscoSpace(event.clipboardData.getData('text/plain'))" onblur="SpacesMenu_ajaxDiscoSpace(this.value)" required/>
                         <label for="uri">{$c->__('spacesmenu.invitation_key')}</label>
                     </div>
                 </li>
