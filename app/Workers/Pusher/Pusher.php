@@ -3,12 +3,16 @@
 namespace App\Workers\Pusher;
 
 use App\PushSubscription;
+use Minishlink\WebPush\ContentEncoding;
+use Minishlink\WebPush\MessageSentReport;
 use Minishlink\WebPush\Subscription;
 use Minishlink\WebPush\WebPush;
 
 class Pusher
 {
     private WebPush $webPush;
+
+    private const TTL = 60 * 60 * 24;
 
     public function __construct()
     {
@@ -20,7 +24,12 @@ class Pusher
                 'publicKey' => $keys->publicKey,
                 'privateKey' => $keys->privateKey,
             ],
+        ], defaultOptions: [
+            'TTL' => self::TTL,
+            'urgency' => 'high',
         ]);
+
+        $this->webPush->setReuseVAPIDHeaders(true);
     }
 
     public function send(
@@ -40,14 +49,12 @@ class Pusher
                 ->whereNotNull('activity_at')->get() as $pushSubscription
         ) {
             $this->webPush->queueNotification(
-                Subscription::create([
-                    'endpoint' => $pushSubscription->endpoint,
-                    'contentEncoding' => 'aesgcm',
-                    'keys' => [
-                        'auth' => $pushSubscription->auth,
-                        'p256dh' => $pushSubscription->p256dh,
-                    ],
-                ]),
+                new Subscription(
+                    endpoint: $pushSubscription->endpoint,
+                    publicKey: $pushSubscription->p256dh,
+                    authToken: $pushSubscription->auth,
+                    contentEncoding: ContentEncoding::aes128gcm
+                ),
                 json_encode([
                     'tag' => $tag,
                     'title' => $title,
@@ -61,11 +68,26 @@ class Pusher
         }
 
         foreach ($this->webPush->flush() as $report) {
+            if ($report->isSuccess()) {
+                continue;
+            }
+
             if ($report->isSubscriptionExpired()) {
                 PushSubscription::where('user_id', $userId)
                     ->where('endpoint', $report->getEndpoint())
                     ->delete();
             }
+
+            $this->logFailure($report);
         }
+    }
+
+    private function logFailure(MessageSentReport $report): void
+    {
+        \logError('Push notification failed', [
+            'endpoint' => parse_url($report->getEndpoint(), PHP_URL_HOST),
+            'status' => $report->getResponse()?->getStatusCode(),
+            'reason' => $report->getReason(),
+        ]);
     }
 }
