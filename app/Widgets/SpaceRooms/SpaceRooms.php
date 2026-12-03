@@ -37,7 +37,6 @@ class SpaceRooms extends Base
         $this->registerEvent('presence', 'onMujiOrSFUPresence');
         $this->registerEvent('presence_muji', 'onMujiOrSFUPresence', 'space*');
         $this->registerEvent('presence_sfu', 'onMujiOrSFUPresence', 'space*');
-        $this->registerEvent('presence_muc_muji_leaving', 'onMujiLeaving');
 
         $this->addcss('spacerooms.css');
         $this->addjs('spacerooms.js');
@@ -59,11 +58,6 @@ class SpaceRooms extends Base
     public function onRoomRegistrationRequired(Packet $packet)
     {
         $this->rpc('MovimUtils.addClass', '#space' . cleanupId($packet->content), 'disabled');
-    }
-
-    public function onMujiLeaving(Packet $packet)
-    {
-        $this->rpc('MovimTpl.hidePanel');
     }
 
     public function onMujiOrSFUPresence(Packet $packet)
