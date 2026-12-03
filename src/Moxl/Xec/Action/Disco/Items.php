@@ -12,19 +12,11 @@ class Items extends Action
 {
     protected $_to;
     protected $_save = true;
-    protected $_manual = false;
 
     public function request()
     {
         $this->store();
         $this->iq(Disco::items(), to: $this->_to, type: 'get');
-    }
-
-    public function enableManual()
-    {
-        $this->_manual = true;
-
-        return $this;
     }
 
     public function disableSave()
@@ -37,10 +29,6 @@ class Items extends Action
     public function handle(?\SimpleXMLElement $stanza = null, ?\SimpleXMLElement $parent = null)
     {
         if ($this->_save) {
-            if ($this->_manual) {
-                $this->method('manual');
-            }
-
             $parent = Info::where('server', $this->_to)
                 ->where('node', '')
                 ->first();
@@ -119,10 +107,6 @@ class Items extends Action
 
     public function error(string $errorId, ?string $message = null)
     {
-        if ($this->_manual) {
-            $this->method('manual_error');
-        }
-
         $this->pack($this->_to);
         $this->deliver();
     }

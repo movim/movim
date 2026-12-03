@@ -6,41 +6,12 @@ use App\Info;
 use Movim\Widget\Base;
 use Moxl\Xec\Action\Disco\Items;
 use Moxl\Xec\Action\Disco\Request;
-use Moxl\Xec\Payload\Packet;
 
 class CommunitiesServers extends Base
 {
     public function load()
     {
-        $this->registerEvent('disco_items_manual', 'onDisco', 'explore');
-        $this->registerEvent('disco_items_manual_error', 'onDiscoError', 'explore');
-        $this->registerEvent('disco_items_errorremoteservernotfound', 'onDiscoNotFound', 'explore');
-        $this->registerEvent('disco_request_handle', 'onDiscoInfo', 'explore');
         $this->addjs('communitiesservers.js');
-    }
-
-    public function onDisco(Packet $packet)
-    {
-        $this->toast($this->__('communities.disco'));
-        $this->ajaxHttpGet();
-        $this->rpc('Dialog_ajaxClear');
-    }
-
-    public function onDiscoInfo(Packet $packet)
-    {
-        if ($packet->content->isPubsubService()) {
-            $this->ajaxHttpGet();
-        }
-    }
-
-    public function onDiscoError(Packet $packet)
-    {
-        $this->toast($this->__('communities.disco_error'));
-    }
-
-    public function onDiscoNotFound(Packet $packet)
-    {
-        $this->toast($this->__('page.not_found'));
     }
 
     public function ajaxDiscoverServer()
@@ -49,23 +20,37 @@ class CommunitiesServers extends Base
         $this->dialog($view->draw('_communitiesservers_discover_server'));
     }
 
-    public function ajaxDisco($form)
+    public function ajaxDisco(\stdClass $form)
     {
         $origin = $form->server->value;
 
         if (! validateServer($origin)) {
             $this->toast($this->__('communities.disco_error'));
-
             return;
         }
 
-        $r = $this->xmpp(new Request);
-        $r->setTo($origin)->request();
-
-        $r = $this->xmpp(new Items);
-        $r->enableManual()
+        $this->xmpp(new Request)
             ->setTo($origin)
-            ->request();
+            ->query()
+            ->then(function () {
+                $this->ajaxHttpGet();
+            });
+
+        $this->xmpp(new Items)
+            ->setTo($origin)
+            ->query()
+            ->then(function () {
+                $this->toast($this->__('communities.disco'));
+                $this->ajaxHttpGet();
+                $this->rpc('Dialog_ajaxClear');
+            }, function (string $errorid) {
+                if ($errorid == 'errorRemoteServerNotFound') {
+                    $this->toast($this->__('page.not_found'));
+                    return;
+                }
+
+                $this->toast($this->__('communities.disco_error'));
+            });
     }
 
     public function ajaxHttpGet()

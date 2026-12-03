@@ -20,9 +20,6 @@ class CommunityHeader extends Base
     public function load()
     {
         $this->registerEvent('disco_request_handle', 'onDiscoRequest', 'community');
-        $this->registerEvent('pubsub_subscribe_handle', 'onSubscribed');
-        $this->registerEvent('pubsub_subscribe_errorunsupported', 'onSubscriptionUnsupported');
-        $this->registerEvent('pubsubsubscription_remove_handle', 'onUnsubscribed');
         $this->registerEvent('pubsub_testpostpublish_handle', 'onTestPublish');
         $this->registerEvent('pubsub_testpostpublish_error', 'onTestPublishError');
         $this->registerEvent('pubsub_setconfig_handle', 'onConfigSaved', 'community');
@@ -70,41 +67,15 @@ class CommunityHeader extends Base
         $this->toast($this->__('publish.no_publication'));
     }
 
-    public function onSubscribed(Packet $packet)
-    {
-        [$server, $node] = array_values($packet->content);
-
-        if ($node != Post::MICROBLOG_NODE) {
-            $this->ajaxGetMetadata($server, $node);
-        }
-
-        $this->toast($this->__('communityheader.followed'));
-    }
-
-    public function onSubscriptionUnsupported(Packet $packet)
-    {
-        $this->toast($this->__('communityheader.subscription_unsupported'));
-    }
-
-    public function onUnsubscribed(Packet $packet)
-    {
-        [$server, $node] = array_values($packet->content);
-
-        if ($node != Post::MICROBLOG_NODE) {
-            $this->ajaxGetMetadata($server, $node);
-        }
-
-        $this->toast($this->__('communityheader.unfollowed'));
-    }
-
     public function ajaxGetMetadata(string $server, string $node)
     {
         if (! validateServerNode($server, $node)) {
             return;
         }
 
-        $r = $this->xmpp(new Request);
-        $r->setTo($server)->setNode($node)
+        $this->xmpp(new Request)
+            ->setTo($server)
+            ->setNode($node)
             ->request();
     }
 
@@ -114,15 +85,13 @@ class CommunityHeader extends Base
             return;
         }
 
-        $view = $this->tpl();
-
-        $view->assign('server', $server);
-        $view->assign('node', $node);
-        $view->assign('info', Info::where('server', $server)
-            ->where('node', $node)
-            ->first());
-
-        $this->dialog($view->draw('_communityheader_subscribe'));
+        $this->dialog($this->view('_communityheader_subscribe', [
+            'server' => $server,
+            'node' => $node,
+            'info' => Info::where('server', $server)
+                ->where('node', $node)
+                ->first()
+        ]));
     }
 
     public function ajaxSubscribe(stdClass $form, string $server, string $node)
@@ -131,16 +100,25 @@ class CommunityHeader extends Base
             return;
         }
 
-        $g = $this->xmpp(new Subscribe);
-        $g->setTo($server)
+        $this->xmpp(new Subscribe)
+            ->setTo($server)
             ->setNode($node)
             ->setFrom($this->me->id)
             ->setData(formToArray($form))
-            ->request();
+            ->query()
+            ->then(function () use ($server, $node) {
+                if ($node != Post::MICROBLOG_NODE) {
+                    $this->ajaxGetMetadata($server, $node);
+                }
+
+                $this->toast($this->__('communityheader.followed'));
+            }, function () {
+                $this->toast($this->__('communityheader.subscription_unsupported'));
+            });
 
         if ($form->share->value) {
-            $a = $this->xmpp(new SubscriptionAdd);
-            $a->setServer($server)
+            $this->xmpp(new SubscriptionAdd)
+                ->setServer($server)
                 ->setNode($node)
                 ->setFrom($this->me->id)
                 ->request();
@@ -153,15 +131,13 @@ class CommunityHeader extends Base
             return;
         }
 
-        $view = $this->tpl();
-
-        $view->assign('server', $server);
-        $view->assign('node', $node);
-        $view->assign('info', Info::where('server', $server)
-            ->where('node', $node)
-            ->first());
-
-        $this->dialog($view->draw('_communityheader_unsubscribe'));
+        $this->dialog($this->view('_communityheader_unsubscribe', [
+            'server' => $server,
+            'node' => $node,
+            'info' => Info::where('server', $server)
+                ->where('node', $node)
+                ->first()
+        ]));
     }
 
     public function ajaxUnsubscribe(string $server, string $node)
@@ -176,16 +152,23 @@ class CommunityHeader extends Base
             ->get();
 
         foreach ($subscriptions as $s) {
-            $g = $this->xmpp(new Unsubscribe);
-            $g->setTo($server)
+            $this->xmpp(new Unsubscribe)
+                ->setTo($server)
                 ->setNode($node)
                 ->setSubid($s->subid)
                 ->setFrom($this->me->id)
-                ->request();
+                ->query()
+                ->then(function () use ($server, $node) {
+                    if ($node != Post::MICROBLOG_NODE) {
+                        $this->ajaxGetMetadata($server, $node);
+                    }
+
+                    $this->toast($this->__('communityheader.unfollowed'));
+                });
         }
 
-        $r = $this->xmpp(new SubscriptionRemove);
-        $r->setServer($server)
+        $this->xmpp(new SubscriptionRemove)
+            ->setServer($server)
             ->setNode($node)
             ->setFrom($this->me->id)
             ->request();
@@ -200,8 +183,8 @@ class CommunityHeader extends Base
             return;
         }
 
-        $t = $this->xmpp(new TestPostPublish);
-        $t->setTo($server)
+        $this->xmpp(new TestPostPublish)
+            ->setTo($server)
             ->setNode($node)
             ->request();
     }
@@ -223,8 +206,8 @@ class CommunityHeader extends Base
             ($info->items > 0)
             ? $info->items
             : Post::where('server', $server)
-                ->where('node', $node)
-                ->count()
+            ->where('node', $node)
+            ->count()
             : 0);
         $view->assign('node', $node);
         $view->assign('server', $server);

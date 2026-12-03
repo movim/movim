@@ -15,38 +15,8 @@ class CommunitiesServer extends Base
 {
     public function load()
     {
-        $this->registerEvent('disco_items_handle', 'onDisco');
-        $this->registerEvent('disco_items_error', 'onDiscoError');
-        $this->registerEvent('disco_items_errorremoteservernotfound', 'onRemoteServerNotFound');
-        $this->registerEvent('disco_items_errorremoteservertimeout', 'onRemoteServerNotFound');
         $this->registerEvent('disco_request_handle', 'onDiscoRequest');
-        $this->registerEvent('pubsub_create_handle', 'onCreate');
-
         $this->addjs('communitiesserver.js');
-    }
-
-    public function onCreate(Packet $packet)
-    {
-        $this->toast($this->__('communitiesserver.created'));
-
-        [$server, $node] = array_values($packet->content);
-        $this->ajaxDisco($server);
-        $this->rpc('MovimUtils.reload', $this->route('community', [$server, $node]));
-    }
-
-    public function onRemoteServerNotFound(Packet $packet)
-    {
-        $view = $this->tpl();
-        $view->assign('server', $packet->content);
-
-        $this->rpc('MovimTpl.fill', '#communities_server', $view->draw('_communitiesserver_remoteservernotfound'));
-    }
-
-    public function onDisco(Packet $packet)
-    {
-        $server = $packet->content;
-
-        $this->rpc('MovimTpl.fill', '#communities_server', $this->prepareCommunitiesServer($server));
     }
 
     public function onDiscoRequest(Packet $packet)
@@ -58,17 +28,6 @@ class CommunitiesServer extends Base
         }
     }
 
-    public function onDiscoError(Packet $packet)
-    {
-        $server = $packet->content;
-
-        Info::where('server', $server)->delete();
-
-        $this->rpc('MovimTpl.fill', '#communities_server', $this->prepareCommunitiesServer($server));
-
-        $this->toast($this->__('communitiesserver.disco_error'));
-    }
-
     public function ajaxDisco(string $server)
     {
         if (! validateServer($server)) {
@@ -77,11 +36,20 @@ class CommunitiesServer extends Base
             return;
         }
 
-        $r = $this->xmpp(new Request);
-        $r->setTo($server)->request();
+        $this->xmpp(new Request)
+            ->setTo($server)
+            ->request();
 
-        $r = $this->xmpp(new Items);
-        $r->setTo($server)->request();
+        $this->xmpp(new Items)
+            ->setTo($server)
+            ->query()
+            ->then(function () use ($server) {
+                $this->rpc('MovimTpl.fill', '#communities_server', $this->prepareCommunitiesServer($server));
+            }, function () use ($server) {
+                Info::where('server', $server)->delete();
+                $this->rpc('MovimTpl.fill', '#communities_server', $this->view('_communitiesserver_remoteservernotfound'));
+                $this->toast($this->__('communitiesserver.disco_error'));
+            });
     }
 
     /*
@@ -126,23 +94,26 @@ class CommunitiesServer extends Base
         $validate_name = Validator::stringType()->length(4, 80);
         if (! $validate_name->isValid($form->name->value)) {
             $this->toast($this->__('communitiesserver.name_error'));
-
             return;
         }
 
-        $uri = slugify($form->name->value);
+        $node = slugify($form->name->value);
 
-        if ($uri == '') {
+        if ($node == '') {
             $this->toast($this->__('communitiesserver.name_error'));
-
             return;
         }
 
-        $c = $this->xmpp(new Create);
-        $c->setTo($server)
-            ->setNode($uri)
+        $this->xmpp(new Create)
+            ->setTo($server)
+            ->setNode($node)
             ->setName($form->name->value)
-            ->request();
+            ->query()
+            ->then(function () use ($server, $node) {
+                $this->toast($this->__('communitiesserver.created'));
+                $this->ajaxDisco($server);
+                $this->rpc('MovimUtils.reload', $this->route('community', [$server, $node]));
+            });
     }
 
     public function prepareCommunitiesServer(string $server)

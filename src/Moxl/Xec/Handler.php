@@ -64,7 +64,7 @@ class Handler
                     $action->error($errorid, $message);
                 }
 
-                $action->maybeReject();
+                $action->maybeReject($errorid);
             } elseif (method_exists($action, 'handle')) {
                 // We launch the object handle
                 $action->method('handle');
