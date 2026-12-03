@@ -80,8 +80,8 @@ class Post extends Base
             ->with('tags')
             ->first();
 
-        $gi = $this->xmpp(new GetItem);
-        $gi->setTo($server)
+        $this->xmpp(new GetItem)
+            ->setTo($server)
             ->setNode($node)
             ->setId($nodeid)
             ->request();
@@ -123,8 +123,8 @@ class Post extends Base
             ->where('parent_id', $post->id)
             ->delete();
 
-        $c = $this->xmpp(new CommentsGet);
-        $c->setTo($post->commentserver)
+        $this->xmpp(new CommentsGet)
+            ->setTo($post->commentserver)
             ->setId($post->commentnodeid)
             ->setParentId($post->id)
             ->query()

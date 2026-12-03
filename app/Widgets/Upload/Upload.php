@@ -99,8 +99,8 @@ class Upload extends Base
                 'type' => $file->type,
             ]);
 
-            $r = $this->xmpp(new Request);
-            $r->setTo($uploadService->server)
+            $this->xmpp(new Request)
+                ->setTo($uploadService->server)
                 ->setName($file->name)
                 ->setSize($file->size)
                 ->setType($file->type)
@@ -114,8 +114,8 @@ class Upload extends Base
         $upload = $this->me->session->getUploadService();
 
         if ($upload) {
-            $r = $this->xmpp(new Request);
-            $r->setTo($upload->server)
+            $this->xmpp(new Request)
+                ->setTo($upload->server)
                 ->setName($file->name)
                 ->setSize($file->size)
                 ->setType($file->type)

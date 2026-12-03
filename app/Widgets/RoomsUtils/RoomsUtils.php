@@ -238,8 +238,8 @@ class RoomsUtils extends Base
             return;
         }
 
-        $r = $this->xmpp(new VcardGet);
-        $r->setTo($mucjid)
+        $this->xmpp(new VcardGet)
+            ->setTo($mucjid)
             ->request();
 
         $this->dialog($this->view('_rooms_participant', [
@@ -297,8 +297,8 @@ class RoomsUtils extends Base
         $vcard->photobin->value = $image->toBase();
         $vcard->phototype->value = 'image/jpeg';
 
-        $r = $this->xmpp(new VcardSet);
-        $r->setData($vcard)->setTo($room)->request();
+        $this->xmpp(new VcardSet)
+            ->setData($vcard)->setTo($room)->request();
     }
 
     public function onAvatarSet(Packet $packet)
@@ -333,8 +333,8 @@ class RoomsUtils extends Base
     public function onNoMavPresence(Packet $packet)
     {
         if (in_array($packet->content->mucaffiliation, ['admin', 'owner'])) {
-            $m = $this->xmpp(new GetAffiliations);
-            $m->setTo($packet->content->jid)
+            $this->xmpp(new GetAffiliations)
+                ->setTo($packet->content->jid)
                 ->request();
         }
     }
@@ -350,8 +350,8 @@ class RoomsUtils extends Base
             return;
         }
 
-        $gc = $this->xmpp(new MucGetConfig);
-        $gc->setTo($room)
+        $this->xmpp(new MucGetConfig)
+            ->setTo($room)
             ->request();
     }
 
@@ -366,8 +366,8 @@ class RoomsUtils extends Base
             return;
         }
 
-        $sc = $this->xmpp(new MucSetConfig);
-        $sc->setTo($room)
+        $this->xmpp(new MucSetConfig)
+            ->setTo($room)
             ->setData(formToArray($data))
             ->request();
     }
@@ -405,8 +405,8 @@ class RoomsUtils extends Base
 
     public function onConfigSaved(Packet $packet)
     {
-        $r = $this->xmpp(new DiscoRequest);
-        $r->setTo($packet->content)
+        $this->xmpp(new DiscoRequest)
+            ->setTo($packet->content)
             ->request();
 
         $this->toast($this->__('chatrooms.config_saved'));
@@ -470,16 +470,16 @@ class RoomsUtils extends Base
         $conference->nick = $values['nick'];
         $conference->notify = $values['notify'];
 
-        $b = $this->xmpp(new Set);
-        $b->setConference($conference)
+        $this->xmpp(new Set)
+            ->setConference($conference)
             ->request();
 
         // Disconnect properly
         $nick = $values['nick'] ?? $this->me->username;
         linker($this->sessionId)->session->delete($values['jid'] . '/' . $nick);
 
-        $pu = $this->xmpp(new Unavailable);
-        $pu->setTo($values['jid'])
+        $this->xmpp(new Unavailable)
+            ->setTo($values['jid'])
             ->setResource($nick)
             ->request();
 
@@ -522,8 +522,8 @@ class RoomsUtils extends Base
             return;
         }
 
-        $p = $this->xmpp(new SetSubject);
-        $p->setTo($room)
+        $this->xmpp(new SetSubject)
+            ->setTo($room)
             ->setSubject($form->subject->value)
             ->request();
     }
@@ -588,8 +588,8 @@ class RoomsUtils extends Base
         $this->rpc('MovimTpl.fill', '#rooms_discover_result', '');
 
         if ($room != null && validateJid($room)) {
-            $request = $this->xmpp(new DiscoRequest);
-            $request->setTo($room)
+            $this->xmpp(new DiscoRequest)
+                ->setTo($room)
                 ->request();
         } elseif (! empty($room)) {
             $this->toast($this->__('chatrooms.disco_not_muc'));
@@ -623,9 +623,9 @@ class RoomsUtils extends Base
 
         $view->assign('info', $room
             ? Info::where('server', $room)
-                ->where('node', '')
-                ->whereCategory('conference')
-                ->first()
+            ->where('node', '')
+            ->whereCategory('conference')
+            ->first()
             : null);
         $view->assign('mucservice', Info::where('parent', $this->me->session->host)
             ->whereDoesntHave('identities', function ($query) {
@@ -679,8 +679,8 @@ class RoomsUtils extends Base
         } elseif (trim($form->name->value) == '') {
             $this->toast($this->__('chatrooms.empty_name'));
         } else {
-            $m = $this->xmpp(new Muc);
-            $m->enableCreate()
+            $this->xmpp(new Muc)
+                ->enableCreate()
                 ->noNotify()
                 ->setTo(strtolower($form->jid->value))
                 ->setNickname($form->nick->value ?? $this->me->username)
@@ -694,8 +694,8 @@ class RoomsUtils extends Base
             $this->toast($this->__('chatrooms.bad_id'));
         } else {
             if ($form->type->value == 'groupchat') {
-                $cgc = $this->xmpp(new CreateGroupChat);
-                $cgc->setTo(strtolower($form->jid->value))
+                $this->xmpp(new CreateGroupChat)
+                    ->setTo(strtolower($form->jid->value))
                     ->setName($form->name->value)
                     ->setAutoJoin($form->autojoin->value)
                     ->setPinned($form->pinned->value)
@@ -703,8 +703,8 @@ class RoomsUtils extends Base
                     ->setNotify((int) array_flip(Conference::NOTIFICATIONS)[$form->notify->value])
                     ->request();
             } elseif ($form->type->value == 'channel') {
-                $cgc = $this->xmpp(new CreateChannel);
-                $cgc->setTo(strtolower($form->jid->value))
+                $this->xmpp(new CreateChannel)
+                    ->setTo(strtolower($form->jid->value))
                     ->setName($form->name->value)
                     ->setAutoJoin($form->autojoin->value)
                     ->setPinned($form->pinned->value)
@@ -765,13 +765,13 @@ class RoomsUtils extends Base
             ->where('conference', strtolower($room))
             ->first();
 
-        $d = $this->xmpp(new Delete);
-        $d->setId($room)
+        $this->xmpp(new Delete)
+            ->setId($room)
             ->setVersion($conference->bookmarkversion)
             ->request();
 
-        $unregister = $this->xmpp(new Remove);
-        $unregister->setTo($room)
+        $this->xmpp(new Remove)
+            ->setTo($room)
             ->request();
     }
 
@@ -786,8 +786,8 @@ class RoomsUtils extends Base
 
         if (! empty($form->invite->value)) {
             $id = generateUUID();
-            $i = $this->xmpp(new Invite);
-            $i->setTo($form->to->value)
+            $this->xmpp(new Invite)
+                ->setTo($form->to->value)
                 ->setId($id)
                 ->setInvite($form->invite->value)
                 ->request();
@@ -831,14 +831,14 @@ class RoomsUtils extends Base
             return;
         }
 
-        $i = $this->xmpp(new Invite);
-        $i->setTo($to)
+        $this->xmpp(new Invite)
+            ->setTo($to)
             ->setId(generateUUID())
             ->setInvite($invitedSFU)
             ->request();
 
-        $p = $this->xmpp(new SetAffiliations);
-        $p = $p->setTo($to)
+        $this->xmpp(new SetAffiliations)
+            ->setTo($to)
             ->setAffiliations([$invitedSFU => 'admin'])
             ->request();
     }
@@ -868,8 +868,8 @@ class RoomsUtils extends Base
             return;
         }
 
-        $d = $this->xmpp(new Destroy);
-        $d->setTo($room)
+        $this->xmpp(new Destroy)
+            ->setTo($room)
             ->request();
     }
 
@@ -967,8 +967,8 @@ class RoomsUtils extends Base
         $this->rpc('Rooms.selectGatewayRoom', '');
 
         if (! empty($server)) {
-            $r = $this->xmpp(new Items);
-            $r->setTo($server)
+            $this->xmpp(new Items)
+                ->setTo($server)
                 ->disableSave()
                 ->request();
         }
@@ -1063,8 +1063,8 @@ class RoomsUtils extends Base
             $presence = $conference->presences()->where('mucjid', $mucjid)->first();
 
             if ($presence) {
-                $p = $this->xmpp(new SetRole);
-                $p->setTo($room)
+                $this->xmpp(new SetRole)
+                    ->setTo($room)
                     ->setNick($presence->resource)
                     ->setRole($form->voice->value ? 'participant' : 'visitor')
                     ->request();
@@ -1081,8 +1081,8 @@ class RoomsUtils extends Base
             return;
         }
 
-        $p = $this->xmpp(new SetAffiliations);
-        $p->setTo($room)
+        $this->xmpp(new SetAffiliations)
+            ->setTo($room)
             ->setAffiliations([$form->jid->value => $form->affiliation->value])
             ->request();
     }
@@ -1111,8 +1111,8 @@ class RoomsUtils extends Base
             return;
         }
 
-        $p = $this->xmpp(new SetAffiliations);
-        $p->setTo($room)
+        $this->xmpp(new SetAffiliations)
+            ->setTo($room)
             ->setAffiliations([$jid => 'none'])
             ->request();
     }

@@ -86,8 +86,8 @@ class CommunityConfig extends Base
 
         $image->load('jpeg', directory: IMAGES_DIR);
 
-        $r = $this->xmpp(new AvatarSet);
-        $r->setTo($origin)
+        $this->xmpp(new AvatarSet)
+            ->setTo($origin)
             ->setNode($node)
             ->setUrl(Image::getOrCreate($key, format: 'jpeg', noTime: true, directory: IMAGES_DIR))
             ->setData($image->toBase())
@@ -117,8 +117,8 @@ class CommunityConfig extends Base
             return;
         }
 
-        $r = $this->xmpp(new SetConfig);
-        $r->setTo($origin)
+        $this->xmpp(new SetConfig)
+            ->setTo($origin)
             ->setNode($node)
             ->setData(formToArray($data))
             ->request();

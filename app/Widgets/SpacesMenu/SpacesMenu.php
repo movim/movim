@@ -125,8 +125,8 @@ class SpacesMenu extends Base
 
     public function ajaxGetOwnAffiliation(string $server, string $node)
     {
-        $affiliation = $this->xmpp(new GetAffiliations);
-        $affiliation->setTo($server)
+        $this->xmpp(new GetAffiliations)
+            ->setTo($server)
             ->setNode($node)
             ->asJid($this->me->id)
             ->request();
@@ -134,8 +134,8 @@ class SpacesMenu extends Base
 
     public function ajaxGetRooms(string $server, string $node)
     {
-        $roomsGet = $this->xmpp(new GetRooms);
-        $roomsGet->setTo($server)
+        $this->xmpp(new GetRooms)
+            ->setTo($server)
             ->setNode($node)
             ->request();
     }
@@ -145,8 +145,8 @@ class SpacesMenu extends Base
         $this->toast($this->__('spacesmenu.space_created'));
         $this->ajaxGetSpaceInfo($packet->content['server'], $packet->content['node']);
 
-        $setSubscription = $this->xmpp(new SetSubscription);
-        $setSubscription->setTo($packet->content['server'])
+        $this->xmpp(new SetSubscription)
+            ->setTo($packet->content['server'])
             ->setNode($packet->content['node'])
             ->setJid($this->me->id)
             ->setSubscription('subscribed')
@@ -167,8 +167,8 @@ class SpacesMenu extends Base
 
     public function ajaxAcceptInvitation(string $server, string $node, string $jid)
     {
-        $setSubscription = $this->xmpp(new SetSubscription);
-        $setSubscription->setTo($server)
+        $this->xmpp(new SetSubscription)
+            ->setTo($server)
             ->setNode($node)
             ->setJid($jid)
             ->setSubscription('subscribed')
@@ -177,15 +177,15 @@ class SpacesMenu extends Base
         $subscription = $this->me->subscriptions()->space($server, $node)->first();
 
         if ($subscription) {
-            $setNodeAffiliation = $this->xmpp(new SetAffiliations);
-            $setNodeAffiliation->setTo($server)
+            $this->xmpp(new SetAffiliations)
+                ->setTo($server)
                 ->setNode($node)
                 ->setData([$jid => 'member'])
                 ->request();
 
             foreach ($subscription->spaceRooms as $conference) {
-                $changeAffiliation = $this->xmpp(new MucSetAffiliations);
-                $changeAffiliation->setTo($conference->conference)
+                $this->xmpp(new MucSetAffiliations)
+                    ->setTo($conference->conference)
                     ->setAffiliations([$jid => 'member'])
                     ->request();
             }
@@ -194,8 +194,8 @@ class SpacesMenu extends Base
 
     public function ajaxDenyInvitation(string $server, string $node, string $jid)
     {
-        $setSubscription = $this->xmpp(new SetSubscription);
-        $setSubscription->setTo($server)
+        $this->xmpp(new SetSubscription)
+            ->setTo($server)
             ->setNode($node)
             ->setJid($jid)
             ->setSubscription('none')
@@ -213,8 +213,8 @@ class SpacesMenu extends Base
 
     public function ajaxJoin(string $server, string $node)
     {
-        $subscribe = $this->xmpp(new Subscribe);
-        $subscribe->setTo($server)
+        $this->xmpp(new Subscribe)
+            ->setTo($server)
             ->setNode($node)
             ->setFrom($this->me->id)
             ->query()
@@ -229,8 +229,8 @@ class SpacesMenu extends Base
         $subscription = $this->me->subscriptions()->space($server, $node)->first();
 
         if ($subscription) {
-            $subscribe = $this->xmpp(new Unsubscribe);
-            $subscribe->setTo($server)
+            $this->xmpp(new Unsubscribe)
+                ->setTo($server)
                 ->setNode($node)
                 ->setFrom($this->me->id)
                 ->setSubid($subscription->subid)
@@ -243,8 +243,8 @@ class SpacesMenu extends Base
 
     public function ajaxAddSubscription(string $server, string $node)
     {
-        $sa = $this->xmpp(new Add);
-        $sa->setServer($server)
+        $this->xmpp(new Add)
+            ->setServer($server)
             ->setNode($node)
             ->setFrom($this->me->id)
             ->setPEPNode(Subscription::SPACE_NODE)
@@ -253,8 +253,8 @@ class SpacesMenu extends Base
 
     public function ajaxRemoveSubscription(string $server, string $node)
     {
-        $sa = $this->xmpp(new Remove);
-        $sa->setServer($server)
+        $this->xmpp(new Remove)
+            ->setServer($server)
             ->setNode($node)
             ->setFrom($this->me->id)
             ->setPEPNode(Subscription::SPACE_NODE)
@@ -263,8 +263,8 @@ class SpacesMenu extends Base
 
     public function ajaxGetSpaceInfo(string $server, string $node)
     {
-        $request = $this->xmpp(new Request);
-        $request->setTo($server)
+        $this->xmpp(new Request)
+            ->setTo($server)
             ->setNode($node)
             ->query()
             ->then(function () use ($server, $node) {
@@ -350,8 +350,8 @@ class SpacesMenu extends Base
             return;
         }
 
-        $spaceCreate = $this->xmpp(new Create);
-        $spaceCreate->setTo($this->me->session->getSpacesService()->server)
+        $this->xmpp(new Create)
+            ->setTo($this->me->session->getSpacesService()->server)
             ->setNode(generateKey(8))
             ->setTitle($form->title->value)
             ->request();

@@ -56,8 +56,8 @@ class Vcard4 extends Base
 
     public function ajaxGetVcard()
     {
-        $r = $this->xmpp(new Get);
-        $r->setTo($this->me->id)
+        $this->xmpp(new Get)
+            ->setTo($this->me->id)
             ->request();
     }
 
@@ -69,8 +69,8 @@ class Vcard4 extends Base
 
         if (Validator::stringType()->notEmpty()->isValid($vcard->name->value)) {
             $contact->name = $vcard->name->value;
-            $n = $this->xmpp(new Nickname);
-            $n->setNickname($contact->name)
+            $this->xmpp(new Nickname)
+                ->setNickname($contact->name)
                 ->request();
         }
 
@@ -98,8 +98,7 @@ class Vcard4 extends Base
 
         $contact->id = $this->me->id;
 
-        $setVcard = $this->xmpp(new Set);
-        $setVcard->setData($contact)->request();
+        $this->xmpp(new Set)->setData($contact)->request();
     }
 
     public function display()

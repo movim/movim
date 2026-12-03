@@ -1432,8 +1432,8 @@ class Chat extends Base
 
         // Inlines
         $message->body = $message->getInlinedBodyAttribute(alt: false, triggerRequest: function ($message, $hash, $algorythm) {
-            $r = $this->xmpp(new Request);
-            $r->setTo($message->jidfrom)
+            $this->xmpp(new Request)
+                ->setTo($message->jidfrom)
                 ->setResource($message->resource)
                 ->setHash($hash)
                 ->setAlgorythm($algorythm)
@@ -1448,8 +1448,8 @@ class Chat extends Base
                 ! $stickerImage
                 && $message->jidfrom != $message->session
             ) {
-                $r = $this->xmpp(new Request);
-                $r->setTo($message->jidfrom)
+                $this->xmpp(new Request)
+                    ->setTo($message->jidfrom)
                     ->setResource($message->resource)
                     ->setHash($message->sticker_cid_hash)
                     ->setAlgorythm($message->sticker_cid_algorythm)

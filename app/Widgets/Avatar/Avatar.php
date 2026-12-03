@@ -52,31 +52,28 @@ class Avatar extends Base
 
     public function prepareForm()
     {
-        $avatarform = $this->tpl();
-        $avatarform->assign('me', Contact::firstOrNew(['id' => $this->me->id]));
-
-        return $avatarform->draw('_avatar');
+        $this->dialog($this->view('_avatar', [
+            'me' => Contact::firstOrNew(['id' => $this->me->id])
+        ]));
     }
 
     public function ajaxGetForm()
     {
-        $view = $this->tpl();
-        $view->assign('me', Contact::firstOrNew(['id' => $this->me->id]));
-        $this->dialog($view->draw('_avatar_form'));
+        $this->dialog($this->view('_avatar_form', [
+            'me' => Contact::firstOrNew(['id' => $this->me->id])
+        ]));
     }
 
     public function ajaxGetBannerForm()
     {
-        $view = $this->tpl();
-        $view->assign('me', Contact::firstOrNew(['id' => $this->me->id]));
-        $this->dialog($view->draw('_avatar_banner_form'));
+        $this->dialog($this->view('_avatar_banner_form', [
+            'me' => Contact::firstOrNew(['id' => $this->me->id])
+        ]));
     }
 
     public function ajaxGetAvatar()
     {
-        $r = $this->xmpp(new Get);
-        $r->setTo($this->me->id)
-            ->request();
+        $this->xmpp(new Get)->setTo($this->me->id)->request();
     }
 
     public function ajaxHttpGetCurrent()
@@ -90,8 +87,7 @@ class Avatar extends Base
             return;
         }
 
-        $r = $this->xmpp(new Set);
-        $r->setData($avatar->photobin->value)->request();
+        $this->xmpp(new Set)->setData($avatar->photobin->value)->request();
     }
 
     public function ajaxBannerSubmit($banner)
@@ -110,8 +106,8 @@ class Avatar extends Base
         // Reload
         $image->load('jpeg', directory: IMAGES_DIR);
 
-        $r = $this->xmpp(new Set);
-        $r->setNode('urn:xmpp:movim-banner:0')
+        $this->xmpp(new Set)
+            ->setNode('urn:xmpp:movim-banner:0')
             ->setUrl(Image::getOrCreate($key, format: 'jpeg', noTime: true, directory: IMAGES_DIR))
             ->setWidthMetadata(1280)
             ->setHeightMetadata(320)

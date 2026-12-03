@@ -80,8 +80,8 @@ class RoomsExplore extends Base
         if ($configuration->restrictsuggestions) {
             $this->searchLocally($keyword);
         } else {
-            $s = $this->xmpp(new Search);
-            $s->setKeyword($keyword)
+            $this->xmpp(new Search)
+                ->setKeyword($keyword)
                 ->request();
         }
     }

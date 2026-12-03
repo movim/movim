@@ -164,8 +164,8 @@ class CommunityAffiliations extends Base
             return;
         }
 
-        $r = $this->xmpp(new GetAffiliations);
-        $r->setTo($server)->setNode($node)
+        $this->xmpp(new GetAffiliations)
+            ->setTo($server)->setNode($node)
             ->request();
     }
 
@@ -175,8 +175,8 @@ class CommunityAffiliations extends Base
             return;
         }
 
-        $r = $this->xmpp(new GetSubscriptions);
-        $r->setTo($server)
+        $this->xmpp(new GetSubscriptions)
+            ->setTo($server)
             ->setNode($node)
             ->setNotify($notify)
             ->request();
@@ -188,12 +188,11 @@ class CommunityAffiliations extends Base
             return;
         }
 
-        $view = $this->tpl();
-        $view->assign('server', $server);
-        $view->assign('node', $node);
-        $view->assign('clean', $clean);
-
-        $this->dialog($view->draw('_communityaffiliations_delete'));
+        $this->dialog($this->view('_communityaffiliations_delete', [
+            'server' => $server,
+            'node' => $node,
+            'clean' => $clean,
+        ]));
     }
 
     public function ajaxDeleteConfirm(string $server, string $node)
@@ -204,19 +203,18 @@ class CommunityAffiliations extends Base
 
         (new CommunityHeader($this->me, sessionId: $this->sessionId))->ajaxUnsubscribe($server, $node);
 
-        $d = $this->xmpp(new Delete);
-        $d->setTo($server)
+        $this->xmpp(new Delete)
+            ->setTo($server)
             ->setNode($node)
             ->request();
     }
 
     public function ajaxAffiliations(string $server, string $node)
     {
-        $view = $this->tpl();
-        $view->assign('server', $server);
-        $view->assign('node', $node);
-
-        $this->dialog($view->draw('_communityaffiliations_config'));
+        $this->dialog($this->view('_communityaffiliations_config', [
+            'server' => $server,
+            'node' => $node
+        ]));
 
         $this->ajaxGetAffiliations($server, $node);
     }
@@ -233,8 +231,8 @@ class CommunityAffiliations extends Base
             Validator::in($caps ? array_keys($caps->getPubsubRoles()) : [])->isValid($form->role->value)
             && Validator::stringType()->length(2, 100)->isValid($form->jid->value)
         ) {
-            $sa = $this->xmpp(new SetAffiliations);
-            $sa->setTo($server)
+            $this->xmpp(new SetAffiliations)
+                ->setTo($server)
                 ->setNode($node)
                 ->setData([$form->jid->value => $form->role->value])
                 ->request();
@@ -243,8 +241,6 @@ class CommunityAffiliations extends Base
 
     public function preparePublicSubscriptionsList($subscriptions)
     {
-        $view = $this->tpl();
-
         $sortedSubscriptions = collect();
 
         if ($this->me && $this->me->session) {
@@ -263,8 +259,8 @@ class CommunityAffiliations extends Base
             $sortedSubscriptions = $subscriptions;
         }
 
-        $view->assign('subscriptions', $sortedSubscriptions);
-
-        return $view->draw('_communityaffiliations_public_subscriptions_list');
+        return $this->view('_communityaffiliations_public_subscriptions_list', [
+            'subscriptions' => $sortedSubscriptions
+        ]);
     }
 }

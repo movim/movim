@@ -37,15 +37,12 @@ class Presence extends Base
 
     public function onSessionUp()
     {
-        $p = $this->xmpp(new Chat);
-        $p->request();
+        $this->xmpp(new Chat)->request();
     }
 
     public function onSessionDown()
     {
-        $p = $this->xmpp(new Away);
-        $p->setLast(Session::DOWN_TIMER)
-            ->request();
+        $this->xmpp(new Away)->setLast(Session::DOWN_TIMER)->request();
     }
 
     public function onMyPresence(Packet $packet)
@@ -59,21 +56,18 @@ class Presence extends Base
 
         if ($this->me->session->type == 'bind1') {
             // http://xmpp.org/extensions/xep-0280.html
-            $c = $this->xmpp(new Carbons\Enable);
-            $c->request();
+            $this->xmpp(new Carbons\Enable)->request();
         }
 
         // We refresh the roster
-        $r = $this->xmpp(new GetList);
-        $r->request();
+        $this->xmpp(new GetList)->request();
 
         // We refresh the blocklist
-        $blocked = $this->xmpp(new Request);
-        $blocked->request();
+        $this->xmpp(new Request)->request();
 
         // We refresh the server version
-        $version = $this->xmpp(new VersionGet);
-        $version->setTo($this->me->session->host)
+        $this->xmpp(new VersionGet)
+            ->setTo($this->me->session->host)
             ->request();
 
         // We refresh the messages
@@ -119,20 +113,20 @@ class Presence extends Base
     public function ajaxPubsubSubscriptionsGet()
     {
         // Spaces Subscritions
-        $ps = $this->xmpp(new GetPubsubSubscriptions);
-        $ps->setTo($this->me->id)
+        $this->xmpp(new GetPubsubSubscriptions)
+            ->setTo($this->me->id)
             ->setPEPNode(Subscription::SPACE_NODE)
             ->request();
 
         // Private Subscritions
-        $ps = $this->xmpp(new GetPubsubSubscriptions);
-        $ps->setTo($this->me->id)
+        $this->xmpp(new GetPubsubSubscriptions)
+            ->setTo($this->me->id)
             ->setPEPNode(Subscription::PRIVATE_NODE)
             ->request();
 
         // Public Subscritions
-        $ps = $this->xmpp(new GetPubsubSubscriptions);
-        $ps->setTo($this->me->id)
+        $this->xmpp(new GetPubsubSubscriptions)
+            ->setTo($this->me->id)
             ->setPEPNode(Subscription::PUBLIC_NODE)
             ->request();
     }
@@ -140,45 +134,45 @@ class Presence extends Base
     // We get the server capabilities
     public function ajaxServerCapsGet()
     {
-        $c = $this->xmpp(new \Moxl\Xec\Action\Disco\Request);
-        $c->setTo($this->me->session->host)
+        $this->xmpp(new \Moxl\Xec\Action\Disco\Request)
+            ->setTo($this->me->session->host)
             ->request();
 
-        $c = $this->xmpp(new \Moxl\Xec\Action\Disco\Request);
-        $c->setTo($this->me->id)
+        $this->xmpp(new \Moxl\Xec\Action\Disco\Request)
+            ->setTo($this->me->id)
             ->request();
     }
 
     // We discover the server services
     public function ajaxServerDisco()
     {
-        $c = $this->xmpp(new Items);
-        $c->setTo($this->me->session->host)
+        $this->xmpp(new Items)
+            ->setTo($this->me->session->host)
             ->request();
     }
 
     // We refresh the profile
     public function ajaxProfileRefresh()
     {
-        $a = $this->xmpp(new Get);
-        $a->setTo($this->me->id)
+        $this->xmpp(new Get)
+            ->setTo($this->me->id)
             ->request();
 
-        $v = $this->xmpp(new \Moxl\Xec\Action\Vcard4\Get);
-        $v->setTo($this->me->id)
+        $this->xmpp(new \Moxl\Xec\Action\Vcard4\Get)
+            ->setTo($this->me->id)
             ->request();
     }
 
     // We refresh the bookmarks
     public function ajaxBookmarksGet()
     {
-        $b = $this->xmpp(new \Moxl\Xec\Action\Bookmark2\Get);
-        $b->setTo($this->me->id)
+        $this->xmpp(new \Moxl\Xec\Action\Bookmark2\Get)
+            ->setTo($this->me->id)
             ->request();
 
         // Also get the old Bookmarks
-        $b = $this->xmpp(new \Moxl\Xec\Action\Bookmark2\Get);
-        $b->setTo($this->me->id)
+        $this->xmpp(new \Moxl\Xec\Action\Bookmark2\Get)
+            ->setTo($this->me->id)
             ->setVersion('0')
             ->request();
     }
@@ -186,8 +180,8 @@ class Presence extends Base
     // We refresh our personnal feed
     public function ajaxFeedRefresh()
     {
-        $r = $this->xmpp(new GetItemsId);
-        $r->setTo($this->me->id)
+        $this->xmpp(new GetItemsId)
+            ->setTo($this->me->id)
             ->setNode(Post::MICROBLOG_NODE)
             ->request();
     }
@@ -195,8 +189,8 @@ class Presence extends Base
     // We refresh the blog followers
     public function ajaxGetFollowers()
     {
-        $gs = $this->xmpp(new GetSubscriptions);
-        $gs->setTo($this->me->id)
+        $this->xmpp(new GetSubscriptions)
+            ->setTo($this->me->id)
             ->setNode(Post::MICROBLOG_NODE)
             ->setNotify(false)
             ->request();

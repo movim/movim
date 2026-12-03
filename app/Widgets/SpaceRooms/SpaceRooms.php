@@ -241,8 +241,8 @@ class SpaceRooms extends Base
         $id = generateUUID() . '@' . $this->me->session->getChatroomsServices()->first()->server;
 
         // Send the presence
-        $m = $this->xmpp(new Muc);
-        $m->noNotify()
+        $this->xmpp(new Muc)
+            ->noNotify()
             ->setTo($id)
             ->setNickname($this->me->username)
             ->request();
@@ -260,8 +260,8 @@ class SpaceRooms extends Base
         }
 
         // Configure the MUC
-        $cgc = $this->xmpp(new CreateGroupChat);
-        $cgc->setTo($id)
+        $this->xmpp(new CreateGroupChat)
+            ->setTo($id)
             ->setName($form->name->value)
             ->setNick($this->me->username)
             ->setNotify(false)
@@ -288,8 +288,8 @@ class SpaceRooms extends Base
             $conference->directory_id = $directory->id;
         }
 
-        $b = $this->xmpp(new SetRoom);
-        $b->setConference($conference)
+        $this->xmpp(new SetRoom)
+            ->setConference($conference)
             ->request();
 
         // Map all the affiliations from Pubsub to MUC
@@ -298,8 +298,8 @@ class SpaceRooms extends Base
             ->pluck('affiliation', 'jid')
             ->toArray();
 
-        $changeAffiliation = $this->xmpp(new SetAffiliations);
-        $changeAffiliation->setTo($id)
+        $this->xmpp(new SetAffiliations)
+            ->setTo($id)
             ->setAffiliations($affiliations)
             ->request();
     }
@@ -357,17 +357,17 @@ class SpaceRooms extends Base
                 };
             }
 
-            $sc = $this->xmpp(new SetConfig);
-            $sc->setTo($form->conference->value)
+            $this->xmpp(new SetConfig)
+                ->setTo($form->conference->value)
                 ->setData($config)
                 ->request();
 
-            $b = $this->xmpp(new SetRoom);
-            $b->setConference($conference)
+            $this->xmpp(new SetRoom)
+                ->setConference($conference)
                 ->request();
 
-            $p = $this->xmpp(new SetSubject);
-            $p->setTo($form->conference->value)
+            $this->xmpp(new SetSubject)
+                ->setTo($form->conference->value)
                 ->setSubject($form->subject->value)
                 ->request();
         }
@@ -390,8 +390,8 @@ class SpaceRooms extends Base
                 $conference->directory_id = $directoryId;
             }
 
-            $b = $this->xmpp(new SetRoom);
-            $b->setConference($conference)
+            $this->xmpp(new SetRoom)
+                ->setConference($conference)
                 ->request();
         }
     }
@@ -411,12 +411,12 @@ class SpaceRooms extends Base
 
     public function ajaxDestroy(string $server, string $node, string $id)
     {
-        $destroy = $this->xmpp(new Destroy);
-        $destroy->setTo($id)
+        $this->xmpp(new Destroy)
+            ->setTo($id)
             ->request();
 
-        $roomDelete = $this->xmpp(new DeleteRoom);
-        $roomDelete->setTo($server)
+        $this->xmpp(new DeleteRoom)
+            ->setTo($server)
             ->setNode($node)
             ->setId($id)
             ->request();
@@ -454,8 +454,8 @@ class SpaceRooms extends Base
 
         $directories->put(generateUUID(), $form->title->value);
 
-        $setDirectories = $this->xmpp(new SetDirectories);
-        $setDirectories->setTo($form->server->value)
+        $this->xmpp(new SetDirectories)
+            ->setTo($form->server->value)
             ->setNode($form->node->value)
             ->setDirectories($directories)
             ->request();
@@ -492,8 +492,8 @@ class SpaceRooms extends Base
         if ($directories->has($form->directory_id->value)) {
             $directories->put($form->directory_id->value, $form->title->value);
 
-            $setDirectories = $this->xmpp(new SetDirectories);
-            $setDirectories->setTo($form->server->value)
+            $this->xmpp(new SetDirectories)
+                ->setTo($form->server->value)
                 ->setNode($form->node->value)
                 ->setDirectories($directories)
                 ->request();
@@ -534,15 +534,15 @@ class SpaceRooms extends Base
                 foreach ($directory->conferences as $conference) {
                     $conference->directory_id = null;
 
-                    $b = $this->xmpp(new SetRoom);
-                    $b->setConference($conference)
+                    $this->xmpp(new SetRoom)
+                        ->setConference($conference)
                         ->request();
                 }
 
                 $directories = $directories->whereNotIn('id', [$form->directory_id->value]);
 
-                $setDirectories = $this->xmpp(new SetDirectories);
-                $setDirectories->setTo($form->server->value)
+                $this->xmpp(new SetDirectories)
+                    ->setTo($form->server->value)
                     ->setNode($form->node->value)
                     ->setDirectories($directories->pluck('title', 'id'))
                     ->request();
@@ -562,8 +562,8 @@ class SpaceRooms extends Base
                 return array_search($key, $ids);
             });
 
-            $setDirectories = $this->xmpp(new SetDirectories);
-            $setDirectories->setTo($server)
+            $this->xmpp(new SetDirectories)
+                ->setTo($server)
                 ->setNode($node)
                 ->setDirectories($directories)
                 ->request();

@@ -77,8 +77,8 @@ class ContactHeader extends Base
 
     public function ajaxEditSubmit($form)
     {
-        $rd = $this->xmpp(new UpdateItem);
-        $rd->setTo($form->jid->value)
+        $this->xmpp(new UpdateItem)
+            ->setTo($form->jid->value)
             ->setName($form->alias->value)
             ->setGroup($form->group->value)
             ->request();
@@ -102,8 +102,8 @@ class ContactHeader extends Base
             return;
         }
 
-        $g = $this->xmpp(new Subscribe);
-        $g->setTo($jid)
+        $this->xmpp(new Subscribe)
+            ->setTo($jid)
             ->setNode(Post::MICROBLOG_NODE)
             ->setFrom($this->me->id)
             ->request();
@@ -115,8 +115,8 @@ class ContactHeader extends Base
             return;
         }
 
-        $g = $this->xmpp(new Unsubscribe);
-        $g->setTo($jid)
+        $this->xmpp(new Unsubscribe)
+            ->setTo($jid)
             ->setNode(Post::MICROBLOG_NODE)
             ->setFrom($this->me->id)
             ->request();
@@ -124,8 +124,8 @@ class ContactHeader extends Base
 
     public function ajaxGetMetadata(string $jid)
     {
-        $r = $this->xmpp(new Request);
-        $r->setTo($jid)
+        $this->xmpp(new Request)
+            ->setTo($jid)
             ->setNode(Post::MICROBLOG_NODE)
             ->request();
     }

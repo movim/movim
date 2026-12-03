@@ -38,8 +38,8 @@ class Blocked extends Base
 
     public function ajaxUnblock(string $jid)
     {
-        $unblock = $this->xmpp(new Unblock);
-        $unblock->setJid($jid);
-        $unblock->request();
+        $this->xmpp(new Unblock)
+            ->setJid($jid)
+            ->request();
     }
 }

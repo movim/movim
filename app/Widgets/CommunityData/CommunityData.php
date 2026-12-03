@@ -37,8 +37,8 @@ class CommunityData extends Base
 
     public function ajaxGetAvatar($origin, $node)
     {
-        $g = $this->xmpp(new GetItem);
-        $g->setTo($origin)
+        $this->xmpp(new GetItem)
+            ->setTo($origin)
             ->setNode($node)
             ->setId(Avatar::NODE_METADATA)
             ->request();

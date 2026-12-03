@@ -90,8 +90,7 @@ class Register extends Base
     {
         linker($this->sessionId)->writeXMPP(Stream::init($host));
 
-        $g = $this->xmpp(new Get);
-        $g->setTo($host)->request();
+        $this->xmpp(new Get)->setTo($host)->request();
     }
 
     public function ajaxRegister($form)
@@ -105,8 +104,8 @@ class Register extends Base
             return;
         }
 
-        $s = $this->xmpp(new Set);
-        $s->setData(formToArray($form))
+        $this->xmpp(new Set)
+            ->setData(formToArray($form))
             ->request();
     }
 

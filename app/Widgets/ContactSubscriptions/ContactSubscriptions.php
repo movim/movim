@@ -40,8 +40,7 @@ class ContactSubscriptions extends Base
             return;
         }
 
-        $ps = $this->xmpp(new GetPubsubSubscriptions);
-        $ps->setTo($jid)->request();
+        $this->xmpp(new GetPubsubSubscriptions)->setTo($jid)->request();
     }
 
     public function display()

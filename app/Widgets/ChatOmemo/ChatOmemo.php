@@ -73,10 +73,7 @@ class ChatOmemo extends Base
 
     public function ajaxGetBundle(string $jid, string $bundleId)
     {
-        $gb = $this->xmpp(new GetBundle);
-        $gb->setTo($jid)
-            ->setId($bundleId)
-            ->request();
+        $this->xmpp(new GetBundle)->setTo($jid)->setId($bundleId)->request();
     }
 
     /**
@@ -84,9 +81,7 @@ class ChatOmemo extends Base
      */
     public function ajaxCleanDevicesList(array $devicesIds)
     {
-        $cdl = $this->xmpp(new CleanDevicesList);
-        $cdl->setCurrentList($devicesIds)
-            ->request();
+        $this->xmpp(new CleanDevicesList)->setCurrentList($devicesIds)->request();
     }
 
     public function ajaxEnableContactState()
@@ -118,9 +113,7 @@ class ChatOmemo extends Base
     {
         $this->toast($this->__('omemo.resolving_devices'));
 
-        $gdl = $this->xmpp(new GetDevicesList);
-        $gdl->setTo($to)
-            ->request();
+        $this->xmpp(new GetDevicesList)->setTo($to)->request();
     }
 
     public function ajaxAnnounceBundle($bundle, array $devicesIds)
@@ -134,16 +127,16 @@ class ChatOmemo extends Base
             array_push($preKeys, (string) $preKey->key);
         }
 
-        $ab = $this->xmpp(new AnnounceBundle);
-        $ab->setId($bundle->deviceId)
+        $this->xmpp(new AnnounceBundle)
+            ->setId($bundle->deviceId)
             ->setSignedPreKeyPublic($bundle->signedPreKey->publicKey)
             ->setSignedPreKeySignature($bundle->signedPreKey->signature)
             ->setIdentityKey($bundle->identityKey)
             ->setPreKeys($preKeys)
             ->request();
 
-        $sdl = $this->xmpp(new SetDevicesList);
-        $sdl->setList($devicesIds)
+        $this->xmpp(new SetDevicesList)
+            ->setList($devicesIds)
             ->request();
     }
 }

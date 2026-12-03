@@ -52,8 +52,8 @@ class Stickers extends Base
         }
 
         if ($imagePath && file_exists($imagePath)) {
-            $a = $this->xmpp(new Answer);
-            $a->setTo($to)
+            $this->xmpp(new Answer)
+                ->setTo($to)
                 ->setId($id)
                 ->setCid($cid)
                 ->setType('image/png')

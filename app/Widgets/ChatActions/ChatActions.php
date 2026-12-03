@@ -51,9 +51,7 @@ class ChatActions extends Base
      */
     public function ajaxBlock(string $jid)
     {
-        $block = $this->xmpp(new Block);
-        $block->setJid($jid);
-        $block->request();
+        $this->xmpp(new Block)->setJid($jid)->request();
     }
 
     /**
@@ -61,9 +59,7 @@ class ChatActions extends Base
      */
     public function ajaxUnblock(string $jid)
     {
-        $unblock = $this->xmpp(new Unblock);
-        $unblock->setJid($jid);
-        $unblock->request();
+        $this->xmpp(new Unblock)->setJid($jid)->request();
     }
 
     /**
@@ -206,8 +202,8 @@ class ChatActions extends Base
         if ($retract && ($retract->stanzaid || $retract->originid)) {
             $this->rpc('Dialog.clear');
 
-            $r = $this->xmpp(new Retract);
-            $r->setTo($retract->isMuc() ? $retract->jidfrom : $retract->jidto)
+            $this->xmpp(new Retract)
+                ->setTo($retract->isMuc() ? $retract->jidfrom : $retract->jidto)
                 ->setType($retract->type)
                 ->setId($retract->stanzaid ?? $retract->originid)
                 ->request();
@@ -240,8 +236,8 @@ class ChatActions extends Base
         if ($retract && $retract->stanzaid) {
             $this->rpc('Dialog.clear');
 
-            $r = $this->xmpp(new Moderate);
-            $r->setTo($retract->jidfrom)
+            $this->xmpp(new Moderate)
+                ->setTo($retract->jidfrom)
                 ->setStanzaid($retract->stanzaid)
                 ->request();
         }

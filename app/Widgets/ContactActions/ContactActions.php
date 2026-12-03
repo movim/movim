@@ -148,16 +148,16 @@ class ContactActions extends Base
 
     public function ajaxBlock(string $jid)
     {
-        $block = $this->xmpp(new Block);
-        $block->setJid($jid);
-        $block->request();
+        $this->xmpp(new Block)
+            ->setJid($jid)
+            ->request();
     }
 
     public function ajaxUnblock(string $jid)
     {
-        $block = $this->xmpp(new Unblock);
-        $block->setJid($jid);
-        $block->request();
+        $this->xmpp(new Unblock)
+            ->setJid($jid)
+            ->request();
     }
 
     public function ajaxHttpGetPictures($jid, $page = 0)

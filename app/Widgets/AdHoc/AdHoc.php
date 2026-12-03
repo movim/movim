@@ -138,22 +138,21 @@ class AdHoc extends Base
             $jid = linker($this->me->session->id)->session->get('host');
         }
 
-        $g = $this->xmpp(new Get);
-        $g->setTo($jid)->request();
+        $this->xmpp(new Get)->setTo($jid)->request();
     }
 
     public function ajaxCommand(string $jid, string $node)
     {
-        $c = $this->xmpp(new Command);
-        $c->setTo($jid)
+        $this->xmpp(new Command)
+            ->setTo($jid)
             ->setNode($node)
             ->request();
     }
 
     public function ajaxSubmit(string $jid, string $node, $data, string $sessionid, string $action)
     {
-        $s = $this->xmpp(new Submit);
-        $s->setTo($jid)
+        $this->xmpp(new Submit)
+            ->setTo($jid)
             ->setNode($node)
             ->setData(formToArray($data))
             ->setSessionid($sessionid)

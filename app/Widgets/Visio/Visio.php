@@ -178,8 +178,8 @@ class Visio extends Base
 
         Wrapper::getInstance()->iterate('jingle_message', (new Packet)->pack($message), user: $this->me, sessionId: $this->sessionId);
 
-        $ringing = $this->xmpp(new MessageRinging);
-        $ringing->setTo($packet->from)
+        $this->xmpp(new MessageRinging)
+            ->setTo($packet->from)
             ->setId($packet->content['id'])
             ->request();
 
@@ -432,8 +432,8 @@ class Visio extends Base
 
         $this->currentCall()->start($to, $id);
 
-        $p = $this->xmpp(new MessagePropose);
-        $p->setTo(bareJid($to))
+        $this->xmpp(new MessagePropose)
+            ->setTo(bareJid($to))
             ->setId($id)
             ->setWithVideo($withVideo)
             ->request();
@@ -471,8 +471,8 @@ class Visio extends Base
 
         $this->rpc('Notif.incomingCallAnswer');
 
-        $p = $this->xmpp(new MessageProceed);
-        $p->setTo($to)
+        $this->xmpp(new MessageProceed)
+            ->setTo($to)
             ->setId($id)
             ->request();
     }
@@ -483,16 +483,16 @@ class Visio extends Base
 
         $this->rpc('Notif.incomingCallAnswer');
 
-        $reject = $this->xmpp(new MessageReject);
-        $reject->setTo($to)
+        $this->xmpp(new MessageReject)
+            ->setTo($to)
             ->setId($id)
             ->request();
     }
 
     public function ajaxMute(string $to, string $id, $name)
     {
-        $p = $this->xmpp(new SessionMute);
-        $p->setTo($to)
+        $this->xmpp(new SessionMute)
+            ->setTo($to)
             ->setId($id)
             ->setName($name)
             ->request();
@@ -500,8 +500,8 @@ class Visio extends Base
 
     public function ajaxUnmute(string $to, string $id, $name)
     {
-        $p = $this->xmpp(new SessionUnmute);
-        $p->setTo($to)
+        $this->xmpp(new SessionUnmute)
+            ->setTo($to)
             ->setId($id)
             ->setName($name)
             ->request();
@@ -517,8 +517,8 @@ class Visio extends Base
             action: 'content-add'
         );
 
-        $si = $this->xmpp(new ContentAdd);
-        $si->setTo($to)
+        $this->xmpp(new ContentAdd)
+            ->setTo($to)
             ->setJingle($stj->generate())
             ->request();
     }
@@ -532,8 +532,8 @@ class Visio extends Base
             action: 'content-remove'
         );
 
-        $si = $this->xmpp(new ContentRemove);
-        $si->setTo($to)
+        $this->xmpp(new ContentRemove)
+            ->setTo($to)
             ->setJingle($stj->generate())
             ->request();
     }
@@ -547,8 +547,8 @@ class Visio extends Base
             action: 'content-modify'
         );
 
-        $si = $this->xmpp(new ContentModify);
-        $si->setTo($to)
+        $this->xmpp(new ContentModify)
+            ->setTo($to)
             ->setJingle($stj->generate())
             ->request();
     }
@@ -577,8 +577,8 @@ class Visio extends Base
             ->first();
 
         if ($conference && $conference->presence->hasMuji()) {
-            $muc = $this->xmpp(new Muc);
-            $muc->setTo($conference->conference)
+            $this->xmpp(new Muc)
+                ->setTo($conference->conference)
                 ->setNickname($conference->presence->resource)
                 ->enableMujiLeaving()
                 ->request();
@@ -679,8 +679,8 @@ class Visio extends Base
         if ($conference) {
             $this->currentCall()->start(jid: $to, id: $to, mujiRoom: $to);
 
-            $muc = $this->xmpp(new Muc);
-            $muc->setTo($conference->conference)
+            $this->xmpp(new Muc)
+                ->setTo($conference->conference)
                 ->setNickname($conference->nick ?? $this->me->nickname)
                 ->enableMujiPreparing()
                 ->withVideo($withVideo)
@@ -704,8 +704,8 @@ class Visio extends Base
                 muji: true
             );
 
-            $muc = $this->xmpp(new Muc);
-            $muc->setTo($conference->conference)
+            $this->xmpp(new Muc)
+                ->setTo($conference->conference)
                 ->setNickname($conference->nick ?? $this->me->nickname)
                 ->setMuji($stj->generate())
                 ->request();
@@ -740,8 +740,8 @@ class Visio extends Base
             $stj->setMujiRoom($mujiRoom);
         }
 
-        $si = $this->xmpp(new SessionInitiate);
-        $si->setTo($jid)
+        $this->xmpp(new SessionInitiate)
+            ->setTo($jid)
             ->setJingle($stj->generate())
             ->request();
     }
@@ -757,8 +757,8 @@ class Visio extends Base
             ->first();
 
         if ($info && $info->hasExternalServices()) {
-            $c = $this->xmpp(new Get);
-            $c->setTo($this->me->session->host)
+            $this->xmpp(new Get)
+                ->setTo($this->me->session->host)
                 ->request();
         } else {
             $this->setDefaultServices();
@@ -826,8 +826,8 @@ class Visio extends Base
             action: 'session-accept'
         );
 
-        $si = $this->xmpp(new SessionInitiate);
-        $si->setTo($to)
+        $this->xmpp(new SessionInitiate)
+            ->setTo($to)
             ->setJingle($stj->generate())
             ->request();
     }
@@ -843,8 +843,8 @@ class Visio extends Base
             jingleParticipant: $jingleParticipant
         );
 
-        $si = $this->xmpp(new SessionInitiate);
-        $si->setTo($to)
+        $this->xmpp(new SessionInitiate)
+            ->setTo($to)
             ->setJingle($stj->generate())
             ->request();
     }
@@ -864,16 +864,16 @@ class Visio extends Base
             ufrag: $ufrag
         );
 
-        $si = $this->xmpp(new SessionInitiate);
-        $si->setTo($to)
+        $this->xmpp(new SessionInitiate)
+            ->setTo($to)
             ->setJingle($stj->generate())
             ->request();
     }
 
     public function ajaxTerminate(string $to, string $sid, ?string $reason = 'success', ?bool $isMuji = false)
     {
-        $st = $this->xmpp(new SessionTerminate);
-        $st->setTo($to)
+        $this->xmpp(new SessionTerminate)
+            ->setTo($to)
             ->setJingleSid($sid)
             ->setReason($reason ?? 'success');
 
@@ -903,14 +903,14 @@ class Visio extends Base
     public function ajaxGoodbye(string $to, string $sid, ?string $reason = 'success')
     {
         if ($this->currentCall()->isAnswered()) {
-            $st = $this->xmpp(new MessageFinish);
-            $st->setTo($to)
+            $this->xmpp(new MessageFinish)
+                ->setTo($to)
                 ->setId($sid)
                 ->setReason($reason ?? 'success')
                 ->request();
         } elseif ($this->currentCall()->isStarted()) {
-            $sr = $this->xmpp(new MessageRetract);
-            $sr->setTo($to)
+            $this->xmpp(new MessageRetract)
+                ->setTo($to)
                 ->setId($sid)
                 ->request();
 

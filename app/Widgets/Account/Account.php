@@ -120,8 +120,8 @@ class Account extends Base
 
             $this->rpc('Dialog_ajaxClear');
 
-            $cp = $this->xmpp(new ChangePassword($this->me, sessionId: $this->sessionId));
-            $cp->setTo($jid->domain)
+            $this->xmpp(new ChangePassword($this->me, sessionId: $this->sessionId))
+                ->setTo($jid->domain)
                 ->setUsername($jid->username)
                 ->setPassword($p1)
                 ->request();
@@ -212,8 +212,8 @@ class Account extends Base
 
     public function ajaxDeleteBundleConfirm(int $id, array $devicesIds)
     {
-        $db = $this->xmpp(new DeleteBundle($this->me, sessionId: $this->sessionId));
-        $db->setId($id)
+        $this->xmpp(new DeleteBundle($this->me, sessionId: $this->sessionId))
+            ->setId($id)
             ->setDevicesIds($devicesIds)
             ->request();
     }
@@ -226,8 +226,7 @@ class Account extends Base
     public function ajaxRemoveAccountConfirm($form)
     {
         if ($form->jid->value == $this->me->id) {
-            $da = $this->xmpp(new Remove($this->me, sessionId: $this->sessionId));
-            $da->request();
+            $this->xmpp(new Remove($this->me, sessionId: $this->sessionId))->request();
         } else {
             $this->toast($this->__('account.delete_text_error'));
         }
@@ -239,8 +238,8 @@ class Account extends Base
             return;
         }
 
-        $da = $this->xmpp(new Get($this->me, sessionId: $this->sessionId));
-        $da->setTo($server)
+        $this->xmpp(new Get($this->me, sessionId: $this->sessionId))
+            ->setTo($server)
             ->request();
     }
 
@@ -249,8 +248,9 @@ class Account extends Base
         if (! validateServer($server)) {
             return;
         }
-        $s = $this->xmpp(new Set($this->me, sessionId: $this->sessionId));
-        $s->setTo($server)
+
+        $this->xmpp(new Set($this->me, sessionId: $this->sessionId))
+            ->setTo($server)
             ->setData(formToArray($form))
             ->request();
     }
@@ -263,14 +263,12 @@ class Account extends Base
             ->get();
 
         foreach ($gateways as $gateway) {
-            $g = $this->xmpp(new AdHocGet($this->me, sessionId: $this->sessionId));
-            $g->setTo($gateway->server)->request();
+            $this->xmpp(new AdHocGet($this->me, sessionId: $this->sessionId))
+                ->setTo($gateway->server)
+                ->request();
         }
 
-        $view = $this->tpl();
-        $view->assign('gateways', $gateways);
-
-        return $view->draw('_account_gateways');
+        return $this->view('_account_gateways', ['gateways' => $gateways]);
     }
 
     public function getIcon($command)

@@ -29,8 +29,8 @@ class Confirm extends Base
 
     public function ajaxAccept($to, $id, $url, $method)
     {
-        $accept = $this->xmpp(new Accept);
-        $accept->setTo($to)
+        $this->xmpp(new Accept)
+            ->setTo($to)
             ->setId($id)
             ->setUrl($url)
             ->setMethod($method)
@@ -39,8 +39,8 @@ class Confirm extends Base
 
     public function ajaxRefuse($to, $id, $url, $method)
     {
-        $refuse = $this->xmpp(new Refuse);
-        $refuse->setTo($to)
+        $this->xmpp(new Refuse)
+            ->setTo($to)
             ->setId($id)
             ->setUrl($url)
             ->setMethod($method)

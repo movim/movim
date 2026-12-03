@@ -115,8 +115,8 @@ class Search extends Base
             $view->assign('communities', $communities);
 
             if (! Configuration::get()->restrictsuggestions) {
-                $s = $this->xmpp(new RoomSearch);
-                $s->setKeyword($key)
+                $this->xmpp(new RoomSearch)
+                    ->setKeyword($key)
                     ->setMax(5)
                     ->enableGlobalSearch()
                     ->request();

@@ -78,14 +78,14 @@ class ContactData extends Base
         $contact = Contact::find($jid);
 
         if (! $contact || $contact->isOld()) {
-            $a = $this->xmpp(new Get);
-            $a->setTo($jid)->request();
+            $this->xmpp(new Get)
+                ->setTo($jid)->request();
 
-            $a = $this->xmpp(new \Moxl\Xec\Action\Banner\Get);
-            $a->setTo($jid)->request();
+            $this->xmpp(new \Moxl\Xec\Action\Banner\Get)
+                ->setTo($jid)->request();
 
-            $r = $this->xmpp(new \Moxl\Xec\Action\Vcard4\Get);
-            $r->setTo($jid)->request();
+            $this->xmpp(new \Moxl\Xec\Action\Vcard4\Get)
+                ->setTo($jid)->request();
         } elseif ($contact) {
             $this->rpc('Notif_ajaxGet');
         }

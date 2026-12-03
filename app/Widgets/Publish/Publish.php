@@ -44,8 +44,8 @@ class Publish extends Base
             $this->ajaxCreateComments(($comments === true) ? $to : $comments, $id);
         }
 
-        $gi = $this->xmpp(new GetItem);
-        $gi->setTo($to)
+        $this->xmpp(new GetItem)
+            ->setTo($to)
             ->setNode($node)
             ->setId($id)
             ->request();
@@ -81,8 +81,8 @@ class Publish extends Base
     {
         [$server, $parentid] = array_values($packet->content);
 
-        $s = $this->xmpp(new Subscribe);
-        $s->setTo($server)
+        $this->xmpp(new Subscribe)
+            ->setTo($server)
             ->setFrom($this->me->id)
             ->setNode(AppPost::COMMENTS_NODE . '/' . $parentid)
             ->request();
@@ -94,8 +94,8 @@ class Publish extends Base
             return;
         }
 
-        $cn = $this->xmpp(new CommentCreateNode);
-        $cn->setTo($server)
+        $this->xmpp(new CommentCreateNode)
+            ->setTo($server)
             ->setParentId($id)
             ->request();
     }
@@ -158,8 +158,8 @@ class Publish extends Base
                 return;
             }
 
-            $p = $this->xmpp(new PostPublish);
-            $p->setFrom($this->me->id)
+            $this->xmpp(new PostPublish)
+                ->setFrom($this->me->id)
                 ->setTo($draft->server)
                 ->setNode($draft->node)
                 ->setTitle(htmlspecialchars($draft->title));

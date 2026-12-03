@@ -92,8 +92,8 @@ class Config extends Base
 
     public function ajaxMAMSetConfig($value)
     {
-        $s = $this->xmpp(new SetConfig);
-        $s->setDefault($value)
+        $this->xmpp(new SetConfig)
+            ->setDefault($value)
             ->request();
     }
 
@@ -107,8 +107,8 @@ class Config extends Base
     public function ajaxBlogSetConfig(\stdClass $data)
     {
         if ($this->me->hasPubsub()) {
-            $r = $this->xmpp(new PubsubSetConfig);
-            $r->setNode(Post::MICROBLOG_NODE)
+            $this->xmpp(new PubsubSetConfig)
+                ->setNode(Post::MICROBLOG_NODE)
                 ->setData(formToArray($data))
                 ->request();
         }
@@ -134,8 +134,8 @@ class Config extends Base
             }
         }
 
-        $s = $this->xmpp(new Set);
-        $s->setData($config)
+        $this->xmpp(new Set)
+            ->setData($config)
             ->request();
     }
 

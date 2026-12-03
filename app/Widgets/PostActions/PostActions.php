@@ -75,15 +75,15 @@ class PostActions extends Base
             ->first();
 
         if (isset($post)) {
-            $p = $this->xmpp(new PostDelete);
-            $p->setTo($post->server)
+            $this->xmpp(new PostDelete)
+                ->setTo($post->server)
                 ->setNode($post->node)
                 ->setId($post->nodeid)
                 ->request();
 
             if (! $post->isComment()) {
-                $p = $this->xmpp(new Delete);
-                $p->setTo($post->commentserver)
+                $this->xmpp(new Delete)
+                    ->setTo($post->commentserver)
                     ->setNode(AppPost::COMMENTS_NODE . '/' . $post->commentnodeid)
                     ->request();
             }

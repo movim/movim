@@ -177,8 +177,8 @@ class Rooms extends Base
                 ->get() as $room
         ) {
             if (! $room->info) {
-                $request = $this->xmpp(new Request);
-                $request->setTo($room->conference)
+                $this->xmpp(new Request)
+                    ->setTo($room->conference)
                     ->setParent((new Jid($room->conference))->domain)
                     ->request();
             }
@@ -304,16 +304,16 @@ class Rooms extends Base
 
         $this->rpc('MovimUtils.addClass', '#' . \cleanupId($room), 'connecting');
 
-        $r = $this->xmpp(new Request);
-        $r->setTo($room)
+        $this->xmpp(new Request)
+            ->setTo($room)
             ->setParent((new Jid($room))->domain)
             ->request();
 
         $lastMember = Member::where('conference', $room)->orderBy('updated_at', 'desc')->first();
 
-        $p = $this->xmpp(new Muc);
-        $p->setTo($room);
-        $p->setNickname($nickname ?? $this->me->username);
+        $p = $this->xmpp(new Muc)
+            ->setTo($room)
+            ->setNickname($nickname ?? $this->me->username);
 
         if ($lastMember && $lastMember->version) {
             $p->setMavsince($lastMember->version);
@@ -367,8 +367,8 @@ class Rooms extends Base
         if ($resource) {
             linker($this->sessionId)->session->delete($room . '/' . $resource);
 
-            $pu = $this->xmpp(new Unavailable);
-            $pu->setTo($room)
+            $this->xmpp(new Unavailable)
+                ->setTo($room)
                 ->setResource($resource)
                 ->request();
         }

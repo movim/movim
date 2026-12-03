@@ -71,8 +71,8 @@ class StoriesViewer extends Base
         $post = Post::myStories($this->me)->where('id', $id)->first();
 
         if ($post) {
-            $p = $this->xmpp(new PostDelete);
-            $p->setTo($post->server)
+            $this->xmpp(new PostDelete)
+                ->setTo($post->server)
                 ->setNode($post->node)
                 ->setId($post->nodeid)
                 ->request();

@@ -123,14 +123,14 @@ class Notifications extends Base
 
     public function ajaxAdd($form)
     {
-        $r = $this->xmpp(new AddItem);
-        $r->setTo((string) $form->searchjid->value)
+        $this->xmpp(new AddItem)
+            ->setTo((string) $form->searchjid->value)
             ->setName((string) $form->alias->value)
             ->setGroup((string) $form->group->value)
             ->request();
 
-        $p = $this->xmpp(new Subscribe);
-        $p->setTo((string) $form->searchjid->value)
+        $this->xmpp(new Subscribe)
+            ->setTo((string) $form->searchjid->value)
             ->request();
 
         (new Dialog($this->me, sessionId: $this->sessionId))->ajaxClear();
@@ -150,12 +150,12 @@ class Notifications extends Base
 
     public function ajaxDelete(string $jid)
     {
-        $r = $this->xmpp(new RemoveItem);
-        $r->setTo($jid)
+        $this->xmpp(new RemoveItem)
+            ->setTo($jid)
             ->request();
 
-        $p = $this->xmpp(new Unsubscribe);
-        $p->setTo($jid)
+        $this->xmpp(new Unsubscribe)
+            ->setTo($jid)
             ->request();
     }
 
@@ -169,19 +169,19 @@ class Notifications extends Base
             ->delete();
 
         if (! $roster) {
-            $r = $this->xmpp(new AddItem);
-            $r->setTo($jid)
+            $this->xmpp(new AddItem)
+                ->setTo($jid)
                 ->request();
         }
 
         if (! $roster || $roster->subscription == 'none' || $roster->subscription == 'from') {
-            $p = $this->xmpp(new Subscribe);
-            $p->setTo($jid)
+            $this->xmpp(new Subscribe)
+                ->setTo($jid)
                 ->request();
         }
 
-        $p = $this->xmpp(new Subscribed);
-        $p->setTo($jid)
+        $this->xmpp(new Subscribed)
+            ->setTo($jid)
             ->request();
 
         $this->removeInvitation($jid);
@@ -190,13 +190,13 @@ class Notifications extends Base
     public function ajaxRefuse(string $jid)
     {
         if ($this->me->session->contacts()->where('jid', $jid)->exists()) {
-            $r = $this->xmpp(new RemoveItem);
-            $r->setTo($jid)
+            $this->xmpp(new RemoveItem)
+                ->setTo($jid)
                 ->request();
         }
 
-        $p = $this->xmpp(new Unsubscribed);
-        $p->setTo($jid)
+        $this->xmpp(new Unsubscribed)
+            ->setTo($jid)
             ->request();
 
         $this->me->session->presences()->where('jid', $jid)->delete();

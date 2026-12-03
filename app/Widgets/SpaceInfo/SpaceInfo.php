@@ -80,8 +80,8 @@ class SpaceInfo extends Base
             ]));
 
             // Some users doesn't have an affiliation so we complete with the subscriptions
-            $getSubscriptions = $this->xmpp(new GetSubscriptions);
-            $getSubscriptions->setTo($server)->setNode($node)
+            $this->xmpp(new GetSubscriptions)
+                ->setTo($server)->setNode($node)
                 ->request();
         }
     }
@@ -126,8 +126,8 @@ class SpaceInfo extends Base
         if ($subscription) {
             foreach ($subscription->spaceRooms as $conference) {
                 foreach ($packet->content['data'] as $jid => $affiliation) {
-                    $changeAffiliation = $this->xmpp(new SetAffiliations);
-                    $changeAffiliation->setTo($conference->conference)
+                    $this->xmpp(new SetAffiliations)
+                        ->setTo($conference->conference)
                         ->setAffiliations([$jid => $affiliation])
                         ->request();
                 }
@@ -237,8 +237,8 @@ class SpaceInfo extends Base
             && in_array($data->notify->value, Conference::NOTIFICATIONS)
             && is_bool($data->pinned->value)
         ) {
-            $setConfiguration = $this->xmpp(new Add);
-            $setConfiguration->setServer($subscription->server)
+            $this->xmpp(new Add)
+                ->setServer($subscription->server)
                 ->setNode($subscription->node)
                 ->setFrom($this->me->id)
                 ->setPEPNode(Subscription::SPACE_NODE)
@@ -255,8 +255,8 @@ class SpaceInfo extends Base
             return;
         }
 
-        $r = $this->xmpp(new GetPendingSubscriptions);
-        $r->setTo($server)
+        $this->xmpp(new GetPendingSubscriptions)
+            ->setTo($server)
             ->setNode($node)
             ->request();
     }
@@ -267,8 +267,8 @@ class SpaceInfo extends Base
             return;
         }
 
-        $r = $this->xmpp(new GetAffiliations);
-        $r->setTo($server)->setNode($node)
+        $this->xmpp(new GetAffiliations)
+            ->setTo($server)->setNode($node)
             ->request();
     }
 
@@ -278,8 +278,8 @@ class SpaceInfo extends Base
             return;
         }
 
-        $r = $this->xmpp(new GetConfig);
-        $r->setTo($server)
+        $this->xmpp(new GetConfig)
+            ->setTo($server)
             ->setNode($node)
             ->request();
     }
@@ -291,8 +291,8 @@ class SpaceInfo extends Base
         }
 
         if ($data->isDirty) {
-            $r = $this->xmpp(new SetConfig);
-            $r->setTo($server)
+            $this->xmpp(new SetConfig)
+                ->setTo($server)
                 ->setNode($node)
                 ->setData(formToArray($data))
                 ->request();
@@ -328,8 +328,8 @@ class SpaceInfo extends Base
         // Reload the freshly compressed picture
         $image->load('jpeg', directory: IMAGES_DIR);
 
-        $r = $this->xmpp(new AvatarSet);
-        $r->setTo($server)
+        $this->xmpp(new AvatarSet)
+            ->setTo($server)
             ->setNode($node)
             ->setItemIdMetadata(Avatar::SPACE_NODE_METADATA)
             ->setUrl(Image::getOrCreate($key, format: 'jpeg', noTime: true, directory: IMAGES_DIR))
@@ -356,13 +356,13 @@ class SpaceInfo extends Base
 
         if ($subscription) {
             foreach ($subscription->spaceRooms as $conference) {
-                $destroy = $this->xmpp(new Destroy);
-                $destroy->setTo($conference->conference)
+                $this->xmpp(new Destroy)
+                    ->setTo($conference->conference)
                     ->request();
             }
 
-            $destroySpace = $this->xmpp(new SpaceDestroy);
-            $destroySpace->setTo($server)
+            $this->xmpp(new SpaceDestroy)
+                ->setTo($server)
                 ->setNode($node)
                 ->request();
         }
@@ -405,8 +405,8 @@ class SpaceInfo extends Base
             }
         }
 
-        $setAffiliation = $this->xmpp(new SpaceSetAffiliations);
-        $setAffiliation->setTo($server)
+        $this->xmpp(new SpaceSetAffiliations)
+            ->setTo($server)
             ->setNode($node)
             ->setData($affiliations)
             ->request();

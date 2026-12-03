@@ -30,8 +30,8 @@ class PublishStories extends Base
 
             // If the  Story was not cached we force reload
             if (! Post::where('server', $to)->where('node', $node)->where('nodeid', $id)->exists()) {
-                $gi = $this->xmpp(new GetItem);
-                $gi->setTo($to)
+                $this->xmpp(new GetItem)
+                    ->setTo($to)
                     ->setNode($node)
                     ->setId($id)
                     ->request();
@@ -76,8 +76,8 @@ class PublishStories extends Base
             return;
         }
 
-        $publish = $this->xmpp(new PostPublish);
-        $publish->setTo($this->me->id)
+        $this->xmpp(new PostPublish)
+            ->setTo($this->me->id)
             ->setNode(Post::STORIES_NODE)
             ->setId(generateUUID())
             ->setFrom($this->me->id)
