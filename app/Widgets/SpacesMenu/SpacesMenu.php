@@ -29,7 +29,6 @@ class SpacesMenu extends Base
     public function load()
     {
         $this->registerEvent('space_create_handle', 'onSpaceCreated');
-        $this->registerEvent('space_subscribe_handle', 'onSubscribed');
         $this->registerEvent('pubsubsubscription_add_handle', 'onPubsubSubscription');
         $this->registerEvent('pubsubsubscription_remove_handle', 'onPubsubSubscription');
         $this->registerEvent('pubsubsubscription_get_handle', 'onPubsubSubscription');
@@ -106,12 +105,6 @@ class SpacesMenu extends Base
             $subscription->save();
             $this->ajaxHttpGet();
         }
-    }
-
-    public function onSubscribed(Packet $packet)
-    {
-        $this->toast($this->__('spacesmenu.subscribed'));
-        $this->ajaxAddSubscription($packet->content['server'], $packet->content['node']);
     }
 
     public function onPubsubSubscription(Packet $packet)
@@ -224,7 +217,11 @@ class SpacesMenu extends Base
         $subscribe->setTo($server)
             ->setNode($node)
             ->setFrom($this->me->id)
-            ->request();
+            ->query()
+            ->then(function () use ($server, $node) {
+                $this->toast($this->__('spacesmenu.subscribed'));
+                $this->ajaxAddSubscription($server, $node);
+            });
     }
 
     public function ajaxLeave(string $server, string $node)

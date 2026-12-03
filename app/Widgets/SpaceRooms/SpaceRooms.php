@@ -6,7 +6,6 @@ use App\Affiliation;
 use App\Conference;
 use App\Widgets\Rooms\Rooms;
 use App\Widgets\SpacesMenu\SpacesMenu;
-use Movim\Jid;
 use Movim\Widget\Base;
 use Moxl\Xec\Action\Muc\CreateGroupChat;
 use Moxl\Xec\Action\Muc\Destroy;
