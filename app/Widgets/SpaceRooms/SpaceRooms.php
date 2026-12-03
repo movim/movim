@@ -6,7 +6,6 @@ use App\Affiliation;
 use App\Conference;
 use App\Widgets\Rooms\Rooms;
 use App\Widgets\SpacesMenu\SpacesMenu;
-use Movim\Jid;
 use Movim\Widget\Base;
 use Moxl\Xec\Action\Muc\CreateGroupChat;
 use Moxl\Xec\Action\Muc\Destroy;
@@ -14,6 +13,7 @@ use Moxl\Xec\Action\Muc\SetAffiliations;
 use Moxl\Xec\Action\Muc\SetConfig;
 use Moxl\Xec\Action\Muc\SetSubject;
 use Moxl\Xec\Action\Presence\Muc;
+use Moxl\Xec\Action\Pubsub\GetAffiliations;
 use Moxl\Xec\Action\Space\DeleteRoom;
 use Moxl\Xec\Action\Space\SetDirectories;
 use Moxl\Xec\Action\Space\SetRoom;
@@ -165,6 +165,65 @@ class SpaceRooms extends Base
         $this->rpc('MovimTpl.fill', '#chat_widget', $this->view('_spacerooms_empty', [
             'subscription' => $subscription,
         ]));
+    }
+
+
+    /**
+     * Force the resynchronization of the affiliations based on the Space node
+     */
+    public function ajaxResyncAffiliations()
+    {
+        $spaceOwnerSubscriptions = $this->me->subscriptions()
+            ->spaces()
+            ->whereRaw('(server, node) in (select server, node from affiliations where affiliation = ? and jid = ?)', ['owner', $this->me->id])
+            ->get();
+
+        foreach ($spaceOwnerSubscriptions as $subscription) {
+            $r = $this->xmpp(new GetAffiliations);
+            $r->setTo($subscription->server)
+                ->setNode($subscription->node)
+                ->query()
+                ->then(function () use ($subscription) {
+                    $spaceAffiliations = Affiliation::where('server', $subscription->server)
+                        ->where('node', $subscription->node)
+                        ->get()
+                        ->pluck('affiliation', 'jid');
+                    foreach (
+                        $subscription->spaceRooms()
+                            ->with('members')
+                            ->get() as $room
+                    ) {
+                        $members = $room->members->pluck('affiliation', 'jid');
+
+                        // Set the Space rooms affiliation if they are not part of the Space node affiliations
+                        foreach (
+                            $spaceAffiliations->filter(function ($affiliation, $jid) use ($members) {
+                                return !$members->has($jid) || $members->get($jid) != $affiliation;
+                            }) as $jid => $affiliation
+                        ) {
+                            $changeAffiliation = $this->xmpp(new SetAffiliations);
+                            $changeAffiliation->setTo($room->conference)
+                                ->setAffiliations([$jid => $affiliation])
+                                ->request();
+                        }
+
+                        // And remove affiliations from members that are not part of the Space
+                        foreach (
+                            $members->filter(function ($affiliation, $jid) use ($spaceAffiliations) {
+                                return !$spaceAffiliations->has($jid);
+                            }) as $jid => $affiliation
+                        ) {
+                            // Only remove the members, we can have external admins and SFUs
+                            if ($affiliation == 'member') {
+                                $changeAffiliation = $this->xmpp(new SetAffiliations);
+                                $changeAffiliation->setTo($room->conference)
+                                    ->setAffiliations([$jid => 'none'])
+                                    ->request();
+                            }
+                        }
+                    }
+                });
+        }
     }
 
     public function ajaxHttpGet(string $server, string $node, ?bool $setup = false)
