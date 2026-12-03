@@ -3,6 +3,7 @@
 namespace App;
 
 use Awobaz\Compoships\Database\Eloquent\Model;
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
 use Movim\ImageSize;
@@ -71,6 +72,12 @@ class Info extends Model
     public function scopeSpace(Builder $query)
     {
         return $query->where('type', Space::NAMESPACE);
+    }
+
+    public function scopeToRefresh(Builder $query)
+    {
+        return $query->whereColumn('updated_at', '=', 'created_at')
+            ->orWhere('updated_at', Carbon::now()->subDays(2)->toDateTimeString());
     }
 
     public function scopeRestrictUserHost(Builder $query, User $user)

@@ -19,13 +19,9 @@ class Post extends Base
     {
         $this->addjs('post.js');
         $this->addcss('post.css');
-        $this->registerEvent('microblog_commentsget_handle', 'onComments', 'post');
-        $this->registerEvent('microblog_commentsget_error', 'onCommentsError');
-        $this->registerEvent('microblog_commentpublish_error', 'onCommentPublishError');
         $this->registerEvent('pubsub_postdelete_handle', 'onDelete', 'post');
         $this->registerEvent('pubsub_getitem_errorpresencesubscriptionrequired', 'onPresenceSubscriptionRequired');
         $this->registerEvent('post_refreshed', 'onHandle', 'post');
-        $this->registerEvent('post_comment_published', 'onCommentPublished', 'post');
         $this->registerEvent('chat_counter', 'onCounter', 'post');
     }
 
@@ -58,58 +54,11 @@ class Post extends Base
         }
     }
 
-    public function onCommentPublished(Packet $packet)
-    {
-        $post = AppPost::find($packet->content);
-
-        if ($post?->isComment()) {
-            if ($parent = $post->getParent()) {
-                $this->rpc(
-                    'MovimTpl.fill',
-                    '#post_widget.' . cleanupId($parent->nodeid) . ' #comments',
-                    $this->prepareComments($parent)
-                );
-            }
-
-            if ($post->isLike()) {
-                $this->toast($packet->content
-                    ? $this->__('post.comment_like_published')
-                    : $this->__('post.comment_published'));
-            }
-        }
-    }
-
-    public function onCommentPublishError()
-    {
-        $this->toast($this->__('post.comment_publish_error'));
-    }
-
-    public function onComments(Packet $packet)
-    {
-        $post = AppPost::find($packet->content);
-
-        if ($post) {
-            $this->rpc(
-                'MovimTpl.fill',
-                '#post_widget.' . cleanupId($post->nodeid) . ' #comments',
-                $this->prepareComments($post)
-            );
-            $this->rpc('Post.checkCommentAction');
-        }
-    }
-
     public function onPresenceSubscriptionRequired(Packet $packet)
     {
         $view = $this->tpl();
         $view->assign('contact', Contact::firstOrNew(['id' => $packet->content]));
         $this->rpc('MovimTpl.fill', '#post_widget', $view->draw('_post_subscription_required'));
-    }
-
-    public function onCommentsError(Packet $packet)
-    {
-        $view = $this->tpl();
-        $view->assign('post', AppPost::find($packet->content));
-        $this->rpc('MovimTpl.fill', '#comments', $view->draw('_post_comments_error'));
     }
 
     public function onDelete(Packet $packet)
@@ -178,10 +127,27 @@ class Post extends Base
         $c->setTo($post->commentserver)
             ->setId($post->commentnodeid)
             ->setParentId($post->id)
-            ->request();
+            ->query()
+            ->then(function () use ($post) {
+                $post->refresh();
+                $this->rpc(
+                    'MovimTpl.fill',
+                    '#post_widget.' . cleanupId($post->nodeid) . ' #comments',
+                    $this->prepareComments($post)
+                );
+                $this->rpc('Post.checkCommentAction');
+            }, function () use ($post) {
+                $this->rpc(
+                    'MovimTpl.fill',
+                    '#comments',
+                    $this->view('_post_comments_error', [
+                        'post' => $post
+                    ])
+                );
+            });
     }
 
-    public function publishComment($comment, $to, $node, $id)
+    public function publishComment(string $comment, string $to, string $node, string $id)
     {
         if (
             ! Validator::stringType()->notEmpty()->isValid($comment)
@@ -190,29 +156,49 @@ class Post extends Base
             return;
         }
 
-        $p = AppPost::where('server', $to)
+        $post = AppPost::where('server', $to)
             ->where('node', $node)
             ->where('nodeid', $id)
             ->first();
 
-        if ($p) {
-            $cp = $this->xmpp(new CommentPublish);
-            $cp->setTo($p->commentserver)
+        if ($post) {
+            $commentPublish = $this->xmpp(new CommentPublish)
+                ->setTo($post->commentserver)
                 ->setFrom($this->me->id)
-                ->setId($p->commentnodeid)
+                ->setId($post->commentnodeid)
                 ->setTitle(htmlspecialchars(rawurldecode($comment)))
-                ->setParentId($p->id)
-                ->request();
+                ->setParentId($post->id);
+
+            $commentPublish->query()
+                ->then(function () use ($commentPublish, $post, $comment) {
+                    $this->xmpp(new GetItem)
+                        ->setTo($post->commentserver)
+                        ->setNode($commentPublish->_atom->node)
+                        ->setId($commentPublish->_atom->id)
+                        ->setParentId($post->id)
+                        ->query()
+                        ->then(function () use ($post) {
+                            $post->refresh();
+                            $this->rpc(
+                                'MovimTpl.fill',
+                                '#post_widget.' . cleanupId($post->nodeid) . ' #comments',
+                                $this->prepareComments($post)
+                            );
+                        });
+
+                    $this->toast($comment == AppPost::LIKE
+                        ? $this->__('post.comment_like_published')
+                        : $this->__('post.comment_published'));
+                }, function () {
+                    $this->toast($this->__('post.comment_publish_error'));
+                });
         }
     }
 
     public function ajaxPublishComment($form, $to, $node, $id)
     {
         $comment = trim($form->comment->value);
-
-        if ($comment != '♥') {
-            $this->publishComment($comment, $to, $node, $id);
-        }
+        $this->publishComment($comment, $to, $node, $id);
     }
 
     public function prepareComments(AppPost $post, ?bool $public = false)
@@ -220,7 +206,7 @@ class Post extends Base
         return $this->view('_post_comments', [
             'post' => $post,
             'public' => $public,
-            'hearth' => addEmojis('♥'),
+            'hearth' => addEmojis(AppPost::LIKE),
         ]);
     }
 

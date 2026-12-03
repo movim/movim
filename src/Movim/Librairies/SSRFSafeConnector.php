@@ -31,7 +31,7 @@ class SSRFSafeConnector implements ConnectorInterface
             $ip = trim($host, '[]');
             if ($ip !== '' && $this->isPrivateIp($ip)) {
                 $error = 'Blocked SSRF attempt to: ' . $ip . ' (' . $uri . ')';
-                \logError($error);
+                \logInfo($error);
 
                 return \React\Promise\reject(
                     new \RuntimeException($error)

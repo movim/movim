@@ -6,14 +6,13 @@ use App\Post;
 use Moxl\Stanza\Pubsub;
 use Moxl\Stanza\PubsubAtom;
 use Moxl\Xec\Action;
-use Moxl\Xec\Action\Pubsub\GetItem;
 
 class CommentPublish extends Action
 {
-    protected $_to;
-    protected $_node;
-    protected $_parentid;
-    protected PubsubAtom $_atom;
+    public PubsubAtom $_atom;
+    protected string $_to;
+    protected string $_node;
+    protected string $_parentid;
 
     public function __construct()
     {
@@ -43,42 +42,32 @@ class CommentPublish extends Action
         return $this;
     }
 
-    public function setTitle($title)
+    public function setTitle(string $title)
     {
         $this->_atom->title = $title;
 
         return $this;
     }
 
-    public function setContent($content)
+    public function setContent(string $content)
     {
         $this->_atom->content = $content;
 
         return $this;
     }
 
-    public function setName($name)
+    public function setName(string $name)
     {
         $this->_atom->name = $name;
 
         return $this;
     }
 
-    public function setFrom($from)
+    public function setFrom(string $from)
     {
         $this->_atom->jid = $from;
 
         return $this;
-    }
-
-    public function handle(?\SimpleXMLElement $stanza = null, ?\SimpleXMLElement $parent = null)
-    {
-        $g = new GetItem($this->me, sessionId: $this->sessionId);
-        $g->setTo($this->_to)
-            ->setNode($this->_node)
-            ->setId($this->_atom->id)
-            ->setParentId($this->_parentid)
-            ->request();
     }
 
     public function error(string $errorId, ?string $message = null)

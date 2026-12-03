@@ -48,7 +48,7 @@ class PostActions extends Base
         }
 
         $post = new Post($this->me, sessionId: $this->sessionId);
-        $post->publishComment('♥', $p->server, $p->node, $p->nodeid);
+        $post->publishComment(AppPost::LIKE, $p->server, $p->node, $p->nodeid);
     }
 
     public function ajaxDelete($to, $node, $id)

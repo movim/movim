@@ -4,28 +4,21 @@ namespace App\Widgets\CommunitiesServer;
 
 use App\Info;
 use Movim\Widget\Base;
+use Moxl\Stanza\Avatar;
 use Moxl\Xec\Action\Disco\Items;
 use Moxl\Xec\Action\Disco\Request;
 use Moxl\Xec\Action\Pubsub\Create;
 use Moxl\Xec\Action\Pubsub\Delete;
-use Moxl\Xec\Payload\Packet;
+use Moxl\Xec\Action\Pubsub\GetItem;
 use Respect\Validation\Validator;
+
+use function React\Promise\Timer\sleep;
 
 class CommunitiesServer extends Base
 {
     public function load()
     {
-        $this->registerEvent('disco_request_handle', 'onDiscoRequest');
         $this->addjs('communitiesserver.js');
-    }
-
-    public function onDiscoRequest(Packet $packet)
-    {
-        $info = $packet->content;
-
-        if ($info && ! $info->isAccount() && $info->server && $info->node) {
-            $this->rpc('MovimTpl.replace', '#' . cleanupId($info->server . $info->node), $this->prepareTicket($info));
-        }
     }
 
     public function ajaxDisco(string $server)
@@ -45,6 +38,38 @@ class CommunitiesServer extends Base
             ->query()
             ->then(function () use ($server) {
                 $this->rpc('MovimTpl.fill', '#communities_server', $this->prepareCommunitiesServer($server));
+
+                $refreshCommunities = Info::where('server', $server)
+                        ->whereCategory('pubsub')
+                        ->whereType('leaf')
+                        ->toRefresh()
+                        ->get();
+
+                foreach ($refreshCommunities as $refreshCommunity) {
+                    $this->xmpp(new Request)
+                        ->setTo($refreshCommunity->server)
+                        ->setNode($refreshCommunity->node)
+                        ->setParent($refreshCommunity->server)
+                        ->query()
+                        ->then(function () use ($refreshCommunity) {
+                            $this->xmpp(new GetItem)
+                                ->setTo($refreshCommunity->server)
+                                ->setNode($refreshCommunity->node)
+                                ->setId(Avatar::NODE_METADATA)
+                                ->query()
+                                ->always(function () use ($refreshCommunity) {
+                                    // We wait a bit for the pictures to be processed
+                                    sleep(2)->then(function () use ($refreshCommunity) {
+                                        $refreshCommunity->refresh();
+                                        $this->rpc(
+                                            'MovimTpl.replace',
+                                            '#' . cleanupId($refreshCommunity->server . $refreshCommunity->node),
+                                            $this->prepareTicket($refreshCommunity)
+                                        );
+                                    });
+                                });
+                        });
+                }
             }, function () use ($server) {
                 Info::where('server', $server)->delete();
                 $this->rpc('MovimTpl.fill', '#communities_server', $this->view('_communitiesserver_remoteservernotfound'));

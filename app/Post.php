@@ -44,6 +44,8 @@ class Post extends Model
     public const COMMENTS_NODE = 'urn:xmpp:microblog:0:comments';
     public const STORIES_NODE = 'urn:xmpp:pubsub-social-feed:stories:0';
 
+    public const LIKE = '♥';
+
     public function contact()
     {
         return $this->hasOne(Contact::class, 'id', 'aid');
@@ -57,7 +59,7 @@ class Post extends Model
     public function comments()
     {
         return $this->hasMany(PostComment::class, 'parent_id', 'id')
-            ->orderBy('published')
+            ->orderBy('published', 'desc')
             ->where('like', false);
     }
 
@@ -905,7 +907,7 @@ class Post extends Model
 
     public function isLike(): bool
     {
-        return $this->title == '♥';
+        return $this->title == Post::LIKE;
     }
 
     public function isRTL(): bool

@@ -3,10 +3,8 @@
 namespace Moxl\Xec\Action\Disco;
 
 use App\Info;
-use Moxl\Stanza\Avatar;
 use Moxl\Stanza\Disco;
 use Moxl\Xec\Action;
-use Moxl\Xec\Action\Pubsub\GetItem;
 
 class Items extends Action
 {
@@ -53,20 +51,6 @@ class Items extends Action
                             $info->setPubsubItem($item);
 
                             if (! $info->isMicroblogCommentsNode()) {
-                                if (! $info->pubsubaccessmodel) {
-                                    $r = new Request($this->me, sessionId: $this->sessionId);
-                                    $r->setTo($info->server)
-                                        ->setNode($info->node)
-                                        ->setParent($this->_to)
-                                        ->request();
-
-                                    $g = new GetItem($this->me, sessionId: $this->sessionId);
-                                    $g->setTo($info->server)
-                                        ->setNode($info->node)
-                                        ->setId(Avatar::NODE_METADATA)
-                                        ->request();
-                                }
-
                                 $counter++;
                                 $info->save();
                             }

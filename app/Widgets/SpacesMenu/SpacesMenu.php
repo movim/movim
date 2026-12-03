@@ -42,32 +42,8 @@ class SpacesMenu extends Base
         $this->registerEvent('message_pubsub_subscribed', 'onMessageSubscribed');
         $this->registerEvent('space_counter', 'onCounter');
 
-        $this->registerEvent('disco_request_handle', 'onDiscoRequest');
-        $this->registerEvent('disco_request_error', 'onDiscoError');
-
         $this->addjs('spacesmenu.js');
         $this->addcss('spacesmenu.css');
-    }
-
-    public function onDiscoRequest(Packet $packet)
-    {
-        if ($packet->content->isSpace()) {
-            $this->rpc('MovimTpl.fill', '#spacesmenu_discover_result', $this->view('_spacesmenu_discover_result', [
-                'icon' => $packet->content->getPicture(placeholder: $packet->content->name),
-                'space' => $packet->content,
-            ]));
-
-            $this->rpc('MovimUtils.removeClass', '#spacesmenu_discover_add', 'disabled');
-            $this->rpc('SpacesMenu.discoverJoin', $packet->content->getUriAttribute());
-            return;
-        }
-
-        $this->onDiscoError($packet);
-    }
-
-    public function onDiscoError(Packet $packet)
-    {
-        $this->rpc('MovimTpl.fill', '#spacesmenu_discover_result', $this->view('_spacesmenu_discover_error'));
     }
 
     public function onCounter(Packet $packet)
@@ -293,7 +269,27 @@ class SpacesMenu extends Base
         $request = $this->xmpp(new Request);
         $request->setTo($server)
             ->setNode($node)
-            ->request();
+            ->query()
+            ->then(function () use ($server, $node) {
+                $info = Info::where('server', $server)
+                    ->where('node', $node)
+                    ->first();
+
+                if ($info->isSpace()) {
+                    $this->rpc('MovimTpl.fill', '#spacesmenu_discover_result', $this->view('_spacesmenu_discover_result', [
+                        'icon' => $info->getPicture(placeholder: $info->name),
+                        'space' => $info,
+                    ]));
+
+                    $this->rpc('MovimUtils.removeClass', '#spacesmenu_discover_add', 'disabled');
+                    $this->rpc('SpacesMenu.discoverJoin', $info->getUriAttribute());
+                    return;
+                }
+
+                $this->rpc('MovimTpl.fill', '#spacesmenu_discover_result', $this->view('_spacesmenu_discover_error'));
+            }, function () {
+                $this->rpc('MovimTpl.fill', '#spacesmenu_discover_result', $this->view('_spacesmenu_discover_error'));
+            });
     }
 
     public function ajaxHttpGet(?string $server = null, ?string $node = null, ?string $conference = null, ?bool $isMobile = false)
@@ -396,10 +392,7 @@ class SpacesMenu extends Base
                 $parts = explode('/', $path);
 
                 if (count($parts) && $parts[1] == 'space' && Validator::domain()->isValid($parts[2])) {
-                    $request = $this->xmpp(new Request);
-                    $request->setTo($parts[2])
-                        ->setNode($parts[3])
-                        ->request();
+                    $this->ajaxGetSpaceInfo($parts[2], $parts[3]);
                     return;
                 }
             }
@@ -407,10 +400,7 @@ class SpacesMenu extends Base
             $uri = new XMPPUri($key);
 
             if ($uri->getServer() && $uri->getNode()) {
-                $request = $this->xmpp(new Request);
-                $request->setTo($uri->getServer())
-                    ->setNode($uri->getNode())
-                    ->request();
+                $this->ajaxGetSpaceInfo($uri->getServer(), $uri->getNode());
                 return;
             }
         }
