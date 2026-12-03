@@ -52,9 +52,9 @@ class Avatar extends Base
 
     public function prepareForm()
     {
-        $this->dialog($this->view('_avatar', [
+        return $this->view('_avatar', [
             'me' => Contact::firstOrNew(['id' => $this->me->id])
-        ]));
+        ]);
     }
 
     public function ajaxGetForm()
