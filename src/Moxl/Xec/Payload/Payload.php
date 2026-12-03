@@ -6,12 +6,14 @@ use App\User;
 use Movim\Jid;
 use Movim\Widget\Wrapper;
 use Moxl\Utils;
+use React\Promise\Deferred;
 
 abstract class Payload
 {
     protected ?string $method = null;
     protected ?Packet $packet = null;
     protected ?Jid $from = null;
+    protected ?Deferred $deferred = null;
 
     /**
      * Constructor of class Payload.
@@ -118,6 +120,11 @@ abstract class Payload
      */
     final public function deliver(?string $key = null)
     {
+        // If the query is handled by a Promise we don't use the events system
+        if ($this->deferred != null) {
+            return;
+        }
+
         if ($key) {
             Wrapper::getInstance()->iterate(
                 key: $key,

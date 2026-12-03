@@ -205,7 +205,8 @@ class CommunityAffiliations extends Base
         (new CommunityHeader($this->me, sessionId: $this->sessionId))->ajaxUnsubscribe($server, $node);
 
         $d = $this->xmpp(new Delete);
-        $d->setTo($server)->setNode($node)
+        $d->setTo($server)
+            ->setNode($node)
             ->request();
     }
 

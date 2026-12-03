@@ -63,12 +63,15 @@ class Handler
                     $action->method('error');
                     $action->error($errorid, $message);
                 }
+
+                $action->maybeReject();
             } elseif (method_exists($action, 'handle')) {
                 // We launch the object handle
                 $action->method('handle');
                 $action->attachUser($this->user);
                 $action->attachSession($this->sessionId);
                 $action->handle($child);
+                $action->maybeResolve($child);
             }
         } else {
             logInfo("Handler: No memory instance found for {$id}");

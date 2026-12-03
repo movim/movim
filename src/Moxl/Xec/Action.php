@@ -3,10 +3,12 @@
 namespace Moxl\Xec;
 
 use Moxl\Xec\Payload\Payload;
+use React\Promise\Deferred;
+use React\Promise\Promise;
 
 abstract class Action extends Payload
 {
-    protected $stanzaId;
+    protected string $stanzaId;
 
     final public function store(?string $customId = null): string
     {
@@ -22,7 +24,7 @@ abstract class Action extends Payload
         return $this->stanzaId;
     }
 
-    public function __call($name, $args)
+    public function __call(string $name, mixed $args)
     {
         if (substr($name, 0, 3) == 'set') {
             $property = '_' . strtolower(substr($name, 3));
@@ -40,4 +42,31 @@ abstract class Action extends Payload
     }
 
     abstract public function request();
+
+    final public function query(): Promise
+    {
+        $this->deferred = new Deferred;
+        $this->request();
+        return $this->deferred->promise();
+    }
+
+    final public function maybeResolve(?\SimpleXMLElement $stanza = null): bool
+    {
+        if ($this->deferred) {
+            $this->deferred->resolve($stanza);
+            return true;
+        }
+
+        return false;
+    }
+
+    final public function maybeReject(): bool
+    {
+        if ($this->deferred) {
+            $this->deferred->reject();
+            return true;
+        }
+
+        return false;
+    }
 }

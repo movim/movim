@@ -135,7 +135,7 @@ class RoomsUtils extends Base
                 $conference->members()->whereNot('jid', $this->me->id)->get()->pluck('jid')->toArray()
             );
         } else {
-            $this->rpc('MovimTpl.fill', '#room_omemo_fingerprints', $this->view('_rooms_drawer_fingerprints_placeholder'));
+            $this->rpc('MovimTpl.fill', '#room_omfemo_fingerprints', $this->view('_rooms_drawer_fingerprints_placeholder'));
         }
 
         (new AdHoc($this->me, sessionId: $this->sessionId))->ajaxGet($room);

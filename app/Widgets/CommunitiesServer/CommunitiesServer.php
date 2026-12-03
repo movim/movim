@@ -7,7 +7,7 @@ use Movim\Widget\Base;
 use Moxl\Xec\Action\Disco\Items;
 use Moxl\Xec\Action\Disco\Request;
 use Moxl\Xec\Action\Pubsub\Create;
-use Moxl\Xec\Action\Pubsub\TestCreate;
+use Moxl\Xec\Action\Pubsub\Delete;
 use Moxl\Xec\Payload\Packet;
 use Respect\Validation\Validator;
 
@@ -21,8 +21,6 @@ class CommunitiesServer extends Base
         $this->registerEvent('disco_items_errorremoteservertimeout', 'onRemoteServerNotFound');
         $this->registerEvent('disco_request_handle', 'onDiscoRequest');
         $this->registerEvent('pubsub_create_handle', 'onCreate');
-        $this->registerEvent('pubsub_testcreate_handle', 'onTestCreate');
-        $this->registerEvent('pubsub_testcreate_error', 'onTestCreateError');
 
         $this->addjs('communitiesserver.js');
     }
@@ -31,9 +29,9 @@ class CommunitiesServer extends Base
     {
         $this->toast($this->__('communitiesserver.created'));
 
-        [$origin, $node] = array_values($packet->content);
-        $this->ajaxDisco($origin);
-        $this->rpc('MovimUtils.reload', $this->route('community', [$origin, $node]));
+        [$server, $node] = array_values($packet->content);
+        $this->ajaxDisco($server);
+        $this->rpc('MovimUtils.reload', $this->route('community', [$server, $node]));
     }
 
     public function onRemoteServerNotFound(Packet $packet)
@@ -46,9 +44,9 @@ class CommunitiesServer extends Base
 
     public function onDisco(Packet $packet)
     {
-        $origin = $packet->content;
+        $server = $packet->content;
 
-        $this->rpc('MovimTpl.fill', '#communities_server', $this->prepareCommunitiesServer($origin));
+        $this->rpc('MovimTpl.fill', '#communities_server', $this->prepareCommunitiesServer($server));
     }
 
     public function onDiscoRequest(Packet $packet)
@@ -62,62 +60,66 @@ class CommunitiesServer extends Base
 
     public function onDiscoError(Packet $packet)
     {
-        $origin = $packet->content;
+        $server = $packet->content;
 
-        Info::where('server', $origin)->delete();
+        Info::where('server', $server)->delete();
 
-        $this->rpc('MovimTpl.fill', '#communities_server', $this->prepareCommunitiesServer($origin));
+        $this->rpc('MovimTpl.fill', '#communities_server', $this->prepareCommunitiesServer($server));
 
         $this->toast($this->__('communitiesserver.disco_error'));
     }
 
-    public function onTestCreate(Packet $packet)
+    public function ajaxDisco(string $server)
     {
-        $origin = $packet->content;
-
-        $view = $this->tpl();
-        $view->assign('server', $origin);
-
-        $this->dialog($view->draw('_communitiesserver_add'));
-    }
-
-    public function onTestCreateError(Packet $packet)
-    {
-        $this->toast($this->__('communitiesserver.no_creation'));
-    }
-
-    public function ajaxDisco($origin)
-    {
-        if (! validateServer($origin)) {
+        if (! validateServer($server)) {
             $this->toast($this->__('communitiesserver.disco_error'));
 
             return;
         }
 
         $r = $this->xmpp(new Request);
-        $r->setTo($origin)->request();
+        $r->setTo($server)->request();
 
         $r = $this->xmpp(new Items);
-        $r->setTo($origin)->request();
+        $r->setTo($server)->request();
     }
 
     /*
      * Seriously ? We need to put this hack because of buggy XEP-0060...
      */
-    public function ajaxTestAdd($origin)
+    public function ajaxTestAdd(string $server)
     {
-        if (! validateServer($origin)) {
+        if (! validateServer($server)) {
             return;
         }
 
-        $t = $this->xmpp(new TestCreate);
-        $t->setTo($origin)
-            ->request();
+        $uuid = generateUUID();
+
+        $this->xmpp(new Create)
+            ->setTo($server)
+            ->setNode($uuid)
+            ->setName('Test Node')
+            ->query()
+            ->then(function ($stanza) use ($server, $uuid) {
+                if ($stanza['type'] == 'result') {
+                    $this->dialog($this->view('_communitiesserver_add', [
+                        'server' => $server
+                    ]));
+
+                    // We delete the test node we just created
+                    $this->xmpp(new Delete)
+                        ->setTo($server)
+                        ->setNode($uuid)
+                        ->query();
+                }
+            }, function () {
+                $this->toast($this->__('communitiesserver.no_creation'));
+            });
     }
 
-    public function ajaxAddConfirm($origin, $form)
+    public function ajaxAddConfirm(string $server, \stdClass $form)
     {
-        if (! validateServer($origin)) {
+        if (! validateServer($server)) {
             return;
         }
 
@@ -137,27 +139,27 @@ class CommunitiesServer extends Base
         }
 
         $c = $this->xmpp(new Create);
-        $c->setTo($origin)
+        $c->setTo($server)
             ->setNode($uri)
             ->setName($form->name->value)
             ->request();
     }
 
-    public function prepareCommunitiesServer($origin)
+    public function prepareCommunitiesServer(string $server)
     {
-        $item = Info::where('server', $origin)->where('node', '')->first();
+        $item = Info::where('server', $server)->where('node', '')->first();
 
         if (! $item || ! $item->isPubsubService()) {
             return;
         }
 
-        $nodes = Info::where('infos.server', $origin)
+        $nodes = Info::where('infos.server', $server)
             ->where('infos.node', '!=', '')
             ->leftJoinSub(
-                function ($query) use ($origin) {
+                function ($query) use ($server) {
                     $query->selectRaw('max(published) as published, server, node')
                         ->from('posts')
-                        ->where('posts.server', $origin)
+                        ->where('posts.server', $server)
                         ->groupBy(['server', 'node']);
                 },
                 'recents',
@@ -181,7 +183,7 @@ class CommunitiesServer extends Base
         $view = $this->tpl();
         $view->assign('item', $item);
         $view->assign('nodes', $nodes);
-        $view->assign('server', $origin);
+        $view->assign('server', $server);
 
         if (isset($item->name)) {
             $this->rpc('Notif.setTitle', $this->__('page.communities') . ' • ' . $item->name);

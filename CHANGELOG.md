@@ -7,6 +7,7 @@ v0.35.6 (master)
 * Add a Space invitation URL flow
 * Improvements and fixes in the WebRTC ICE flow
 * Properly parse HTML5 <source/> tags in purifyHTML
+* Introduce Promise based XMPP queries, refactor and cleanup code to use it
 
 v0.35.5
 ---------------------------
