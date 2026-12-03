@@ -872,7 +872,7 @@ class Visio extends Base
 
     public function ajaxTerminate(string $to, string $sid, ?string $reason = 'success', ?bool $isMuji = false)
     {
-        $this->xmpp(new SessionTerminate)
+        $st = $this->xmpp(new SessionTerminate)
             ->setTo($to)
             ->setJingleSid($sid)
             ->setReason($reason ?? 'success');
