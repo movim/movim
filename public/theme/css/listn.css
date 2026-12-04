@@ -359,7 +359,19 @@ form ul.list>li.main div input,
 form ul.list>li.main div textarea {
     border-radius: 3rem;
     padding-left: 5.5rem;
-    transition: padding-left 0.1s ease-in-out;
+    transition: padding-left 0.1s ease-in-out, box-shadow 0.2s, background-color 0.2s;
+}
+
+form ul.list>li.main div input:focus,
+form ul.list>li.main div textarea:focus {
+    outline: none;
+    box-shadow: var(--elevation-1);
+    background-color: rgb(var(--movim-background));
+}
+
+#drawer form ul.list>li.main div input:focus,
+#drawer form ul.list>li.main div textarea:focus {
+    background-color: rgb(var(--movim-background-main));
 }
 
 form ul.list>li.main div:before {
