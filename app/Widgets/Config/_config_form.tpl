@@ -55,6 +55,7 @@
                 </span>
                 <div>
                     <div class="select">
+                        <label for="language">{$c->__('config.language')}</label>
                         <select name="language" id="language" {if="$configuration->language"}value="{$configuration->language}"{/if}>
                             <option value="en">English (default)</option>
                                 {loop="$languages"}
@@ -75,7 +76,6 @@
                                 {/loop}
                         </select>
                     </div>
-                    <label for="language">{$c->__('config.language')}</label>
                 </div>
             </li>
         </ul>
