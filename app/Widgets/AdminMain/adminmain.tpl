@@ -81,6 +81,7 @@
                 </span>
                 <div>
                     <div class="select">
+                        <label for="loglevel">{$c->__('general.log_verbosity')}</label>
                         <select id="loglevel" name="loglevel">
                             {loop="$logs"}
                                 <option value="{$key}"
@@ -92,7 +93,6 @@
                             {/loop}
                         </select>
                     </div>
-                    <label for="loglevel">{$c->__('general.log_verbosity')}</label>
                 </div>
             </li>
             <li>

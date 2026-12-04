@@ -77,6 +77,7 @@
                 <span class="primary" aria-hidden="true"></span>
                 <div>
                     <div class="select">
+                        <label for="country">{$c->__('position.country')}</label>
                         <select name="country">
                             <option value="">{$c->__('position.country')}</option>
                             {loop="$countries"}
@@ -88,7 +89,6 @@
                             {/loop}
                         </select>
                     </div>
-                    <label for="country">{$c->__('position.country')}</label>
                 </div>
             </li>
         </ul>

@@ -479,6 +479,11 @@ class XMPPtoForm
 
         $container->appendChild($div);
 
+        $label = $this->html->createElement('label', __('input.muc_pubsub_node'));
+        $label->setAttribute('for', $s['var']);
+        $label->setAttribute('title', __('input.muc_pubsub_node'));
+        $div->appendChild($label);
+
         $select = $this->html->createElement('select');
         $select->setAttribute('type', $s['type']);
         $select->setAttribute('label', $s['label'] ?? $s['var']);
@@ -517,11 +522,6 @@ class XMPPtoForm
         }
 
         $div->appendChild($select);
-
-        $label = $this->html->createElement('label', __('input.muc_pubsub_node'));
-        $label->setAttribute('for', $s['var']);
-        $label->setAttribute('title', __('input.muc_pubsub_node'));
-        $container->appendChild($label);
     }
 
     private function outList($s, bool $multi = false)
@@ -536,6 +536,11 @@ class XMPPtoForm
         $div->setAttribute('class', $multi ? 'select multi' : 'select');
 
         $container->appendChild($div);
+
+        $label = $this->html->createElement('label', $s['label'] ?? $s['var']);
+        $label->setAttribute('for', $s['var']);
+        $label->setAttribute('title', $s['label'] ?? $s['var']);
+        $div->appendChild($label);
 
         $select = $this->html->createElement('select');
         $select->setAttribute('type', $s['type']);
@@ -590,10 +595,5 @@ class XMPPtoForm
                 $select->appendChild($option);
             }
         }
-
-        $label = $this->html->createElement('label', $s['label'] ?? $s['var']);
-        $label->setAttribute('for', $s['var']);
-        $label->setAttribute('title', $s['label'] ?? $s['var']);
-        $container->appendChild($label);
     }
 }

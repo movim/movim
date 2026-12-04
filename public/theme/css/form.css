@@ -32,7 +32,7 @@ form div>.select>select {
 
 form div:not(.checkbox):not(.radio)>label {
     position: absolute;
-    top: -0.75rem;
+    transform: translateY(-1rem);
     left: 1rem;
     padding: 0 1rem;
     border-radius: 1rem;
