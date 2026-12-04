@@ -302,6 +302,7 @@ function getPicture(?string $key, string $placeholder, ImageSize $size = ImageSi
         ImageSize::L => [210, false],
         ImageSize::M => [120, false],
         ImageSize::S => [50, false],
+        ImageSize::B => [1280, 640],
         ImageSize::O => [false, false],
     };
 

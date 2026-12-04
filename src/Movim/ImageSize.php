@@ -9,5 +9,6 @@ enum ImageSize: string
     case L = 'l';
     case M = 'm';
     case S = 's';
+    case B = 'b';
     case O = 'o';
 };

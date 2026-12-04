@@ -364,10 +364,13 @@ class SpaceInfo extends Base
 
         $key = $server . $node . 'banner';
 
+        $width = 1280;
+        $height = 640;
+
         $image = new Image;
         $image->fromBase64($form->photobin->value);
         $image->setKey($key);
-        $image->save(format: 'jpeg', quality: 60, directory: IMAGES_DIR);
+        $image->save(format: 'jpeg', width: $width, height: $height, directory: IMAGES_DIR);
 
         // Reload the freshly compressed picture
         $image->load('jpeg', directory: IMAGES_DIR);
@@ -375,8 +378,8 @@ class SpaceInfo extends Base
         $this->xmpp(new SetMetadata)
             ->setTo($server)
             ->setNode($node)
-            ->setWidthMetadata(1280)
-            ->setHeightMetadata(640)
+            ->setWidthMetadata($width)
+            ->setHeightMetadata($height)
             ->setItemIdMetadata(Avatar::SPACE_BANNER_METADATA)
             ->setWithPublishOption(false)
             ->setUrl(Image::getOrCreate($key, format: 'jpeg', noTime: true, directory: IMAGES_DIR))
