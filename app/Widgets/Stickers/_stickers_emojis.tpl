@@ -133,9 +133,9 @@
     {/if}
 </section>
 
-<ul class="list">
-    <li class="search">
-        <form name="search" onsubmit="return false;">
+<form name="search" onsubmit="return false;">
+    <ul class="list">
+        <li class="main">
             <div>
                 <input name="keyword" autocomplete="off"
                     title="{$c->__('message.emoji_help')}"
@@ -144,6 +144,6 @@
                         Stickers.setEmojisEvent({if=" $mid"}{$mid}{/if});"
                     type=" text">
             </div>
-        </form>
-    </li>
-</ul>
+        </li>
+    </ul>
+</form>

@@ -347,27 +347,16 @@ main:not(.enabled) #chat_widget {
     pointer-events: none;
 }
 
-#chat_widget .chat_box>ul.list>li:not(:empty) {
-    min-height: 0;
+#chat_widget .chat_box>form>ul.list>li:not(:empty) {
     padding-left: 2rem;
-    padding-top: 0.5rem;
-    padding-right: 0.5rem;
-    padding-bottom: 0.75rem;
-    border-radius: 0;
+    padding-right: 1rem;
 }
 
-#chat_widget .chat_box>ul.list>li form {
-    position: relative;
-    margin: 0 0.5rem;
-    padding: 0;
-    padding-right: 0.5rem;
-}
-
-#chat_widget .chat_box>ul.list>li>.control {
+#chat_widget .chat_box>form>ul.list>li>.control {
     transition: transform 0.2s;
 }
 
-#chat_widget .chat_box>ul.list>li>.control.attach.enabled {
+#chat_widget .chat_box>form>ul.list>li>.control.attach.enabled {
     transform: rotate(45deg);
     font-variation-settings: 'FILL' 1;
 }
