@@ -17,7 +17,7 @@ input:-webkit-autofill:active {
     -webkit-text-fill-color: rgba(var(--movim-font), 0.87) !important;
 }
 
-form div:has(>input:not([type=checkbox]):not([type=radio])),
+form div:has(>input:not([type=checkbox]):not([type=radio]):not([type=range])),
 form div:has(>textarea),
 form div:has(.select) {
     position: relative;
@@ -30,7 +30,7 @@ form div input[required]:not([type=checkbox])+label:after {
     margin-left: 0.5rem;
 }
 
-form div>input:not([type=checkbox]):not([type=radio]),
+form div>input:not([type=checkbox]):not([type=radio]):not([type=range]),
 form div>textarea,
 form div>.select>select {
     outline: 1px solid rgba(var(--movim-font), 0.12);
