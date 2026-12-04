@@ -7,6 +7,7 @@
                 </span>
                 <div>
                     <div class="select">
+                        <label for="mam">{$c->__('config.mam_text')}</label>
                         <select name="mam" id="mam" value="{$default}" onchange="Config_ajaxMAMSetConfig(this.value)">
                             <option
                                 {if="$default == 'never'"}selected="selected"{/if}
@@ -25,7 +26,6 @@
                             </option>
                         </select>
                     </div>
-                    <label for="mam">{$c->__('config.mam_text')}</label>
                 </div>
             </li>
         </ul>
