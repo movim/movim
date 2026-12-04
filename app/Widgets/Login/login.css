@@ -74,7 +74,7 @@ body main {
     position: absolute;
     z-index: -1;
     color: rgba(var(--movim-font), 0.54);
-    box-shadow: none;
+    outline: none;
 }
 
 #login_error code {
