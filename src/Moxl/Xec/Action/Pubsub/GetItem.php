@@ -93,28 +93,14 @@ class GetItem extends Action
                     requestAvatarUrl(
                         jid: $this->_to,
                         node: $this->_node,
-                        url: (string) $item->metadata->info->attributes()->url
-                    )->then(function (ResponseInterface $response) {
-                        $this->method('avatar');
-                        $this->pack([
-                            'server' => $this->_to,
-                            'node' => $this->_node,
-                        ]);
-                        $this->deliver();
-                    });
-                } elseif (
-                    isset($item->metadata)
-                    && (string) $item->metadata->attributes()->xmlns == Avatar::SPACE_BANNER_METADATA
-                    && isset($item->metadata->info)
-                    && isset($item->metadata->info->attributes()->url)
-                ) {
-                    requestAvatarUrl(
-                        jid: $this->_to,
-                        node: $this->_node,
                         url: (string) $item->metadata->info->attributes()->url,
-                        banner:true
-                    )->then(function (ResponseInterface $response) {
-                        $this->method('space_banner');
+                        banner: $item->attributes()->id == Avatar::SPACE_BANNER_METADATA
+                    )->then(function (ResponseInterface $response) use ($item) {
+                        $this->method(
+                            $item->attributes()->id == Avatar::SPACE_BANNER_METADATA
+                                ? 'space_banner'
+                                : 'avatar'
+                        );
                         $this->pack([
                             'server' => $this->_to,
                             'node' => $this->_node,

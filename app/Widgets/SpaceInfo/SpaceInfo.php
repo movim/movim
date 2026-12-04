@@ -366,11 +366,16 @@ class SpaceInfo extends Base
         // Reload the freshly compressed picture
         $image->load('jpeg', directory: IMAGES_DIR);
 
+        $width = 1280;
+        $height = 640;
+
         $this->xmpp(new AvatarSet)
             ->setTo($server)
             ->setNode($node)
+            ->setWidthMetadata($width)
+            ->setHeightMetadata($height)
             ->setItemIdMetadata(Avatar::SPACE_BANNER_METADATA)
-            ->setUrl(Image::getOrCreate($key, format: 'jpeg', noTime: true, directory: IMAGES_DIR))
+            ->setUrl(Image::getOrCreate($key, width: $width, height: $height, format: 'jpeg', noTime: true, directory: IMAGES_DIR))
             ->setData($image->toBase())
             ->request();
     }
