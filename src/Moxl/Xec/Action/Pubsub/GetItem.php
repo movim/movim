@@ -102,6 +102,25 @@ class GetItem extends Action
                         ]);
                         $this->deliver();
                     });
+                } elseif (
+                    isset($item->metadata)
+                    && (string) $item->metadata->attributes()->xmlns == Avatar::SPACE_BANNER_METADATA
+                    && isset($item->metadata->info)
+                    && isset($item->metadata->info->attributes()->url)
+                ) {
+                    requestAvatarUrl(
+                        jid: $this->_to,
+                        node: $this->_node,
+                        url: (string) $item->metadata->info->attributes()->url,
+                        banner:true
+                    )->then(function (ResponseInterface $response) {
+                        $this->method('space_banner');
+                        $this->pack([
+                            'server' => $this->_to,
+                            'node' => $this->_node,
+                        ]);
+                        $this->deliver();
+                    });
                 } elseif ($item->conference && $item->conference->attributes()->xmlns == 'urn:xmpp:bookmarks:1') {
                     // Ensure that we actually have a Space subscription to the node
                     $subscription = $this->me->subscriptions()

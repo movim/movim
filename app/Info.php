@@ -213,6 +213,11 @@ class Info extends Model
         return empty($this->getFeaturesAttribute());
     }
 
+    public function getColorAttribute(): string
+    {
+        return stringToColor($this->server . $this->node);
+    }
+
     public function getNameAttribute()
     {
         return isset($this->attributes['name'])
@@ -268,6 +273,11 @@ class Info extends Model
     public function getPicture(ImageSize $size = ImageSize::M, ?string $placeholder = null): string
     {
         return getPicture($this->attributes['avatarhash'] ?? null, $placeholder ?? $this->node, $size);
+    }
+
+    public function getBanner(ImageSize $size = ImageSize::XXL, ?string $placeholder = null)
+    {
+        return getPicture($this->attributes['bannerhash'] ?? null, $placeholder ?? $this->node, $size);
     }
 
     public function getDeviceIcon()

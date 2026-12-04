@@ -14,3 +14,8 @@
 #spaceinfo_widget li.subheader span.second.notify {
     font-weight: normal;
 }
+
+#spaceinfo_widget header {
+    height: 10rem;
+    border-radius: 1rem 1rem 0;
+}

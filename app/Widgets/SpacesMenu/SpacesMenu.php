@@ -33,6 +33,7 @@ class SpacesMenu extends Base
         $this->registerEvent('pubsubsubscription_remove_handle', 'onPubsubSubscription');
         $this->registerEvent('pubsubsubscription_get_handle', 'onPubsubSubscription');
         $this->registerEvent('pubsub_getitem_avatar', 'onPubsubAvatar');
+        $this->registerEvent('pubsub_getitem_space_banner', 'onPubsubAvatar');
         $this->registerEvent('space_getrooms_handle', 'onRooms');
         $this->registerEvent('space_subscribe_errorclosednode', 'onClosedNode');
         $this->registerEvent('space_subscribe_erroritemnotfound', 'onItemNotFound');

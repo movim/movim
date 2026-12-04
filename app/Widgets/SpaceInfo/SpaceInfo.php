@@ -331,7 +331,45 @@ class SpaceInfo extends Base
         $this->xmpp(new AvatarSet)
             ->setTo($server)
             ->setNode($node)
-            ->setItemIdMetadata(Avatar::SPACE_NODE_METADATA)
+            ->setItemIdMetadata(Avatar::SPACE_AVATAR_METADATA)
+            ->setUrl(Image::getOrCreate($key, format: 'jpeg', noTime: true, directory: IMAGES_DIR))
+            ->setData($image->toBase())
+            ->request();
+    }
+
+    public function ajaxGetBanner(string $server, string $node)
+    {
+        if (! validateServerNode($server, $node)) {
+            return;
+        }
+
+        $this->dialog($this->view('_spaceinfo_banner', [
+            'info' => Info::where('server', $server)
+                ->where('node', $node)
+                ->first(),
+        ]));
+    }
+
+    public function ajaxSetBanner(string $server, string $node, \stdClass $form)
+    {
+        if (! validateServerNode($server, $node)) {
+            return;
+        }
+
+        $key = $server . $node . 'banner';
+
+        $image = new Image;
+        $image->fromBase64($form->photobin->value);
+        $image->setKey($key);
+        $image->save(format: 'jpeg', quality: 60, directory: IMAGES_DIR);
+
+        // Reload the freshly compressed picture
+        $image->load('jpeg', directory: IMAGES_DIR);
+
+        $this->xmpp(new AvatarSet)
+            ->setTo($server)
+            ->setNode($node)
+            ->setItemIdMetadata(Avatar::SPACE_BANNER_METADATA)
             ->setUrl(Image::getOrCreate($key, format: 'jpeg', noTime: true, directory: IMAGES_DIR))
             ->setData($image->toBase())
             ->request();

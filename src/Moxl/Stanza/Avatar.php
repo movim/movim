@@ -6,9 +6,11 @@ use Moxl\Utils;
 
 class Avatar
 {
-    public const SPACE_NODE_METADATA = 'urn:xmpp:spaces:avatar:metadata:0';
     public const NODE_DATA = 'urn:xmpp:avatar:data';
     public const NODE_METADATA = 'urn:xmpp:avatar:metadata';
+    public const CONTACT_BANNER = 'urn:xmpp:movim-banner:0';
+    public const SPACE_AVATAR_METADATA = 'urn:xmpp:spaces:avatar:metadata:0';
+    public const SPACE_BANNER_METADATA = 'urn:xmpp:spaces:banner:metadata:0';
 
     public static $nodeConfig = [
         'FORM_TYPE' => 'http://jabber.org/protocol/pubsub#publish-options',
@@ -19,7 +21,7 @@ class Avatar
         'pubsub#max_items' => '1',
     ];
 
-    public static function get($node = false)
+    public static function get(?string $node = null)
     {
         $dom = new \DOMDocument('1.0', 'UTF-8');
         $pubsub = $dom->createElementNS('http://jabber.org/protocol/pubsub', 'pubsub');

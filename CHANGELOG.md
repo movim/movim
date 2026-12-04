@@ -8,6 +8,8 @@ v0.35.6 (master)
 * Improvements and fixes in the WebRTC ICE flow
 * Properly parse HTML5 <source/> tags in purifyHTML
 * Introduce Promise based XMPP queries, refactor and cleanup code to use it
+* Add banner support from Spaces (XEP-0503)
+* Change banners CSS in Movim and add a blur effect
 
 v0.35.5
 ---------------------------

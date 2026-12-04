@@ -76,7 +76,7 @@ class AvatarHandler
                     if ($node != null) {
                         Info::where('server', $jid)
                             ->where('node', $node)
-                            ->update(['avatarhash' => $hash]);
+                            ->update([$banner == true ? 'bannerhash' : 'avatarhash' => $hash]);
 
                         $key = $hash;
                     } elseif ($banner == true) {

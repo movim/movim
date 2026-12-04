@@ -1,23 +1,25 @@
 <section class="scroll">
+    <header class="big top color {$subscription->info->color}"
+        style="background-image: url('{$subscription->info->getBanner(\Movim\ImageSize::XL)}');">
+        <ul class="list thick">
+            <li class="block">
+                <span class="primary icon bubble gray">
+                    <img src="{$subscription->info->getPicture(placeholder: $subscription->info->name)}">
+                </span>
+                <div>
+                    <a class="button color transparent active" onclick="SpaceInfo_ajaxGetAvatar('{$subscription->server}', '{$subscription->node}'); Drawer.clear('spaceinfo_config');" title="{$c->__('button.edit')}">
+                        <i class="material-symbols">person_edit</i>
+                    </a>
+
+                    <a class="button color transparent oppose active" onclick="SpaceInfo_ajaxGetBanner('{$subscription->server}', '{$subscription->node}'); Drawer.clear('spaceinfo_config');" title="{$c->__('button.edit')}">
+                        <i class="material-symbols">landscape_2</i>
+                    </a>
+                </div>
+            </li>
+        </ul>
+    </header>
     <form name="spaceinfo_config" oninput="MovimUtils.formSetDirty('spaceinfo_config')">
         <div>
-            <ul class="list thick">
-                <li class="active" onclick="SpaceInfo_ajaxGetAvatar('{$subscription->server}', '{$subscription->node}'); Drawer.clear('spaceinfo_config');">
-                    <span class="primary icon bubble gray">
-                        <img src="{$subscription->info->getPicture(placeholder: $subscription->info->name)}">
-                    </span>
-                    <span class="control icon gray">
-                        <i class="material-symbols">edit</i>
-                    </span>
-                    <span class="control icon gray">
-                        <i class="material-symbols">chevron_right</i>
-                    </span>
-                    <div>
-                        <p>{$c->__('page.avatar')}</p>
-                        <p>{$c->__('button.edit')}</p>
-                    </div>
-                </li>
-            </ul>
             <ul class="list">
                 <li>
                     <span class="primary icon gray">

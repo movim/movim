@@ -64,7 +64,7 @@ class GetRooms extends Action
             }
 
             if (
-                $item->attributes()->id == Avatar::SPACE_NODE_METADATA
+                $item->attributes()->id == Avatar::SPACE_AVATAR_METADATA
                 && isset($item->metadata)
                 && (string) $item->metadata->attributes()->xmlns == Avatar::NODE_METADATA
                 && isset($item->metadata->info)
@@ -76,6 +76,26 @@ class GetRooms extends Action
                     url: (string) $item->metadata->info->attributes()->url
                 )->then(function (ResponseInterface $response) {
                     $this->method('avatar');
+                    $this->pack([
+                        'server' => $this->_to,
+                        'node' => $this->_node,
+                    ]);
+                    $this->deliver();
+                });
+            } elseif (
+                $item->attributes()->id == Avatar::SPACE_BANNER_METADATA
+                && isset($item->metadata)
+                && (string) $item->metadata->attributes()->xmlns == Avatar::NODE_METADATA
+                && isset($item->metadata->info)
+                && isset($item->metadata->info->attributes()->url)
+            ) {
+                requestAvatarUrl(
+                    jid: $this->_to,
+                    node: $this->_node,
+                    url: (string) $item->metadata->info->attributes()->url,
+                    banner: true
+                )->then(function (ResponseInterface $response) {
+                    $this->method('space_banner');
                     $this->pack([
                         'server' => $this->_to,
                         'node' => $this->_node,

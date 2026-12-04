@@ -1,32 +1,36 @@
-<ul class="list middle">
-    <li>
-        <span class="primary icon bubble space">
-            <img src="{$subscription->info->getPicture(placeholder: $subscription->info->name)}">
-        </span>
-        {if="$subscription->info"}
-            <span class="control icon gray active" onclick="SpaceInfo_ajaxInvite('{$subscription->server}', '{$subscription->node}')"
-                title="{$c->__('spaceinfo.invite_title')}">
-                <i class="material-symbols">person_add</i>
+
+<header class="big top color {$subscription->info->color}"
+    style="background-image: url('{$subscription->info->getBanner(\Movim\ImageSize::XL)}');">
+    <ul class="list middle">
+        <li>
+            <span class="primary icon bubble space">
+                <img src="{$subscription->info->getPicture(placeholder: $subscription->info->name)}">
             </span>
-        {/if}
-        <span class="control icon gray active divided" onclick="SpaceInfo_ajaxEditMember('{$subscription->server}', '{$subscription->node}')"
-            title="{$c->__('spaceinfo.config_title')}">
-            <i class="material-symbols">tune</i>
-        </span>
-        <div>
-            <p class="line">
-                {autoescape="off"}{$subscription->info->name|addEmojis}{/autoescape}
-            </p>
-            <p class="line two" {if="!empty($subscription->info->description)"}title="{$subscription->info->description}"{/if}>
-                {if="!empty($subscription->info->description)"}
-                    {autoescape="off"}{$subscription->info->description|addEmojis}{/autoescape}
-                {else}
-                    {$subscription->info->server}
-                {/if}
-            </p>
-        </div>
-    </li>
-</ul>
+            {if="$subscription->info"}
+                <span class="control icon active white" onclick="SpaceInfo_ajaxInvite('{$subscription->server}', '{$subscription->node}')"
+                    title="{$c->__('spaceinfo.invite_title')}">
+                    <i class="material-symbols">person_add</i>
+                </span>
+            {/if}
+            <span class="control icon active white divided" onclick="SpaceInfo_ajaxEditMember('{$subscription->server}', '{$subscription->node}')"
+                title="{$c->__('spaceinfo.config_title')}">
+                <i class="material-symbols">tune</i>
+            </span>
+            <div>
+                <p class="line">
+                    {autoescape="off"}{$subscription->info->name|addEmojis}{/autoescape}
+                </p>
+                <p class="line two" {if="!empty($subscription->info->description)"}title="{$subscription->info->description}"{/if}>
+                    {if="!empty($subscription->info->description)"}
+                        {autoescape="off"}{$subscription->info->description|addEmojis}{/autoescape}
+                    {else}
+                        {$subscription->info->server}
+                    {/if}
+                </p>
+            </div>
+        </li>
+    </ul>
+</header>
 
 <ul class="list divided">
     <li class="subheader">

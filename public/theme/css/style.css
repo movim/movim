@@ -350,6 +350,11 @@ img.avatar {
     max-width: 210px;
 }
 
+img.banner {
+    max-width: calc(100% - 2rem);
+    margin: 1rem;
+}
+
 span.avatar.icon {
     height: 25rem;
     width: 25rem;

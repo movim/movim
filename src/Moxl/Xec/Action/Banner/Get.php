@@ -9,13 +9,12 @@ use React\Http\Message\Response;
 
 class Get extends Action
 {
-    protected $_to;
-    protected $_node = false;
+    protected string $_to;
 
     public function request()
     {
         $this->store();
-        $this->iq(Avatar::get('urn:xmpp:movim-banner:0'), to: $this->_to, type: 'get');
+        $this->iq(Avatar::get(Avatar::CONTACT_BANNER), to: $this->_to, type: 'get');
     }
 
     public function handle(?\SimpleXMLElement $stanza = null, ?\SimpleXMLElement $parent = null)

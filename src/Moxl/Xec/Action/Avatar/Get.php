@@ -9,8 +9,8 @@ use React\Http\Message\Response;
 
 class Get extends Action
 {
-    protected $_to;
-    protected $_node = false;
+    protected string $_to;
+    protected ?string $_node = null;
 
     public function request()
     {
