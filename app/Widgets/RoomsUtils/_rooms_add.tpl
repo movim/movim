@@ -57,47 +57,6 @@
                             <p>{$c->__('room.channel_text')}</p>
                         </div>
                     </li>
-                </ul>
-            </div>
-            <div>
-                <input
-                    {if="isset($conference)"}
-                        value="{$conference->name}"
-                    {elseif="isset($info)"}
-                        value="{$info->name}"
-                    {elseif="isset($name)"}
-                        value="{$name}"
-                    {/if}
-                    name="name"
-                    placeholder="{$c->__('chatrooms.name_placeholder')}"
-                    onblur="RoomsUtils_ajaxResolveSlug(this.value)"
-                    required />
-                <label>{$c->__('general.name')}</label>
-            </div>
-        {/if}
-
-        {if="isset($id) && !$create"}
-            <input type="hidden" value="{$id}" name="jid"/>
-        {else}
-            <div id="bookmarkmucadd_jid">
-                <input
-                    name="jid"
-                    {if="isset($mucservice)"}
-                        placeholder="chatroom@{$mucservice->server}"
-                    {else}
-                        placeholder="chatroom@server.com"
-                    {/if}
-                    type="email"
-                    list="suggestions"
-                    oninput="Rooms.cleanId(this); Rooms.suggest()"
-                    required />
-                <label>{$c->__('chatrooms.id')}</label>
-            </div>
-        {/if}
-
-        <div>
-            <ul class="list">
-                {if="!$create"}
                     <li>
                         <div>
                             <input
@@ -109,10 +68,55 @@
                                     value="{$name}"
                                 {/if}
                                 name="name"
-                                type="hidden"
+                                placeholder="{$c->__('chatrooms.name_placeholder')}"
+                                onblur="RoomsUtils_ajaxResolveSlug(this.value)"
                                 required />
+                            <label>{$c->__('general.name')}</label>
                         </div>
                     </li>
+                </ul>
+            </div>
+        {/if}
+
+        {if="isset($id) && !$create"}
+            <input type="hidden" value="{$id}" name="jid"/>
+        {else}
+            <div>
+                <ul class="list">
+                    <li>
+                        <div id="bookmarkmucadd_jid">
+                            <input
+                                name="jid"
+                                {if="isset($mucservice)"}
+                                    placeholder="chatroom@{$mucservice->server}"
+                                {else}
+                                    placeholder="chatroom@server.com"
+                                {/if}
+                                type="email"
+                                list="suggestions"
+                                oninput="Rooms.cleanId(this); Rooms.suggest()"
+                                required />
+                            <label>{$c->__('chatrooms.id')}</label>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        {/if}
+
+        <div>
+            <ul class="list">
+                {if="!$create"}
+                    <input
+                        {if="isset($conference)"}
+                            value="{$conference->name}"
+                        {elseif="isset($info)"}
+                            value="{$info->name}"
+                        {elseif="isset($name)"}
+                            value="{$name}"
+                        {/if}
+                        name="name"
+                        type="hidden"
+                        required />
                 {/if}
 
                 <li>

@@ -54,16 +54,24 @@
             <form
                 method="post" action="login"
                 name="login">
-                <div {if="$maxsessionsreached"}class="disabled"{/if}>
-                    <input type="text" id="complete" tabindex="-1"/>
-                    <input type="text" pattern="^.+@.+$" name="username" id="username" autofocus required
-                        placeholder="username@server.com" >
-                    <label for="username">{$c->__('form.username')}</label>
-                </div>
-                <div {if="$maxsessionsreached"}class="disabled"{/if}>
-                    <input type="password" name="password" id="password" required
-                        placeholder="{$c->__('form.password')}"/>
-                    <label for="password">{$c->__('form.password')}</label>
+                <div>
+                    <ul class="list">
+                        <li>
+                            <div {if="$maxsessionsreached"}class="disabled"{/if}>
+                                <input type="text" id="complete" tabindex="-1"/>
+                                <input type="text" pattern="^.+@.+$" name="username" id="username" autofocus required
+                                    placeholder="username@server.com" >
+                                <label for="username">{$c->__('form.username')}</label>
+                            </div>
+                        </li>
+                        <li>
+                            <div {if="$maxsessionsreached"}class="disabled"{/if}>
+                                <input type="password" name="password" id="password" required
+                                    placeholder="{$c->__('form.password')}"/>
+                                <label for="password">{$c->__('form.password')}</label>
+                            </div>
+                        </li>
+                    </ul>
                 </div>
 
                 <ul class="list thin">

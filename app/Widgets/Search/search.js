@@ -78,7 +78,7 @@ var Search = {
         clearTimeout(Search.timer);
 
         if (value !== '') {
-            document.querySelector('#searchbar li.search').classList.add('searching');
+            document.querySelector('#searchbar li.main').classList.add('searching');
         }
 
         Search.timer = setTimeout(() => {
@@ -90,7 +90,7 @@ var Search = {
 
     searchClear : function() {
         if (document.querySelector('#searchbar')) {
-            document.querySelector('#searchbar li.search').classList.remove('searching');
+            document.querySelector('#searchbar li.main').classList.remove('searching');
         }
     }
 }

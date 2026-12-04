@@ -42,9 +42,13 @@
     </ul>
 
     <form onsubmit="return: false;" name="metadata">
-        <div>
-            <textarea id="title" type="text" dir="auto" name="title" required placeholder="{$c->__('publish.placeholder')}" spellcheck="false"></textarea>
-        </div>
+        <ul class="list">
+            <li>
+                <div>
+                    <textarea id="title" type="text" dir="auto" name="title" required placeholder="{$c->__('publish.placeholder')}" spellcheck="false"></textarea>
+                </div>
+            </li>
+        </ul>
     </form>
 
     <div id="publishactions">

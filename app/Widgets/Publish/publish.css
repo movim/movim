@@ -28,14 +28,6 @@
     min-height: 25rem;
 }
 
-#publish span.privacy form>div .checkbox>input[type="checkbox"]+label,
-#publish span.comments_disabled form>div .checkbox>input[type="checkbox"]+label {
-    top: 0.5rem;
-    left: 0.5rem;
-    height: 3rem;
-    width: 3rem;
-}
-
 section#sidebar:has(+#publish) {
     opacity: 0;
     transition: opacity 0.3s ease-in-out;
@@ -46,9 +38,9 @@ section#sidebar:has(+#publish div[data-type="article"]):hover {
     opacity: 1;
 }
 
-#publish span.privacy form>div .checkbox>input[type="checkbox"]:checked+label,
-#publish span.comments_disabled form>div .checkbox>input[type="checkbox"]:checked+label {
-    left: 2.5rem;
+#publish span.privacy,
+#publish span.comments_disabled {
+    margin-right: 1rem;
 }
 
 #publish span.privacy form>div .checkbox>input[type="checkbox"]+label i:before {
@@ -79,8 +71,9 @@ section#sidebar:has(+#publish div[data-type="article"]):hover {
 
 #publish form[data-type="brief"] div#title label {
     top: initial;
-    bottom: -3rem;
+    bottom: -1rem;
     right: 0;
+    left: auto;
 }
 
 #publish #publish_open_link_preview:empty,

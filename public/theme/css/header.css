@@ -21,7 +21,7 @@ header.big span.control.icon a i {
 
 header.big.top {
     border-radius: 0 0 1rem 1rem;
-    padding-top: 15rem;
+    padding-top: 8rem;
     margin-bottom: 1rem;
     box-shadow: var(--elevation-1);
     overflow: hidden;

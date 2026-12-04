@@ -12,6 +12,10 @@
     border-radius: 2rem 2rem 0 0;
 }
 
+.drawer footer {
+    padding: 0 0.75rem;
+}
+
 .drawer.tiny {
     height: auto;
 }

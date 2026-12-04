@@ -50,23 +50,27 @@
             </div>
         </li>
     </ul>
-    <ul class="list middle">
-        <li>
-            <div>
-                <p class="title">{autoescape="off"}{$story->title|linkify}{/autoescape}</p>
-            </div>
-        </li>
-        {if="!$story->isMine($c->me) && $story->contact"}
-        <li class="comment">
-            <span class="control icon active" onclick="StoriesViewer.sendComment({$story->id})">
-                <i class="material-symbols">send</i>
-            </span>
-            <form name="storycomment" onsubmit="return false;">
+    <div class="bottom">
+        <ul class="list middle">
+            <li>
                 <div>
-                    <input name="comment" autocomplete="off" type="text" {if="$story->contact"}placeholder="{$c->__('stories.comment', $story->contact->truename)}"{/if} onfocus="StoriesViewer.pause()" onblur="StoriesViewer_ajaxStart()">
+                    <p class="title">{autoescape="off"}{$story->title|linkify}{/autoescape}</p>
                 </div>
+            </li>
+        </ul>
+        {if="!$story->isMine($c->me) && $story->contact"}
+            <form name="storycomment" onsubmit="return false;">
+                <ul class="list">
+                    <li class="main">
+                        <span class="control icon active" onclick="StoriesViewer.sendComment({$story->id})">
+                            <i class="material-symbols">send</i>
+                        </span>
+                        <div>
+                            <input name="comment" autocomplete="off" type="text" {if="$story->contact"}placeholder="{$c->__('stories.comment', $story->contact->truename)}"{/if} onfocus="StoriesViewer.pause()" onblur="StoriesViewer_ajaxStart()">
+                        </div>
+                    </li>
+                </ul>
             </form>
-        </li>
         {/if}
-    </ul>
+    </div>
 </article>

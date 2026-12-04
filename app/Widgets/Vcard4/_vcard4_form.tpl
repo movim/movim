@@ -24,7 +24,7 @@
                     <i class="material-symbols">id_card</i>
                 </span>
                 <div>
-                    <input type="pronouns" name="pronouns" value="{$contact->pronouns ?? ''}" placeholder="{$c->__('general.pronouns_example')}">
+                    <input type="text" name="pronouns" value="{$contact->pronouns ?? ''}" placeholder="{$c->__('general.pronouns_example')}">
                     <label for="pronouns">{$c->__('general.pronouns')}</label>
                 </div>
             </li>

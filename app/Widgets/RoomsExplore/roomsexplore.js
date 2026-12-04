@@ -15,7 +15,7 @@ var RoomsExplore = {
         clearTimeout(RoomsExplore.timer);
 
         if (value !== '') {
-            document.querySelector('#roomsexplore_bar li.search').classList.add('searching');
+            document.querySelector('#roomsexplore_bar li.main').classList.add('searching');
         }
 
         RoomsExplore.timer = setTimeout(() => {
@@ -24,6 +24,6 @@ var RoomsExplore = {
     },
 
     searchClear: function () {
-        document.querySelector('#roomsexplore_bar li.search')?.classList.remove('searching');
+        document.querySelector('#roomsexplore_bar li.main')?.classList.remove('searching');
     }
 }

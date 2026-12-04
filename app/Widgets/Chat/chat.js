@@ -221,7 +221,7 @@ var Chat = {
         document.querySelector('#embed')?.replaceChildren();
 
         // In case it was in edit mode
-        textarea.parentNode.parentNode.parentNode.classList.remove('edit');
+        textarea.closest('li.main').classList.remove('edit');
         textarea.focus();
 
         if (Chat.sent) return;
@@ -454,7 +454,7 @@ var Chat = {
             } else if (event.key == 'Escape'
                 && (this.value == '' || Chat.edit == true)) {
                 localStorage.removeItem(textarea.dataset.jid + '_message');
-                textarea.parentNode.parentNode.parentNode.classList.remove('edit');
+                textarea.closest('li.main').classList.remove('edit');
                 Chat.clearReplace();
             }
         };
@@ -643,7 +643,7 @@ var Chat = {
         Chat.edit = true;
         var textarea = Chat.getTextarea();
         textarea.value = value;
-        textarea.parentNode.parentNode.parentNode.classList.add('edit');
+        textarea.closest('li.main').classList.add('edit');
 
         if (mid) {
             textarea.dataset.mid = mid;

@@ -123,7 +123,7 @@
     object-fit: cover;
 }
 
-#storiesviewer article.story ul.list {
+#storiesviewer article.story div.bottom {
     position: absolute;
     bottom: 0.5rem;
     width: 100%;
@@ -167,8 +167,6 @@
     color: white;
     z-index: 1;
     position: relative;
-}
-
-#storiesviewer form[name=storycomment] div:after {
-    backdrop-filter: blur(0.5rem);
+    backdrop-filter: blur(1rem);
+    padding-left: 2rem;
 }

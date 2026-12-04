@@ -9,10 +9,6 @@ ul.list>li {
     transition: background-color 0.15s ease;
 }
 
-ul.list:not(.divided)>li {
-    border-radius: 1rem;
-}
-
 ul.list.compact>li:not(.subheader) {
     flex-direction: column;
     align-items: flex-start;
@@ -46,6 +42,7 @@ ul.list li>* {
 
 ul.list li:not(.subheader)>div {
     padding: 0.25rem 0;
+    position: relative;
 }
 
 ul.list.thin li:not(.subheader)>div {
@@ -71,12 +68,34 @@ ul.tabs>li:hover {
     user-select: none;
 }
 
-ul.list.active>li:hover:not(.subheader):not(.color),
-ul.list.active.all>li:hover:not(.color),
-ul.list>li.active:hover:not(.color),
-ul.list.active>li.active:not(.subheader):not(.color),
-ul.tabs>li:hover {
+ul.list.active>li:hover:not(.subheader):not(.color):before,
+ul.list.active.all>li:hover:not(.color):before,
+ul.list>li.active:hover:not(.color):before,
+ul.list.active>li.active:not(.subheader):not(.color):before {
+    content: '';
+    display: block;
+    position: absolute;
+    top: 0.25rem;
+    left: 0.25rem;
+    width: calc(100% - 0.5rem);
+    height: calc(100% - 0.5rem);
     background-color: rgba(var(--movim-element-action), 0.1);
+    border-radius: 1rem;
+}
+
+ul.list.divided.active>li:hover:not(.subheader):not(.color):before,
+ul.list.divided.active.all>li:hover:not(.color):before,
+ul.list.divided>li.active:hover:not(.color):before,
+ul.list.divided.active>li.active:not(.subheader):not(.color):before,
+ul.list.card.active>li:hover:not(.subheader):not(.color):before,
+ul.list.card.active.all>li:hover:not(.color):before,
+ul.list.card>li.active:hover:not(.color):before,
+ul.list.card.active>li.active:not(.subheader):not(.color):before {
+    height: 100%;
+    width: 100%;
+    top: 0;
+    left: 0;
+    border-radius: 0;
 }
 
 ul.list>li>span.active:hover {
@@ -96,8 +115,8 @@ ul.list>li>div.bubble:not(.file):hover {
 
 /* Clicked list items */
 
-ul.list.active>li:active:not(.subheader):not(.color),
-ul.list.active.all>li:active:not(.color),
+ul.list.active>li:active:not(.subheader):not(.color):before,
+ul.list.active.all>li:active:not(.color):before,
 ul.tabs>li:active:not(.color) {
     background-color: rgba(var(--movim-element-action), 0.2);
 }
@@ -334,41 +353,17 @@ ul.list li.subheader.sticky {
     z-index: 1;
 }
 
-/* Search forms */
+/* Main forms */
 
-ul.list:has(>li.search) {
-    padding-top: 1rem;
-}
-
-ul.list>li.main form div:after,
-ul.list>li.comment form div:after,
-ul.list>li.search form div:after {
-    content: "";
-    display: block;
-    width: 100%;
-    height: 100%;
-    background-color: rgb(var(--movim-background));
-    transition: background-color 0.2s ease-in-out;
-    position: absolute;
-    top: 0;
+form ul.list>li.main div input,
+form ul.list>li.main div textarea {
     border-radius: 3rem;
-    pointer-events: none;
+    padding-left: 5.5rem;
+    transition: padding-left 0.1s ease-in-out;
 }
 
-ul.list>li.comment form div:after {
-    background-color: rgba(255, 255, 255, 0.1);
-}
-
-ul.list>li.comment form div,
-ul.list>li.search form div {
-    min-height: 0;
-}
-
-ul.list>li.main.edit form div:before,
-ul.list>li.comment form div:before,
-ul.list>li.search form div:before {
+form ul.list>li.main div:before {
     font-family: 'Material Symbols';
-    content: "\e8b6";
     display: block;
     font-size: 3rem;
     color: rgba(var(--movim-font), 0.5);
@@ -379,41 +374,13 @@ ul.list>li.search form div:before {
     z-index: 1;
 }
 
-
-ul.list>li.comment form div::before {
-    content: "\e261";
-    color: white;
-    z-index: 1;
+form[name=search] ul.list>li.main div:before {
+    content: "\e8b6";
 }
 
-ul.list>li.search.searching form div:before {
+form[name=search] ul.list>li.main.searching div:before {
     content: "\e863";
     animation: spin 2s linear infinite;
-}
-
-ul.list>li.comment form input,
-ul.list>li.search form input {
-    margin-right: 2rem;
-    margin-left: 5.5rem;
-    box-shadow: none;
-    padding: 1.75rem 0;
-    line-height: 2rem;
-    max-width: calc(100% - 7rem);
-}
-
-ul.list>li.comment form input:focus,
-ul.list>li.search form input:focus {
-    box-shadow: none;
-}
-
-ul.list>li.main form div:focus-within:after,
-ul.list>li.search form div:focus-within:after {
-    box-shadow: var(--elevation-1);
-    background-color: rgba(var(--movim-background), 0.8);
-}
-
-ul.list>li.comment form div:focus-within::after {
-    background-color: rgba(255, 255, 255, 0.2);
 }
 
 /* Tabs */
@@ -461,6 +428,10 @@ ul.tabs>li {
     height: 100%;
     box-sizing: border-box;
     border-radius: 1rem 1rem 0 0;
+}
+
+ul.tabs>li:hover {
+    background-color: rgba(var(--movim-element-action), 0.1);
 }
 
 ul.tabs.reversed>li {

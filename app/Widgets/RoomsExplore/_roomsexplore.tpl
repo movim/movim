@@ -17,9 +17,9 @@
     <ul class="list divided spaced middle" id="roomsexplore_global"></ul>
 </section>
 <footer id="roomsexplore_bar">
-    <ul class="list">
-        <li class="search">
-            <form name="search" onsubmit="return false;">
+    <form name="search" onsubmit="return false;">
+        <ul class="list">
+            <li class="main">
                 <div>
                     <input name="keyword" autocomplete="off"
                         title="{$c->__('search.keyword')}"
@@ -27,7 +27,7 @@
                         oninput="RoomsExplore.searchSomething(this.value)"
                         type="text">
                 </div>
-            </form>
-        </li>
-    </ul>
+            </li>
+        </ul>
+    </form>
 </footer>

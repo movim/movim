@@ -89,13 +89,15 @@
 }
 
 #publishstories form {
-    background-image: linear-gradient(to bottom, transparent, rgba(var(--movim-background-main), 1) 100%);
-    padding: 1.5rem 2rem;
     box-sizing: border-box;
     bottom: 7.25rem;
     border-radius: 2rem;
     animation: fadeIn 0.5s;
     transition: bottom 0.3s, max-width 0.3s;
+}
+
+#publishstories form textarea {
+    backdrop-filter: blur(1rem);
 }
 
 #publishstories canvas,

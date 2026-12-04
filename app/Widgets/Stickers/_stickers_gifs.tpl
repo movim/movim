@@ -8,18 +8,18 @@
     </div>
 </section>
 <footer>
-    <ul id="gifssearchbar" class="list">
-        <li class="search">
-            <form name="search" onsubmit="return false;">
+    <form name="search" onsubmit="return false;">
+        <ul id="gifssearchbar" class="list">
+            <li class="main">
                 <div>
                     <input name="keyword" autocomplete="off"
                         title="{$c->__('sticker.keyword')}"
                         placeholder="{$c->__('sticker.keyword')}"
                         type="text">
                 </div>
-            </form>
-        </li>
-    </ul>
+            </li>
+        </ul>
+    </form>
     <ul class="tabs reversed narrow">
         <li onclick="Stickers_ajaxShow('{$jid}')" class="active">
             <a href="#" onclick="listIconClick(event)">

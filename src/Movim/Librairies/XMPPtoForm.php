@@ -11,6 +11,7 @@ class XMPPtoForm
     private string $formType;
     private $stanza;
     private \DOMDocument $html;
+    private \DomElement $list;
 
     public function __construct(
         private ?User $user = null,
@@ -18,6 +19,10 @@ class XMPPtoForm
         private ?bool $title = true
     ) {
         $this->html = new \DOMDocument('1.0', 'UTF-8');
+
+        $this->list = $this->html->createElement('ul');
+        $this->list->setAttribute('class', 'list');
+        $this->html->appendChild($this->list);
     }
 
     public function getHTML(\SimpleXMLElement $xmpp, $stanza = false)
@@ -224,9 +229,11 @@ class XMPPtoForm
 
     private function outGeneric($s)
     {
-        $div = $this->html->createElement('div');
-        $div->setAttribute('class', 'element');
-        $this->html->appendChild($div);
+        $li = $this->html->createElement('li');
+        $this->list->appendChild($li);
+
+        $container = $this->html->createElement('div');
+        $li->appendChild($container);
 
         $input = $this->html->createElement('input');
         $input->setAttribute('type', $s);
@@ -234,11 +241,11 @@ class XMPPtoForm
         $input->setAttribute('name', 'generic_' . $s);
         $input->setAttribute('required', 'required');
 
-        $div->appendChild($input);
+        $container->appendChild($input);
 
         $label = $this->html->createElement('label', $s);
         $label->setAttribute('for', $s);
-        $div->appendChild($label);
+        $container->appendChild($label);
     }
 
     private function outTitle($s)
@@ -302,19 +309,13 @@ class XMPPtoForm
             ]);
         }
 
-        $container = $this->html->createElement('div');
-        $container->setAttribute('class', in_array($s['var'], $disabledCheckbox)
-            ? 'control disabled'
-            : 'control');
-
-        $this->html->appendChild($container);
-
-        $ul = $this->html->createElement('ul');
-        $ul->setAttribute('class', 'list fill');
-        $container->appendChild($ul);
-
         $li = $this->html->createElement('li');
-        $ul->appendChild($li);
+
+        if ( in_array($s['var'], $disabledCheckbox)) {
+            $li->setAttribute('class','disabled');
+        }
+
+        $this->list->appendChild($li);
 
         $primary = $this->html->createElement('span');
         $primary->setAttribute('class', 'primary icon gray');
@@ -358,8 +359,11 @@ class XMPPtoForm
 
     private function outTextarea($s)
     {
+        $li = $this->html->createElement('li');
+        $this->list->appendChild($li);
+
         $container = $this->html->createElement('div');
-        $this->html->appendChild($container);
+        $li->appendChild($container);
 
         $textarea = $this->html->createElement('textarea');
         $textarea->setAttribute('type', $s['type']);
@@ -404,8 +408,11 @@ class XMPPtoForm
 
     private function outInput($s, $type = false, $forceValue = null)
     {
+        $li = $this->html->createElement('li');
+        $this->list->appendChild($li);
+
         $container = $this->html->createElement('div');
-        $this->html->appendChild($container);
+        $li->appendChild($container);
 
         if ($s['var'] == 'muc#roomconfig_roomsecret') {
             $container->setAttribute('class', 'disabled');
@@ -461,8 +468,11 @@ class XMPPtoForm
 
     private function outSelectPubsubNode($s)
     {
+        $li = $this->html->createElement('li');
+        $this->list->appendChild($li);
+
         $container = $this->html->createElement('div');
-        $this->html->appendChild($container);
+        $li->appendChild($container);
 
         $div = $this->html->createElement('div');
         $div->setAttribute('class', 'select');
@@ -516,8 +526,11 @@ class XMPPtoForm
 
     private function outList($s, bool $multi = false)
     {
+        $li = $this->html->createElement('li');
+        $this->list->appendChild($li);
+
         $container = $this->html->createElement('div');
-        $this->html->appendChild($container);
+        $li->appendChild($container);
 
         $div = $this->html->createElement('div');
         $div->setAttribute('class', $multi ? 'select multi' : 'select');

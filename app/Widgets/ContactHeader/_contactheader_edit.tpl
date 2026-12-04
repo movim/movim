@@ -13,33 +13,42 @@
     </ul>
     <form name="manage">
         <div>
-            <input
-                name="alias"
-                id="alias"
-                placeholder="{$c->__('edit.alias')}"
-                {if="$roster->name"}
-                    value="{$roster->name}"
-                {else}
-                    value="{$roster->truename}"
-                {/if}"/>
-            <label for="alias">{$c->__('edit.alias')}</label>
+            <ul class="list">
+                <li>
+                    <div>
+                        <input
+                            name="alias"
+                            id="alias"
+                            placeholder="{$c->__('edit.alias')}"
+                            {if="$roster->name"}
+                                value="{$roster->name}"
+                            {else}
+                                value="{$roster->truename}"
+                            {/if}"/>
+                        <label for="alias">{$c->__('edit.alias')}</label>
+                    </div>
+                </li>
+                <li>
+                    <div>
+                        <datalist id="group_list" style="display: none;">
+                            {if="is_array($groups)"}
+                                {loop="$groups"}
+                                    <option value="{$value ?? ''}"/>
+                                {/loop}
+                            {/if}
+                        </datalist>
+                        <input
+                            name="group"
+                            list="group_list"
+                            id="group"
+                            placeholder="{$c->__('edit.group')}"
+                            value="{$roster->group ?? ''}"/>
+                        <label for="group">{$c->__('edit.group')}</label>
+                    </div>
+                </li>
+            </ul>
         </div>
-        <div>
-            <datalist id="group_list" style="display: none;">
-                {if="is_array($groups)"}
-                    {loop="$groups"}
-                        <option value="{$value ?? ''}"/>
-                    {/loop}
-                {/if}
-            </datalist>
-            <input
-                name="group"
-                list="group_list"
-                id="group"
-                placeholder="{$c->__('edit.group')}"
-                value="{$roster->group ?? ''}"/>
-            <label for="group">{$c->__('edit.group')}</label>
-        </div>
+
         <input type="hidden" name="jid" value="{$roster->jid}"/>
     </form>
 </section>

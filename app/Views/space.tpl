@@ -21,9 +21,6 @@
         <?php $this->widget('Chat');?>
         <?php $this->widget('ChatActions');?>
         <div role="menu">
-            <?php if ($this->user?->hasPubsub() && $this->user?->hasUpload()) { ?>
-                <?php $this->widget('Stories');?>
-            <?php } ?>
             <?php $this->widget('SpaceInfo');?>
             <?php $this->widget('SpaceRooms');?>
             <?php $this->widget('RoomsUtils');?>

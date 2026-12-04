@@ -237,30 +237,20 @@ main:not(.enabled) #chat_widget {
     max-width: 100%;
 }
 
-#chat_widget .chat_box form>div {
-    min-height: 0;
-    padding: 1.5rem 0;
-}
-
-#chat_widget .chat_box form textarea {
+#chat_widget .chat_box form ul.list>li.main div {
     padding: 0;
-    margin: 0 2rem;
-    max-height: 50vh;
-    overflow: hidden;
-    box-shadow: none;
-    width: calc(100% - 4rem);
-    transition: margin-left 0.1s ease-in-out;
 }
 
-#chat_widget .chat_box ul.list>li.main.edit form div:before {
+#chat_widget .chat_box form ul.list>li.main div textarea {
+    padding-left: 2rem;
+}
+
+#chat_widget .chat_box form ul.list>li.main.edit div textarea {
+    padding-left: 5.5rem;
+}
+
+#chat_widget .chat_box form ul.list>li.main.edit div:before {
     content: "\e3c9";
-    top: 0;
-    line-height: 6rem;
-}
-
-#chat_widget .chat_box ul.list>li.main.edit form textarea {
-    margin-left: 5.5rem;
-    width: calc(100% - 7.5rem);
 }
 
 #chat_widget .chat_box form textarea~span.encrypted,
@@ -285,14 +275,9 @@ main:not(.enabled) #chat_widget {
 #chat_widget .chat_box form textarea[data-encryptedstate="disabled"]~span.control.icon.encrypted_disabled,
 #chat_widget .chat_box form textarea[data-encryptedstate="build"]~span.control.icon.encrypted_loading {
     display: inline-block;
-    font-size: 2.75rem;
-    line-height: 6rem;
-    height: 6rem;
-    position: absolute;
-    right: 0;
-    top: 0;
-    padding: 0 1.5rem;
-    z-index: 1;
+    top: 0.25rem;
+    margin-left: 0.5rem;
+    width: 4rem;
     color: rgba(var(--movim-font), 0.68);
 }
 
@@ -382,11 +367,11 @@ main:not(.enabled) #chat_widget {
     font-variation-settings: 'FILL' 1;
 }
 
-#chat_widget .chat_box.compose>ul.list>li>ul.list.actions,
-#chat_widget .chat_box.compose>ul.list>li #dictaphone_toggle,
-#chat_widget .chat_box:not(.compose)>ul.list>li>.control.attach~.control.send:not(.emojis),
-#chat_widget .chat_box.compose>ul.list>li>.control.attach~.control:not(.send):not(.emojis),
-#chat_widget .chat_box.compose>ul.list>li>.control:not(.send):not(.emojis) {
+#chat_widget .chat_box.compose>form>ul.list>li>ul.list.actions,
+#chat_widget .chat_box.compose>form>ul.list>li #dictaphone_toggle,
+#chat_widget .chat_box:not(.compose)>form>ul.list>li>.control.attach~.control.send:not(.emojis),
+#chat_widget .chat_box.compose>form>ul.list>li>.control.attach~.control:not(.send):not(.emojis),
+#chat_widget .chat_box.compose>form>ul.list>li>.control:not(.send):not(.emojis) {
     display: none;
 }
 
@@ -553,10 +538,6 @@ main:not(.enabled) #chat_widget {
     cursor: pointer;
     background-color: rgba(var(--movim-font), 0.05);
     border-radius: 0.5rem;
-}
-
-#chat_widget textarea#chat_textarea~span.control:hover {
-    border-radius: 0.5rem 3rem 3rem 0.5rem;
 }
 
 #chat_widget div.quoted {
@@ -934,10 +915,6 @@ ul.list li>div.bubble.file div.file a span.size:after {
     width: auto;
 }
 
-/*#chat_widget .bubble ul.card.list li p:first-child {
-    margin-right: 2rem;
-}*/
-
 #chat_widget .bubble ul.card.list li span.primary:not(.thumb) {
     margin: 1rem 0;
 }
@@ -1009,7 +986,7 @@ ul.list li>div.bubble.file div.file a span.size:after {
 
 /* Composing state */
 
-#chat_widget .contained section > ul.state > li {
+#chat_widget .contained section>ul.state>li {
     animation: fadeIn 0.2s, slideUp 0.2s 0.1s var(--decelerate-easing) forwards;
     transform: translateY(100%);
 }
@@ -1057,7 +1034,7 @@ ul.list li>div.bubble.file div.file a span.size:after {
     animation-delay: 0.4s;
 }
 
-#chat_widget ul.state .bubble:not(.file) > div:last-child {
+#chat_widget ul.state .bubble:not(.file)>div:last-child {
     padding-right: 7rem;
 }
 

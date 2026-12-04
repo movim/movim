@@ -1,234 +1,126 @@
-/* Form */
-
-input {
-    filter: none;
+input,
+textarea,
+select {
+    background-color: transparent;
+    field-sizing: content;
+    border: none;
+    resize: none;
 }
 
-li>form {
-    display: block;
-}
-
-form>div:not(.clear):not(.control) {
-    min-height: 9rem;
+form div:has(>input:not([type=checkbox]):not([type=radio])),
+form div:has(>textarea),
+form div:has(.select) {
     position: relative;
-    box-sizing: border-box;
+    margin: 1rem 0;
 }
 
-form>div.compact:not(.clear):not(.control) {
-    min-height: 0;
-}
-
-form>div label {
-    position: absolute;
-    top: 1.5rem;
-    text-overflow: ellipsis;
-    overflow: hidden;
-    white-space: nowrap;
-    max-width: calc(100% - 3rem);
-    user-select: none;
-}
-
-form>div textarea[required]+label:after,
-form>div input[required]:not([type=checkbox])+label:after {
+form div textarea[required]+label:after,
+form div input[required]:not([type=checkbox])+label:after {
     content: '✱';
     margin-left: 0.5rem;
 }
 
-form>div.icon {
-    padding-left: 9rem;
-}
-
-form>div textarea {
-    field-sizing: content;
-    border: none;
-    resize: none;
-    line-height: 3rem;
+form div>input:not([type=checkbox]):not([type=radio]),
+form div>textarea,
+form div>.select>select {
+    outline: 1px solid rgba(var(--movim-font), 0.12);
+    border-radius: 0.5rem;
+    width: 100%;
     box-sizing: border-box;
+    padding: 1.5rem 2rem;
 }
 
-form>div .select:has(option:nth-child(2)):after {
+form div:not(.checkbox):not(.radio)>label {
+    position: absolute;
+    top: -0.75rem;
+    left: 1rem;
+    padding: 0 1rem;
+    border-radius: 1rem;
+    backdrop-filter: blur(8px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 80%;
+}
+
+form div>span.supporting {
+    line-height: 2.25rem;
+    font-size: 1.5rem;
+    color: rgba(var(--movim-font), 0.60);
+    display: inline-block;
+    margin-top: 1rem;
+}
+
+form div.select select {
+    appearance: base-select;
+    -moz-appearance: none;
+}
+
+form div.select:has(option:nth-child(2)):after {
     font-family: 'Material Symbols';
     content: "\e5c5";
     display: block;
     font-size: 4rem;
     color: rgba(var(--movim-font), 0.75);
     position: absolute;
-    bottom: 0rem;
+    top: 1rem;
     pointer-events: none;
-    inset-inline-end: 0;
+    inset-inline-end: 1rem;
 }
 
-form>div .select:hover:after {
-    color: rgba(var(--movim-font), 0.6);
+/* Checkbox */
+
+form div.checkbox {
+    position: relative;
+    top: calc(50% - 2rem);
 }
 
-form>div .select select {
-    -webkit-appearance: none;
-    -moz-appearance: none;
-    appearance: none;
-    width: 100%;
-    background-color: transparent;
-    background-image: none;
-    padding-bottom: 1rem;
-    mask-image: linear-gradient(to right, black calc(100% - 15rem), transparent);
-}
-
-*[dir="rtl"] form>div .select select {
-    mask-image: linear-gradient(to left, black calc(100% - 15rem), transparent);
-}
-
-form>div .select:not(:has(option:nth-child(2))) {
+form div.checkbox>input[type="checkbox"] {
+    opacity: 0;
     pointer-events: none;
 }
 
-/* Placeholders to mimic FF */
-
-input:-webkit-autofill,
-input:-webkit-autofill:hover,
-input:-webkit-autofill:focus,
-input:-webkit-autofill:active {
-    transition: background-color 0s 50000s;
-    -webkit-text-fill-color: rgba(var(--movim-font), 0.87) !important;
-}
-
-/* Webkit weird CSS, sic */
-
-form>div .select select,
-form>div input:not([type=submit]),
-form>div textarea {
-    outline-width: 0;
-}
-
-form>div .select select option,
-form>div .select select optgroup {
-    background-color: rgb(var(--movim-background-main));
-}
-
-form>div .select,
-form>div input:not([type=submit]),
-form>div textarea {
-    display: block;
-    padding: 1rem 0;
-    padding-top: 4rem;
-    width: 100%;
-    background-color: transparent;
-    margin-bottom: 1rem;
-
-    -webkit-appearance: none;
-    /* iOS */
-    border-radius: 0;
-    /* iOS */
-    overflow: hidden;
-    /* Fixme */
-
-    position: relative;
-    z-index: 1;
-}
-
-form>div .select,
-form>div input:not([type=submit]),
-form>div textarea {
-    box-shadow: 0px 1px 0px rgba(var(--movim-font), 0.12);
-}
-
-form>div>img,
-form>div>p {
-    padding-top: 1.5rem;
-}
-
-form>div .select {
-    position: relative;
-    padding-top: 4rem;
-    padding-bottom: 0;
-}
-
-form>div.compact>.select,
-form>div.compact>input:not([type=submit]),
-form>div.compact>textarea {
-    padding-top: 2.5rem;
-}
-
-/* Supporting text */
-ul.list li div span.supporting,
-form div>span.supporting {
-    line-height: 2.25rem;
-    font-size: 1.5rem;
-    color: rgba(var(--movim-font), 0.60);
-    display: inline-block;
-    margin-bottom: 1rem;
-}
-
-/* Webkit hack */
-form>div input:not([type=submit]):-webkit-autofill {
-    -webkit-box-shadow: 0 0 0 50px transparent inset;
-}
-
-form>div input:not([type=submit]):-webkit-autofill:focus {
-    box-shadow: none;
-    -webkit-text-fill-color: rgba(var(--movim-font), 0.87);
-}
-
-/* File */
-
-input[type=file] {
-    max-width: 100%;
-    margin-top: 1rem;
-}
-
-/* Checkbox element */
-
-form>div .checkbox>input[type="checkbox"],
-form>div .radio>input[type="radio"] {
-    display: inline;
-    width: 0;
-    height: 0;
-    position: initial;
-}
-
-form>div .checkbox {
-    position: relative;
-    width: 6rem;
-    height: 4rem;
-    margin-top: calc(50% - 2rem);
-    direction: ltr;
-    left: -1rem;
-}
-
-form>div ul.list .control .checkbox {
-    left: 0;
-}
-
-form>div .checkbox>input[type="checkbox"]:before {
-    content: '';
+form div.checkbox>input[type="checkbox"]+label {
     display: block;
     position: absolute;
-    height: 100%;
-    width: 100%;
-    border: 0.3rem solid rgba(var(--movim-font), 0.2);
-    background-color: rgba(var(--movim-font), 0.12);
+    left: 0;
+    height: 4rem;
+    width: 6rem;
     box-sizing: border-box;
     transition: background-color 0.3s ease;
     top: 0;
-}
-
-form>div .checkbox>input[type="checkbox"]:before {
     border-radius: 4rem;
+    border: 0.3rem solid rgba(var(--movim-font), 0.2);
+    background-color: rgba(var(--movim-font), 0.12);
+    backdrop-filter: none;
 }
 
-form>div .checkbox>input[type="checkbox"]:focus:before {
+form div.checkbox>input[type="checkbox"]:focus+label {
     outline: 3px solid var(--movim-accent);
     outline-offset: 2px;
 }
 
-form>div .checkbox>input[type="checkbox"]+label {
+form div.checkbox>input[type="checkbox"]+label i {
+    line-height: 3.5rem;
+    font-size: 1.75rem;
+    position: absolute;
+    right: 0.7rem;
+}
+
+form div.checkbox>input[type="checkbox"]+label:hover {
+    cursor: pointer;
+}
+
+form div.checkbox>input[type="checkbox"]+label:after {
+    content: '';
     z-index: 1;
     display: block;
     background-color: rgba(var(--movim-font), 0.2);
     width: 2rem;
     height: 2rem;
     border-radius: 2rem;
-    top: 1rem;
-    left: 1rem;
+    top: calc(50% - 1rem);
+    left: 0.75rem;
     position: absolute;
     font-size: 2rem;
     text-align: center;
@@ -236,34 +128,35 @@ form>div .checkbox>input[type="checkbox"]+label {
     transition: left 0.3s ease, top 0.2s ease, width 0.2s ease, height 0.2s ease, box-shadow 0.1s ease;
 }
 
-form>div .checkbox>input[type="checkbox"]+label i {
-    vertical-align: middle;
-    color: rgba(var(--movim-font), 0.5);
-    line-height: 1.75em;
-    font-size: 1.75rem;
-}
-
-form>div .checkbox:hover>input[type="checkbox"]+label {
+form div.checkbox:hover>input[type="checkbox"]+label:after {
     cursor: pointer;
     box-shadow: 0 0 0 1.75rem rgba(var(--movim-font), 0.05);
 }
 
-form>div .checkbox>input[type="checkbox"]:checked+label {
+form div.checkbox>input[type="checkbox"]:checked+label:after {
     color: white;
     width: 3rem;
     height: 3rem;
-    left: 1.25em;
-    top: 0.25em;
+    left: 1.05em;
+    top: calc(50% - 1.5rem);
     background-color: white;
-}
-
-form>div .checkbox>input[type="checkbox"]:checked+label i {
-    color: var(--movim-accent);
 }
 
 /* Radio */
 
-form>div .radio>input[type="radio"]+label {
+form div.radio {
+    display: flex;
+    align-items: center;
+    height: 100%;
+}
+
+form div.radio>input[type="radio"] {
+    opacity: 0;
+    pointer-events: none;
+    width: 0;
+}
+
+form div.radio>input[type="radio"]+label {
     display: inline-block;
     width: 2rem;
     height: 2rem;
@@ -272,46 +165,29 @@ form>div .radio>input[type="radio"]+label {
     border-style: solid;
     border-color: gray;
     transition: box-shadow 0.1s ease;
-    margin: 1.25rem;
     margin-bottom: 0;
+    padding: 0;
+    left: auto;
 }
 
-form>div .radio>input[type="radio"]:focus+label {
+form div.radio>input[type="radio"]:focus+label {
     outline: 3px solid var(--movim-accent);
     outline-offset: 2px;
 }
 
-form>div .radio>input[type="radio"]+label:hover {
+form div.radio>input[type="radio"]+label:hover {
     cursor: pointer;
     background-color: rgba(var(--movim-font), 0.1);
     box-shadow: 0 0 0 1.5rem rgba(var(--movim-font), 0.1);
 }
 
-form>div .radio>input[type="radio"]:checked+label {
+form div.radio>input[type="radio"]:checked+label {
     box-shadow: inset 0 0 0 0.4rem rgb(var(--movim-background-main));
 
 }
 
-form>div .radio>input[type="radio"]:checked+label:hover {
+form div.radio>input[type="radio"]:checked+label:hover {
     box-shadow: inset 0 0 0rem 0.4rem rgb(var(--movim-background-main)), 0 0 0 1.55rem rgba(var(--movim-font), 0.05);
-}
-
-/* Disabled */
-
-form>div input:disabled,
-form>div input:disabled+label,
-form>div select:disabled,
-form>div select:disabled+label,
-form>div textarea:disabled,
-form>div textarea:disabled+label {
-    opacity: 0.5;
-}
-
-/* Readonly */
-
-form>div input[readonly],
-form>div textarea[readonly] {
-    opacity: 0.75;
 }
 
 /* Button */

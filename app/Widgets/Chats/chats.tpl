@@ -10,7 +10,7 @@
         {/loop}
     </li>
 </ul>
-<ul id="chats" class="list middle active divided spaced">
+<ul id="chats" class="list middle active">
     {autoescape="off"}
         {$c->prepareChats()}
     {/autoescape}

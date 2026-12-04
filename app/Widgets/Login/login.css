@@ -70,11 +70,9 @@ body main {
 
 #login_widget input#complete {
     position: absolute;
-    top: 0;
     z-index: -1;
     color: rgba(var(--movim-font), 0.54);
     box-shadow: none;
-    width: calc(100% - 3rem);
 }
 
 #login_error code {

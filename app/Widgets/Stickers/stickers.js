@@ -60,7 +60,7 @@ var Stickers = {
                 Stickers.stickersPage = 0;
 
                 if (search.value !== '') {
-                    document.querySelector('#gifssearchbar li.search').classList.add('searching');
+                    document.querySelector('#gifssearchbar li.main').classList.add('searching');
                     Stickers_ajaxSearchGifs(search.value, Stickers.stickersPage);
                 }
             }, 400);
@@ -68,7 +68,7 @@ var Stickers = {
     },
     setGifsEvents() {
         if (search.value !== '') {
-            document.querySelector('#gifssearchbar li.search').classList.remove('searching');
+            document.querySelector('#gifssearchbar li.main').classList.remove('searching');
         }
 
         const gifs = document.querySelectorAll('#gifs video');

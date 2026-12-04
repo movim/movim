@@ -102,8 +102,8 @@ main>header a,
 span.icon span.counter,
 span.icon[data-counter]:after,
 span.icon.composing:after,
-form>div .checkbox>input[type="checkbox"]:checked:before,
-form>div .radio>input[type="radio"]:checked+label {
+form div.checkbox>input[type="checkbox"]:checked+label,
+form div.radio>input[type="radio"]:checked+label {
     border-color: var(--movim-accent);
     background-color: var(--movim-accent);
     color: white;
@@ -371,7 +371,7 @@ span.icon:not(.composing):not([data-counter]):not(.story).status.dnd:after,
 
 form>div>input:focus:invalid,
 form>div>input:focus:required {
-    box-shadow: 0px 2px 0px var(--p-red);
+    outline-color: var(--p-red);
 }
 
 form>div>input:invalid,
@@ -426,7 +426,7 @@ a.normal {
     color: inherit;
 }
 
-form>div .checkbox:before {
+form div.checkbox:before {
     background-color: var(--movim-accent);
 }
 
@@ -435,8 +435,9 @@ form textarea:focus:not(:invalid)+label {
     color: var(--movim-accent);
 }
 
-form>div .select:has(:focus),
+form div.select select:focus,
 form input:focus:not(:invalid):not(.button),
 form textarea:focus:not(:invalid):not(.button) {
-    box-shadow: 0px 2px 0px var(--movim-accent);
+    outline-color: var(--movim-accent);
+    outline-width: 2px;
 }

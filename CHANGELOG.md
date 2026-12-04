@@ -11,6 +11,8 @@ v0.35.6 (master)
 * Add banner support from Spaces (XEP-0503)
 * Change banners CSS in Movim and add a blur effect
 * Removing the old URL format redirection
+* Important refactoring and simplification of the forms layout and related CSS
+* Move the form inputs to Material Design 3
 
 v0.35.5
 ---------------------------
