@@ -1,3 +1,3 @@
-MovimWebsocket.attach(() => {
+MovimWebsocket.initiate(() => {
     Stories_ajaxHttpGet();
 });

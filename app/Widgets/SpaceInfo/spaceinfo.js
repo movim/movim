@@ -1,4 +1,4 @@
-MovimWebsocket.attach(function () {
+MovimWebsocket.initiate(() => {
     if (MovimUtils.urlParts().page == 'space') {
         SpaceInfo_ajaxHttpGet(
             MovimUtils.urlParts().params[0],

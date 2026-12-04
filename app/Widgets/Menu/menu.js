@@ -27,8 +27,11 @@ var Menu = {
     }
 };
 
-MovimWebsocket.attach(function() {
+MovimWebsocket.initiate(() => {
     Menu.init();
+});
+
+MovimWebsocket.attach(() => {
     Notif_ajaxClear('news');
     Notif.current('news');
 });
