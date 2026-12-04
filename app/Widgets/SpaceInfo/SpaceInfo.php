@@ -11,7 +11,6 @@ use Movim\Image;
 use Movim\Librairies\XMPPtoForm;
 use Movim\Widget\Base;
 use Moxl\Stanza\Avatar;
-use Moxl\Xec\Action\Avatar\Set as AvatarSet;
 use Moxl\Xec\Action\Avatar\SetMetadata;
 use Moxl\Xec\Action\Muc\Destroy;
 use Moxl\Xec\Action\Muc\SetAffiliations;
