@@ -76,25 +76,6 @@ class Route extends Base
                     $i++;
                 }
             }
-        } else {
-            // Old url format, lets redirect
-            $this->fix($_GET, $_SERVER['QUERY_STRING']);
-
-            $gets = array_keys($_GET);
-            $uri = reset($gets);
-            unset($_GET[$uri]);
-            $request = explode('/', $uri);
-
-            $page = array_shift($request);
-
-            foreach ($request as $key => $value) {
-                $request[$key] = rawurldecode($value);
-            }
-
-            if ($page > 0 && isset($this->routes[$page])) {
-                header('Location: ' . Route::urlize($page, $request));
-                exit;
-            }
         }
 
         if (empty($this->_page) || $this->_page == 'main') {
