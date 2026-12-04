@@ -49,25 +49,25 @@
             </a>
         </li>
     </ul>
-    <ul class="list">
-        {if="isset($replyblock)"}
-            <br />
+    <form onsubmit="return false;" name="brief" data-type="{$type}">
+        <ul class="list">
+            {if="isset($replyblock)"}
+                <br />
+                <li>
+                    <span class="control icon gray active"
+                        onclick="Publish.clearReply()">
+                        <i class="material-symbols">close</i>
+                    </span>
+                    <div>
+                        <ul class="list card middle" id="publishreply">
+                            {autoescape="off"}
+                                {$replyblock}
+                            {/autoescape}
+                        </ul>
+                    </div>
+                </li>
+            {/if}
             <li>
-                <span class="control icon gray active"
-                      onclick="Publish.clearReply()">
-                    <i class="material-symbols">close</i>
-                </span>
-                <div>
-                    <ul class="list card middle" id="publishreply">
-                        {autoescape="off"}
-                            {$replyblock}
-                        {/autoescape}
-                    </ul>
-                </div>
-            </li>
-        {/if}
-        <li>
-            <form onsubmit="return false;" name="brief" data-type="{$type}">
                 <input type="hidden" name="id" value="{$draft->id}">
                 <div id="title">
                     <textarea
@@ -80,6 +80,8 @@
                         type="text">{$draft->title ?? ''}</textarea>
                     <label for="desc">{if="$type == 'article'"}{$c->__('publish.title')}{/if} <span class="save"><i class="material-symbols">check</i></span></label>
                 </div>
+            </li>
+            <li>
                 <div id="content">
                     <textarea
                         dir="auto"
@@ -89,9 +91,9 @@
                     <label for="desc">{$c->__('publish.content')} <span class="save"><i class="material-symbols">check</i></span></label>
                     <span class="supporting"><i class="material-symbols">lightbulb</i> {$c->__('publish.help_hashtag')}</span>
                 </div>
-            </form>
-        </li>
-    </ul>
+            </li>
+        </ul>
+    </form>
     <ul class="list flex card middle" id="publishembeds">
         {loop="$draft->embeds"}
             {autoescape="off"}

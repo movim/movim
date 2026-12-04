@@ -158,7 +158,7 @@ class Publish extends Base
                 return;
             }
 
-            $this->xmpp(new PostPublish)
+            $p = $this->xmpp(new PostPublish)
                 ->setFrom($this->me->id)
                 ->setTo($draft->server)
                 ->setNode($draft->node)
