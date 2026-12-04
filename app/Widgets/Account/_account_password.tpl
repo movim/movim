@@ -3,14 +3,24 @@
     <br />
 
     <form name="password">
-        <div>
-            <input type="password" placeholder="Choose a nice password" name="password"/>
-            <label>{$c->__('account.password')}</label>
-        </div>
-        <div>
-            <input type="password" placeholder="Type your password again" name="password_confirmation"/>
-            <label>{$c->__('account.password_confirmation')}</label>
-        </div>
+        <ul class="list">
+            <li>
+                <span class="primary icon gray">
+                    <i class="material-symbols">password</i>
+                </span>
+                <div>
+                    <input type="password" placeholder="Choose a nice password" name="password"/>
+                    <label>{$c->__('account.password')}</label>
+                </div>
+            </li>
+            <li>
+                <span class="primary icon"></span>
+                <div>
+                    <input type="password" placeholder="Type your password again" name="password_confirmation"/>
+                    <label>{$c->__('account.password_confirmation')}</label>
+                </div>
+            </li>
+        </ul>
     </form>
 </section>
 <footer>
