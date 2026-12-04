@@ -15,7 +15,7 @@ class SetMetadata extends Action
     protected ?string $_url = null;
     protected int $_widthMetadata = 350;
     protected int $_heightMetadata = 350;
-    protected bool $_withPublishOption = true;
+    protected bool $_withpublishoption = true;
 
     public function request()
     {
@@ -27,7 +27,7 @@ class SetMetadata extends Action
             itemId: $this->_itemIdMetadata,
             width: $this->_widthMetadata,
             height: $this->_heightMetadata,
-            withPublishOption: $this->_withPublishOption
+            withPublishOption: $this->_withpublishoption
         ), to: $this->_to, type: 'set');
     }
 
@@ -93,7 +93,7 @@ class SetMetadata extends Action
             ->setData(Avatar::$nodeConfig)
             ->request();
 
-        $this->_withPublishOption = false;
+        $this->_withpublishoption = false;
         $this->request();
     }
 }

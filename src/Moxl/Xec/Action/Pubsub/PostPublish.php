@@ -14,7 +14,7 @@ class PostPublish extends Action
     private $_repost;
 
     // See https://github.com/processone/ejabberd/issues/3044#issuecomment-1605349858
-    protected $_withPublishOption = true;
+    protected $_withpublishoption = true;
 
     public function __construct()
     {
@@ -30,7 +30,7 @@ class PostPublish extends Action
 
         $this->store();
         $this->iq(
-            Pubsub::postPublish($this->_node, $this->_atom, $this->_withPublishOption),
+            Pubsub::postPublish($this->_node, $this->_atom, $this->_withpublishoption),
             to: $this->_to,
             type: 'set'
         );
@@ -202,7 +202,7 @@ class PostPublish extends Action
             ->setData(Pubsub::generateConfig($this->_node))
             ->request();
 
-        $this->_withPublishOption = false;
+        $this->_withpublishoption = false;
         $this->request();
     }
 

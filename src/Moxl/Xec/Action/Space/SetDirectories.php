@@ -14,7 +14,7 @@ class SetDirectories extends Action
     protected ?Collection $_directories;
     protected string $_to;
     protected string $_node;
-    protected bool $_withPublishOption = true;
+    protected bool $_withpublishoption = true;
 
     public function request()
     {
@@ -22,7 +22,7 @@ class SetDirectories extends Action
         $this->iq(Bookmark2::setDirectories(
             directories: $this->_directories,
             node: $this->_node,
-            withPublishOption: $this->_withPublishOption,
+            withPublishOption: $this->_withpublishoption,
             nodeConfig: Space::NODE_CONFIG,
         ), to: $this->_to, type: 'set');
     }
@@ -97,7 +97,7 @@ class SetDirectories extends Action
             ->setData(Space::NODE_CONFIG)
             ->request();
 
-        $this->_withPublishOption = false;
+        $this->_withpublishoption = false;
         $this->request();
     }
 }

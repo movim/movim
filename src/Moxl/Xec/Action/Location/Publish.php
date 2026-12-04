@@ -10,12 +10,12 @@ use Moxl\Xec\Action\Pubsub\SetConfig;
 class Publish extends Action
 {
     protected $_geo;
-    protected bool $_withPublishOption = true;
+    protected bool $_withpublishoption = true;
 
     public function request()
     {
         $this->store();
-        $this->iq(Location::publish($this->_geo, $this->_withPublishOption), type: 'set');
+        $this->iq(Location::publish($this->_geo, $this->_withpublishoption), type: 'set');
     }
 
     public function setGeo(array $geo)
@@ -56,7 +56,7 @@ class Publish extends Action
             ->setData(Location::$nodeConfig)
             ->request();
 
-        $this->_withPublishOption = false;
+        $this->_withpublishoption = false;
         $this->request();
     }
 }

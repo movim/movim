@@ -11,7 +11,7 @@ use Moxl\Xec\Action\Pubsub\SetConfig;
 class SetRoom extends Action
 {
     protected ?Conference $_conference = null;
-    protected bool $_withPublishOption = true;
+    protected bool $_withpublishoption = true;
 
     public function request()
     {
@@ -19,7 +19,7 @@ class SetRoom extends Action
         $this->iq(Bookmark2::set(
             $this->_conference,
             node: $this->_conference->space_node,
-            withPublishOption: $this->_withPublishOption,
+            withPublishOption: $this->_withpublishoption,
             nodeConfig: Space::NODE_CONFIG,
         ), to: $this->_conference->space_server, type: 'set');
     }
@@ -51,7 +51,7 @@ class SetRoom extends Action
             ->setData(Space::NODE_CONFIG)
             ->request();
 
-        $this->_withPublishOption = false;
+        $this->_withpublishoption = false;
         $this->request();
     }
 }

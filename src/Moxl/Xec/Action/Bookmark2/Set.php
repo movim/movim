@@ -11,7 +11,7 @@ class Set extends Action
 {
     protected ?Conference $_conference = null;
     protected ?string $_version = '1';
-    protected bool $_withPublishOption = true;
+    protected bool $_withpublishoption = true;
 
     public function request()
     {
@@ -19,7 +19,7 @@ class Set extends Action
         $this->iq(Bookmark2::set(
             $this->_conference,
             version: $this->_version,
-            withPublishOption: $this->_withPublishOption
+            withPublishOption: $this->_withpublishoption
         ), type: 'set');
     }
 
@@ -68,7 +68,7 @@ class Set extends Action
             ->setData(Bookmark2::NODE_CONFIG)
             ->request();
 
-        $this->_withPublishOption = false;
+        $this->_withpublishoption = false;
         $this->request();
     }
 }

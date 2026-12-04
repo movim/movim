@@ -15,7 +15,7 @@ class Set extends Action
     protected ?string $_itemIdMetadata = null;
     protected ?int $_widthMetadata = 350;
     protected ?int $_heightMetadata = 350;
-    protected bool $_withPublishOption = true;
+    protected bool $_withpublishoption = true;
 
     public function request()
     {
@@ -23,7 +23,7 @@ class Set extends Action
 
         if ($this->_url === null) {
             $this->iq(
-                Avatar::set($this->_data, $this->_node, $this->_withPublishOption),
+                Avatar::set($this->_data, $this->_node, $this->_withpublishoption),
                 to: $this->_to,
                 type: 'set'
             );
@@ -37,6 +37,7 @@ class Set extends Action
                 ->setItemIdMetadata($this->_itemIdMetadata)
                 ->setWidthMetadata($this->_widthMetadata)
                 ->setHeightMetadata($this->_heightMetadata)
+                ->setWithPublishOption($this->_withpublishoption)
                 ->request();
         }
     }
@@ -121,7 +122,7 @@ class Set extends Action
             ->setData(Avatar::$nodeConfig)
             ->request();
 
-        $this->_withPublishOption = false;
+        $this->_withpublishoption = false;
         $this->request();
     }
 }

@@ -9,12 +9,12 @@ use Moxl\Xec\Action\Pubsub\SetConfig;
 class Set extends Action
 {
     protected array $_data;
-    protected bool $_withPublishOption = true;
+    protected bool $_withpublishoption = true;
 
     public function request()
     {
         $this->store();
-        $this->iq(Storage::publish($this->_data, $this->_withPublishOption), type: 'set');
+        $this->iq(Storage::publish($this->_data, $this->_withpublishoption), type: 'set');
     }
 
     public function handle(?\SimpleXMLElement $stanza = null, ?\SimpleXMLElement $parent = null)
@@ -40,7 +40,7 @@ class Set extends Action
             ->setData(Storage::$nodeConfig)
             ->request();
 
-        $this->_withPublishOption = false;
+        $this->_withpublishoption = false;
         $this->request();
     }
 }

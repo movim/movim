@@ -16,7 +16,7 @@ class Add extends Action
     protected $_pepnode = Subscription::PUBLIC_NODE;
 
     // See https://github.com/processone/ejabberd/issues/3044#issuecomment-1605349858
-    protected $_withPublishOption = true;
+    protected $_withpublishoption = true;
     protected ?string $_extensionsxml = null;
     protected ?int $_notify = null;
     protected ?bool $_pinned = false;
@@ -32,7 +32,7 @@ class Add extends Action
                 ? $this->_data['title']
                 : null,
             $this->_pepnode,
-            $this->_withPublishOption,
+            $this->_withpublishoption,
             $this->_extensionsxml,
             $this->_notify,
             $this->_pinned
@@ -84,7 +84,7 @@ class Add extends Action
             ->setData(PubsubSubscription::generateConfig($this->_pepnode))
             ->request();
 
-        $this->_withPublishOption = false;
+        $this->_withpublishoption = false;
         $this->request();
     }
 }

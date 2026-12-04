@@ -12,6 +12,7 @@ use Movim\Librairies\XMPPtoForm;
 use Movim\Widget\Base;
 use Moxl\Stanza\Avatar;
 use Moxl\Xec\Action\Avatar\Set as AvatarSet;
+use Moxl\Xec\Action\Avatar\SetMetadata;
 use Moxl\Xec\Action\Muc\Destroy;
 use Moxl\Xec\Action\Muc\SetAffiliations;
 use Moxl\Xec\Action\Pubsub\GetAffiliations;
@@ -328,13 +329,18 @@ class SpaceInfo extends Base
         // Reload the freshly compressed picture
         $image->load('jpeg', directory: IMAGES_DIR);
 
-        $this->xmpp(new AvatarSet)
+        $this->xmpp(new SetMetadata)
             ->setTo($server)
             ->setNode($node)
             ->setItemIdMetadata(Avatar::SPACE_AVATAR_METADATA)
+            ->setWithPublishOption(false)
             ->setUrl(Image::getOrCreate($key, format: 'jpeg', noTime: true, directory: IMAGES_DIR))
             ->setData($image->toBase())
-            ->request();
+            ->query()
+            ->then(function () use ($server, $node) {
+                $this->ajaxHttpGet($server, $node);
+                $this->rpc('Dialog_ajaxClear');
+            });
     }
 
     public function ajaxGetBanner(string $server, string $node)
@@ -366,18 +372,20 @@ class SpaceInfo extends Base
         // Reload the freshly compressed picture
         $image->load('jpeg', directory: IMAGES_DIR);
 
-        $width = 1280;
-        $height = 640;
-
-        $this->xmpp(new AvatarSet)
+        $this->xmpp(new SetMetadata)
             ->setTo($server)
             ->setNode($node)
-            ->setWidthMetadata($width)
-            ->setHeightMetadata($height)
+            ->setWidthMetadata(1280)
+            ->setHeightMetadata(640)
             ->setItemIdMetadata(Avatar::SPACE_BANNER_METADATA)
-            ->setUrl(Image::getOrCreate($key, width: $width, height: $height, format: 'jpeg', noTime: true, directory: IMAGES_DIR))
+            ->setWithPublishOption(false)
+            ->setUrl(Image::getOrCreate($key, format: 'jpeg', noTime: true, directory: IMAGES_DIR))
             ->setData($image->toBase())
-            ->request();
+            ->query()
+            ->then(function () use ($server, $node) {
+                $this->ajaxHttpGet($server, $node);
+                $this->rpc('Dialog_ajaxClear');
+            });
     }
 
     public function ajaxAskDestroy(string $server, string $node)
