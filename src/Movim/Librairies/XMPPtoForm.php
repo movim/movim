@@ -311,8 +311,8 @@ class XMPPtoForm
 
         $li = $this->html->createElement('li');
 
-        if ( in_array($s['var'], $disabledCheckbox)) {
-            $li->setAttribute('class','disabled');
+        if (in_array($s['var'], $disabledCheckbox)) {
+            $li->setAttribute('class', 'disabled');
         }
 
         $this->list->appendChild($li);
