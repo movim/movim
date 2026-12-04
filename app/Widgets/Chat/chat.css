@@ -80,6 +80,11 @@ main:not(.enabled) #chat_widget {
     order: 0;
 }
 
+#chat_widget nav ul#room_nav_members_search div {
+    margin-bottom: 0.1rem;
+    margin-top: 1rem;
+}
+
 #chat_widget nav ul#room_nav_members {
     order: 1;
 }
