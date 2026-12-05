@@ -692,7 +692,7 @@ li div.bubble.file:not(.audio):after {
 @media screen and (min-width: 1025px) {
 
     #chat_widget li .bubble div:not(.encrypted):hover p:not(.retracted)~ul.reactions:empty~span.reaction,
-    #chat_widget li .bubble div:not(.encrypted):hover p:not(.retracted)~span.reply {
+    #chat_widget li .bubble div:hover p:not(.retracted)~span.reply {
         display: inline-flex;
         position: absolute;
         left: calc(100% - 7rem);
@@ -700,7 +700,7 @@ li div.bubble.file:not(.audio):after {
     }
 
     #chat_widget li .bubble.file div:not(.encrypted):hover p:not(.retracted)~ul.reactions:empty~span.reaction,
-    #chat_widget li .bubble.file div:not(.encrypted):hover p:not(.retracted)~span.reply {
+    #chat_widget li .bubble.file div:hover p:not(.retracted)~span.reply {
         transform: translateX(-0.75rem);
     }
 
@@ -710,6 +710,22 @@ li div.bubble.file:not(.audio):after {
 
     #chat_widget li .bubble div:hover ul.reactions:empty~span.reaction~span.reply {
         left: calc(100% - 7rem + 3.5rem);
+    }
+
+    /* Display the buttons on the left of our own messages, not over our avatar */
+    #chat_widget li.oppose .bubble>div {
+        padding-left: 7rem;
+        margin-left: -7rem;
+    }
+
+    #chat_widget li.oppose .bubble div:not(.encrypted):hover p:not(.retracted)~ul.reactions:empty~span.reaction,
+    #chat_widget li.oppose .bubble div:hover ul.reactions~span.reaction~span.reply {
+        left: auto;
+        right: calc(100% - 6.5rem);
+    }
+
+    #chat_widget li.oppose .bubble div:hover ul.reactions:empty~span.reaction~span.reply {
+        right: calc(100% - 6.5rem + 3.5rem);
     }
 }
 
