@@ -86,7 +86,7 @@
                         <div class="radio">
                             <input name="pubsub#type" value="urn:xmpp:pubsub-social-feed:1"
                                 id="pubsub_type_feed" type="radio"
-                                {if="in_array($config['pubsub#type'], ['urn:xmpp:pubsub-social-feed:0', 'urn:xmpp:pubsub-social-feed:1'])"}checked{/if}>
+                                {if="isset($config['pubsub#type']) && in_array($config['pubsub#type'], ['urn:xmpp:pubsub-social-feed:0', 'urn:xmpp:pubsub-social-feed:1'])"}checked{/if}>
                             <label for="pubsub_type_feed"></label>
                         </div>
                     </span>
@@ -103,7 +103,7 @@
                         <div class="radio">
                             <input name="pubsub#type" value="urn:xmpp:pubsub-social-feed:gallery:1"
                                 id="pubsub_type_gallery" type="radio"
-                                {if="in_array($config['pubsub#type'], ['urn:xmpp:pubsub-social-gallery:0', 'urn:xmpp:pubsub-social-feed:gallery:1'])"}checked{/if}>
+                                {if="isset($config['pubsub#type']) && in_array($config['pubsub#type'], ['urn:xmpp:pubsub-social-gallery:0', 'urn:xmpp:pubsub-social-feed:gallery:1'])"}checked{/if}>
                             <label for="pubsub_type_gallery"></label>
                         </div>
                     </span>
