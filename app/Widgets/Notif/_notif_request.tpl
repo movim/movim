@@ -14,6 +14,9 @@
     </ul>
 </section>
 <footer>
+    <button onclick="Notif.cancelRequest()" class="button flat">
+        {$c->__('button.cancel')}
+    </button>
     <button
         name="submit"
         class="button flat"
