@@ -369,14 +369,14 @@ span.icon:not(.composing):not([data-counter]):not(.story).status.dnd:after,
     background-color: rgba(var(--movim-background-main), 0.75);
 }
 
-form>div>input:focus:invalid,
-form>div>input:focus:required {
+form div>input:not([type=checkbox]):not([type=radio]):not([type=range]):focus:invalid,
+form div>input:not([type=checkbox]):not([type=radio]):not([type=range]):focus:required {
     outline-color: var(--p-red);
 }
 
-form>div>input:invalid,
-form input:focus:invalid+label,
-form textarea:focus:invalid+label {
+form div>input:invalid,
+form label:has(+input:focus:invalid),
+form label:has(+textarea:focus:invalid) {
     color: var(--p-red);
 }
 
@@ -430,14 +430,15 @@ form div.checkbox:before {
     background-color: var(--movim-accent);
 }
 
-form input:focus:not(:invalid)+label,
-form textarea:focus:not(:invalid)+label {
+form div.select label:has(+select:focus),
+form label:has(+input:focus:not(:invalid)),
+form label:has(+textarea:focus:not(:invalid)) {
     color: var(--movim-accent);
 }
 
 form div.select select:focus,
-form input:focus:not(:invalid):not(.button),
-form textarea:focus:not(:invalid):not(.button) {
+form input:not([type=checkbox]):not([type=radio]):not([type=range]):focus:not(:invalid):not(.button),
+form textarea:not([type=checkbox]):not([type=radio]):not([type=range]):focus:not(:invalid):not(.button) {
     outline-color: var(--movim-accent);
     outline-width: 2px;
 }

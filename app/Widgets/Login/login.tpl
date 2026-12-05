@@ -59,16 +59,16 @@
                         <li>
                             <div {if="$maxsessionsreached"}class="disabled"{/if}>
                                 <input type="text" id="complete" tabindex="-1"/>
+                                <label for="username">{$c->__('form.username')}</label>
                                 <input type="text" pattern="^.+@.+$" name="username" id="username" autofocus required
                                     placeholder="username@server.com" >
-                                <label for="username">{$c->__('form.username')}</label>
                             </div>
                         </li>
                         <li>
                             <div {if="$maxsessionsreached"}class="disabled"{/if}>
+                                <label for="password">{$c->__('form.password')}</label>
                                 <input type="password" name="password" id="password" required
                                     placeholder="{$c->__('form.password')}"/>
-                                <label for="password">{$c->__('form.password')}</label>
                             </div>
                         </li>
                     </ul>
@@ -96,7 +96,7 @@
                 </ul>
 
                 <div>
-                    <ul class="list middle">
+                    <ul class="list thick">
                         <li>
                             <div>
                                 <p class="center">
