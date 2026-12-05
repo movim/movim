@@ -244,6 +244,7 @@ main:not(.enabled) #chat_widget {
 
 #chat_widget .chat_box form ul.list>li.main div {
     padding: 0;
+    margin: 0.5rem 1rem;
 }
 
 #chat_widget .chat_box form ul.list>li.main div textarea {
