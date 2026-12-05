@@ -82,6 +82,22 @@ document.addEventListener('DOMContentLoaded', (e) => {
     window.addEventListener('focusin', (e) => MovimEvents.focusEvent(e), false);
     window.addEventListener('mouseover', (e) => MovimEvents.focusEvent(e), false);
 
+    /**
+     * When coming back to the tab using the keyboard or without moving the mouse
+     * none of the previous events are triggered. Touch devices are kept out
+     * to not open the virtual keyboard when going back to the page.
+     */
+    window.addEventListener('focus', (e) => {
+        if (!MovimEvents.isTouch) MovimEvents.focusEvent(e);
+    }, false);
+    document.addEventListener('visibilitychange', (e) => {
+        if (document.visibilityState === 'hidden') {
+            MovimEvents.isFocused = false;
+        } else if (!MovimEvents.isTouch) {
+            MovimEvents.focusEvent(e);
+        }
+    }, false);
+
     // Body
     document.body.addEventListener('click', (e) => MovimEvents.triggerBody('click', e), false);
     document.body.addEventListener('keydown', (e) => MovimEvents.triggerBody('keydown', e), false);
