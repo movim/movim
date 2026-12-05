@@ -8,8 +8,8 @@
         </div>
 
         <div>
-            <textarea name="reason" placeholder="{$c->__('room.reason')}"></textarea>
             <label for="reason">{$c->__('room.reason')} ({$c->__('input.optional')})</label>
+            <textarea name="reason" placeholder="{$c->__('room.reason')}"></textarea>
         </div>
     </form>
 </section>

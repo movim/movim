@@ -25,12 +25,12 @@
                         <i class="material-symbols">short_text</i>
                     </span>
                     <div>
+                        <label>{$c->__('general.name')}</label>
                         <input
                             name="title"
                             placeholder="{$c->__('chatrooms.name_placeholder')}"
                             value="{$directory->title|echapJS}"
                             required />
-                        <label>{$c->__('general.name')}</label>
                     </div>
                 </li>
             </ul>

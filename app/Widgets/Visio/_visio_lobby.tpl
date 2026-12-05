@@ -50,9 +50,9 @@
                     </span>
                     <div>
                         <div class="select">
+                            <label for="default_microphone">{$c->__('visiolobby.microphone_label')}</label>
                             <select name="default_microphone"></select>
                         </div>
-                        <label for="default_microphone">{$c->__('visiolobby.microphone_label')}</label>
                         <span class="supporting">
                             {$c->__('visiolobby.no_mic_sound')}<br />
                             {$c->__('visiolobby.no_mic_sound2')}
@@ -82,9 +82,9 @@
                         </span>
                         <div>
                             <div class="select">
+                                <label for="default_camera">{$c->__('visiolobby.camera_label')}</label>
                                 <select name="default_camera"></select>
                             </div>
-                            <label for="default_camera">{$c->__('visiolobby.camera_label')}</label>
                         </div>
                     </li>
                     <li>

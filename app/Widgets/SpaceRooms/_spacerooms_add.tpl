@@ -31,11 +31,11 @@
                         <i class="material-symbols">short_text</i>
                     </span>
                     <div>
+                        <label>{$c->__('general.name')}</label>
                         <input
                             name="name"
                             placeholder="{$c->__('chatrooms.name_placeholder')}"
                             required />
-                        <label>{$c->__('general.name')}</label>
 
                     </div>
                 </li>

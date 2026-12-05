@@ -2,6 +2,7 @@
     <h3>{$c->__('profile.info')}</h3>
     <form name="nickname" onsubmit="return false;">
         <div>
+            <label for="nickname">{$c->__('general.nickname')}</label>
             <input name="nickname"
                 id="nickname"
                 type="text"
@@ -10,7 +11,6 @@
                     value="{$me->nickname}"
                 {/if}
                 placeholder="John_Bob1337"/>
-            <label for="nickname">{$c->__('general.nickname')}</label>
         </div>
     </form>
 

@@ -19,6 +19,7 @@
     <li>
         <div>
             <div class="select">
+                <label for="role">{$c->__('room.role')}</label>
                 <select name="{$value->jid}" id="role">
                     <option value="member">
                         {$c->__('affiliation.member')}
@@ -31,7 +32,6 @@
                     </option>
                 </select>
             </div>
-            <label for="role">{$c->__('room.role')}</label>
         </div>
     </li>
 {/loop}

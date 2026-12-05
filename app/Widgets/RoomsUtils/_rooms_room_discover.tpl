@@ -18,6 +18,7 @@
                 {$group = null}
                 <div>
                     <div class="select">
+                        <label>{$c->__('chatrooms.type_room')}</label>
                         <select onchange="RoomsUtils_ajaxDiscoGateway(this.value)">
                             <option value="">{$c->__('chatrooms.default_room')}</option>
                             {loop="$gateways"}
@@ -40,7 +41,6 @@
                             {/if}
                         </select>
                     </div>
-                    <label>{$c->__('chatrooms.type_room')}</label>
                 </div>
             {/if}
 
@@ -56,6 +56,7 @@
                             <i class="material-symbols">search</i>
                         </span>
                         <div>
+                            <label>{$c->__('chatrooms.id')}</label>
                             <input
                                 name="jid"
                                 {if="isset($mucservice)"}
@@ -68,7 +69,6 @@
                                 oninput="Rooms.cleanId(this); Rooms.suggest(); MovimUtils.addClass('#rooms_discover_add', 'disabled')"
                                 onblur="RoomsUtils_ajaxDiscoRoom(this.value)"
                                 required />
-                            <label>{$c->__('chatrooms.id')}</label>
                         </div>
                     </li>
                 </ul>

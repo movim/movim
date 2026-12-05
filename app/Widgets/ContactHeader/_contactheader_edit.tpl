@@ -16,6 +16,7 @@
             <ul class="list">
                 <li>
                     <div>
+                        <label for="alias">{$c->__('edit.alias')}</label>
                         <input
                             name="alias"
                             id="alias"
@@ -25,7 +26,6 @@
                             {else}
                                 value="{$roster->truename}"
                             {/if}"/>
-                        <label for="alias">{$c->__('edit.alias')}</label>
                     </div>
                 </li>
                 <li>
@@ -37,13 +37,13 @@
                                 {/loop}
                             {/if}
                         </datalist>
+                        <label for="group">{$c->__('edit.group')}</label>
                         <input
                             name="group"
                             list="group_list"
                             id="group"
                             placeholder="{$c->__('edit.group')}"
                             value="{$roster->group ?? ''}"/>
-                        <label for="group">{$c->__('edit.group')}</label>
                     </div>
                 </li>
             </ul>

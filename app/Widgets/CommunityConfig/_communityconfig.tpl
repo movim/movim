@@ -5,17 +5,17 @@
             <ul class="list">
                 <li>
                     <div>
+                        <label for="pubsub#title">{$c->__('general.name')}</label>
                         <input id="pubsub#title" name="pubsub#title" label="{$c->__('general.name')}"
                             placeholder="{$c->__('general.name')}" type="text-single"
                             value="{$config['pubsub#title']}">
-                        <label for="pubsub#title">{$c->__('general.name')}</label>
                     </div>
                 </li>
                 <li>
                     <div>
+                        <label for="pubsub#description">{$c->__('communityconfig.description')}</label>
                         <textarea id="pubsub#description" name="pubsub#description"
                                 placeholder="{$c->__('communityconfig.description')}">{if="isset($config['pubsub#description'])"}{$config['pubsub#description']}{/if}</textarea>
-                        <label for="pubsub#description">{$c->__('communityconfig.description')}</label>
                     </div>
                 </li>
             </ul>

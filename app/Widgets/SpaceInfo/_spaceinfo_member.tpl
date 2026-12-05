@@ -9,6 +9,7 @@
                     </span>
                     <div>
                         <div class="select">
+                            <label>{$c->__('room.notify_title')}</label>
                             <select name="notify">
                                 <option value="never" {if="$subscription->notify == 'never'"}selected{/if}>
                                     {$c->__('room.notify_never')}
@@ -21,7 +22,6 @@
                                 </option>
                             </select>
                         </div>
-                        <label>{$c->__('room.notify_title')}</label>
                     </div>
                 </li>
                 <li>

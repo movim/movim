@@ -7,8 +7,8 @@
                         <i class="material-symbols">code</i>
                     </span>
                     <div>
-                        <textarea dir="auto" name="sdp" id="sdp" placeholder="" style="min-height: 60rem;">{$jingle->ownerDocument->saveXML($jingle)}</textarea>
                         <label for="sdp">{$c->__('tools.jingle_title')}</label>
+                        <textarea dir="auto" name="sdp" id="sdp" placeholder="" style="min-height: 60rem;">{$jingle->ownerDocument->saveXML($jingle)}</textarea>
                     </div>
                 </li>
             </ul>

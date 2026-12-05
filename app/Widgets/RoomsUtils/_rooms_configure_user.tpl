@@ -26,6 +26,7 @@
                     </span>
                     <div>
                         <div class="select">
+                            <label for="affiliation">{$c->__('room.role')}</label>
                             <select type="list-single" id="affiliation" name="affiliation"
                                 onchange="RoomsUtils_ajaxChangeAffiliationConfirm('{$room->conference}', MovimUtils.formToJson('changeaffiliation'));">
                                 <option value="owner" {if="$member->affiliation == 'owner'"}selected{/if} {if="$room->presence && $room->presence->mucaffiliation != 'owner'"}disabled{/if}>
@@ -39,7 +40,6 @@
                                 </option>
                             </select>
                         </div>
-                        <label for="affiliation">{$c->__('room.role')}</label>
                     </div>
                 </li>
             </ul>

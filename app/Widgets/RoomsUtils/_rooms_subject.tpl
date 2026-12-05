@@ -3,8 +3,8 @@
         <h3>{$c->__('chatrooms.subject')}</h3>
 
         <div>
-            <textarea name="subject" placeholder="{$c->__('chatrooms.subject')}">{if="$room->subject"}{$room->subject}{/if}</textarea>
             <label for="subject">{$c->__('chatrooms.subject')}</label>
+            <textarea name="subject" placeholder="{$c->__('chatrooms.subject')}">{if="$room->subject"}{$room->subject}{/if}</textarea>
         </div>
     </form>
 </section>

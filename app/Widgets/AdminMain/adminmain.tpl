@@ -27,8 +27,8 @@
                     <i class="material-symbols">language</i>
                 </span>
                 <div>
-                    <label for="da">{$c->__('general.language')}</label>
                     <div class="select">
+                        <label for="da">{$c->__('general.language')}</label>
                         <select id="locale" name="locale">
                             <option value="en">English (default)</option>
                             {loop="$langs"}
@@ -49,8 +49,8 @@
                     <i class="material-symbols">description</i>
                 </span>
                 <div>
-                    <textarea type="text" name="description" id="description" placeholder="{$c->__('information.description_placeholder')}"/>{if="$configuration->description"}{$configuration->description}{/if}</textarea>
                     <label for="description">{$c->__('information.description')}</label>
+                    <textarea type="text" name="description" id="description" placeholder="{$c->__('information.description_placeholder')}"/>{if="$configuration->description"}{$configuration->description}{/if}</textarea>
                 </div>
             </li>
             <li>
@@ -58,9 +58,9 @@
                     <i class="material-symbols">help</i>
                 </span>
                 <div>
+                    <label for="info">{$c->__('information.label')}</label>
                     <textarea type="text" name="info" id="info"
                               placeholder="{$c->__('information.label')}"/>{$configuration->info}</textarea>
-                    <label for="info">{$c->__('information.label')}</label>
                     <span class="supporting"><i class="material-symbols">lightbulb</i> {$c->__('information.info1')}</span>
                     <span class="supporting"><i class="material-symbols">lightbulb</i> {$c->__('information.info2')} {$c->__('publish.content_text')}</span>
                 </div>
@@ -224,9 +224,9 @@
                             <i class="material-symbols">security</i>
                         </span>
                         <div>
+                            <label for="ssrfwhitelist">{$c->__('ssrfwhitelist.label')}</label>
                             <textarea type="text" name="ssrfwhitelist" id="ssrfwhitelist"
                                     placeholder="myblog.{$basehost}, upload.{$basehost}..."/>{$configuration->ssrfwhitelist ?? ''}</textarea>
-                            <label for="ssrfwhitelist">{$c->__('ssrfwhitelist.label')}</label>
                             <span class="supporting"><i class="material-symbols">lightbulb</i> {$c->__('ssrfwhitelist.info1')}</span>
                             <span class="supporting">
                                 <i class="material-symbols">link</i>

@@ -2,6 +2,7 @@
     <form name="subscribe" onsubmit="return false;">
          <h3>{$c->__('communityheader.follow')}</h3>
         <div>
+            <label for="label">{$c->__('communityheader.label_label')}</label>
             <input
                 name="label"
                 type="text"
@@ -11,7 +12,6 @@
                     value="{$info->name}"
                 {/if}
             />
-            <label for="label">{$c->__('communityheader.label_label')}</label>
         </div>
 
         <div class="checkbox">

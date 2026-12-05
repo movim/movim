@@ -18,13 +18,13 @@
                         </span>
                         <span class="control">
                             <div class="checkbox">
+                                <label for="accountsessionstate_{$value->bundleid}"></label>
                                 <input
                                     type="checkbox"
                                     data-identifier="{$value->jid}.{$value->bundleid}"
                                     id="accountsessionstate_{$value->bundleid}"
                                     name="accountsessionstate_{$value->bundleid}"
                                     onchange="Account.toggleFingerprintState(this)"/>
-                                <label for="accountsessionstate_{$value->bundleid}"></label>
                             </div>
                         </span>
                     {/if}

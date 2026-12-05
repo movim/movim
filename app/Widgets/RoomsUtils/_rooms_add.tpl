@@ -59,6 +59,7 @@
                     </li>
                     <li>
                         <div>
+                            <label>{$c->__('general.name')}</label>
                             <input
                                 {if="isset($conference)"}
                                     value="{$conference->name}"
@@ -71,7 +72,6 @@
                                 placeholder="{$c->__('chatrooms.name_placeholder')}"
                                 onblur="RoomsUtils_ajaxResolveSlug(this.value)"
                                 required />
-                            <label>{$c->__('general.name')}</label>
                         </div>
                     </li>
                 </ul>
@@ -85,6 +85,7 @@
                 <ul class="list">
                     <li>
                         <div id="bookmarkmucadd_jid">
+                            <label>{$c->__('chatrooms.id')}</label>
                             <input
                                 name="jid"
                                 {if="isset($mucservice)"}
@@ -96,7 +97,6 @@
                                 list="suggestions"
                                 oninput="Rooms.cleanId(this); Rooms.suggest()"
                                 required />
-                            <label>{$c->__('chatrooms.id')}</label>
                         </div>
                     </li>
                 </ul>
@@ -124,6 +124,7 @@
                         <i class="material-symbols">person_book</i>
                     </span>
                     <div>
+                        <label>{$c->__('general.nickname')}</label>
                         <input
                             {if="isset($conference) && !empty($conference->nick)"}
                                 value="{$conference->nick}"
@@ -132,7 +133,6 @@
                             {/if}
                             name="nick"
                             placeholder="{$username}"/>
-                        <label>{$c->__('general.nickname')}</label>
                     </div>
                 </li>
                 <li>
@@ -141,6 +141,7 @@
                     </span>
                     <div>
                         <div class="select">
+                            <label>{$c->__('room.notify_title')}</label>
                             <select name="notify">
                                 <option value="never" {if="isset($conference) && $conference->notify == 0"}selected{/if}>
                                     {$c->__('room.notify_never')}
@@ -154,7 +155,6 @@
                                 </option>
                             </select>
                         </div>
-                        <label>{$c->__('room.notify_title')}</label>
                     </div>
                 </li>
                 <li>

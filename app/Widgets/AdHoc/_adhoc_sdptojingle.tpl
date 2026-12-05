@@ -7,11 +7,11 @@
                         <i class="material-symbols">short_text</i>
                     </span>
                     <div>
+                        <label for="sdp">{$c->__('tools.sdp_title')}</label>
                         <textarea dir="auto" name="sdp" id="sdp" placeholder="v=0
 o=jdoe 2890844526 2890842807 IN IP4 10.47.16.5
 s=SDP Seminar
 ..." style="min-height: 60rem;"></textarea>
-                        <label for="sdp">{$c->__('tools.sdp_title')}</label>
                     </div>
                 </li>
             </ul>

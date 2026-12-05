@@ -1,4 +1,5 @@
 <div class="select">
+    <label>{$c->__('chatrooms.gateway_room')}</label>
     <select onchange="Rooms.selectGatewayRoom(this.value)">
         {$group = null}
         {loop="$rooms"}
@@ -18,4 +19,3 @@
         {/if}
     </select>
 </div>
-<label>{$c->__('chatrooms.gateway_room')}</label>

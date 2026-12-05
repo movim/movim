@@ -7,11 +7,11 @@
                         <i class="material-symbols">code</i>
                     </span>
                     <div>
+                        <label for="jingle">{$c->__('tools.jingle_title')}</label>
                         <textarea dir="auto" name="jingle" id="jingle" placeholder="<jingle xmlns='urn:xmpp:jingle:1'
 action='session-initiate'
 initiator='romeo@montague.lit/orchard
 ..." style="min-height: 60rem;"></textarea>
-                        <label for="jingle">{$c->__('tools.jingle_title')}</label>
                     </div>
                 </li>
             </ul>

@@ -8,6 +8,7 @@
             <form name="{$contact->id}">
                 <input type="hidden" name="jid" value="{$contact->id}"/>
                 <div>
+                    <label for="role">{$contact->truename} role</label>
                     {if="$value->affiliation == 'owner' && $contact->id == $me"}
                         <input type="text" disabled value="{$c->__('affiliation.owner')}"/>
                     {else}
@@ -25,7 +26,6 @@
                         </select>
                     </div>
                     {/if}
-                    <label for="role">{$contact->truename} role</label>
                 </div>
             </form>
         </li>

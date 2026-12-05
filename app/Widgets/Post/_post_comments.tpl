@@ -78,12 +78,12 @@
             </span>
             <form name="comment">
                 <div>
+                    <label for="comment">{$c->__('post.comment_add')}</label>
                     <textarea
                         dir="auto"
                         name="comment"
                         placeholder="{$c->__('field.type_here')}"
                     ></textarea>
-                    <label for="comment">{$c->__('post.comment_add')}</label>
                 </div>
             </form>
         </li>

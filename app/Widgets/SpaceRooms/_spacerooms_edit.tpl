@@ -33,12 +33,12 @@
                         {/if}
                     </span>
                     <div>
+                        <label>{$c->__('general.name')}</label>
                         <input
                             name="name"
                             placeholder="{$c->__('chatrooms.name_placeholder')}"
                             value="{$conference->title}"
                             required />
-                        <label>{$c->__('general.name')}</label>
                     </div>
                 </li>
                 <li>
@@ -46,8 +46,8 @@
                         <i class="material-symbols">short_text</i>
                     </span>
                     <div>
-                        <textarea dir="auto" name="subject" placeholder="{$c->__('chatrooms.subject')}" style="min-height: 12rem;">{$conference->subject ?? ''}</textarea>
                         <label>{$c->__('chatrooms.subject')}</label>
+                        <textarea dir="auto" name="subject" placeholder="{$c->__('chatrooms.subject')}" style="min-height: 12rem;">{$conference->subject ?? ''}</textarea>
                     </div>
                 </li>
             </ul>
