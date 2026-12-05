@@ -1169,6 +1169,8 @@ var Chat = {
                 let refreshP = document.querySelector('#id' + data.id + ' p.encrypted');
                 if (refreshP) {
                     if (plaintext) {
+                        if (data.parent) plaintext = Chat.removeReplyFallback(plaintext);
+
                         let escaped = MovimUtils.linkify(MovimUtils.htmlEscape(plaintext));
                         refreshP.innerHTML = ChatOmemo.searchEncryptedFile(escaped);
 
@@ -1619,6 +1621,24 @@ var Chat = {
         p.innerHTML = body;
     },
 
+    /**
+     * XEP-0461: Message Replies
+     * The reply fallback is part of the encrypted payload and cannot be removed
+     * by the server, so we remove the leading quoted lines once decrypted
+     */
+    removeReplyFallback: function (plaintext) {
+        let lines = plaintext.split('\n');
+        let i = 0;
+
+        while (i < lines.length && lines[i].startsWith('>')) i++;
+
+        // No quote, or only a quote, we keep the message as it is
+        if (i == 0 || i == lines.length) return plaintext;
+
+        let reply = lines.slice(i).join('\n').trim();
+
+        return reply == '' ? plaintext : reply;
+    },
     getParentHtml: function (parent) {
         var div = document.createElement('div');
         div.classList.add('parent');
@@ -1643,14 +1663,16 @@ var Chat = {
         if (parent.omemoheader && OMEMO_ENABLED) {
             p.innerHTML = parent.omemoheader.payload.substring(0, parent.omemoheader.payload.length / 2);
             ChatOmemo.decrypt(parent).then(plaintext => {
-                let refreshP = document.querySelector('#parent' + parent.id + ' p');
-                if (refreshP) {
+                // The same message can be quoted by several replies
+                document.querySelectorAll('div.parent[data-parent-id="' + parent.id + '"] p').forEach(refreshP => {
                     if (plaintext) {
-                        refreshP.innerText = plaintext;
+                        refreshP.innerText = parent.parentmid
+                            ? Chat.removeReplyFallback(plaintext)
+                            : plaintext;
                     } else {
                         refreshP.classList.add('error');
                     }
-                }
+                });
             });
         } else {
             p.innerHTML = parent.body;
