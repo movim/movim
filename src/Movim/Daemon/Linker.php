@@ -15,6 +15,7 @@ use Movim\Widget\Wrapper;
 use Moxl\Authentication;
 use Moxl\Parser;
 use Moxl\Stanza\Stream;
+use Moxl\Xec\Action\Ping\Server as PingServer;
 use Moxl\Xec\Handler;
 use Moxl\Xec\Payload\Packet;
 use React\Dns\Model\Message;
@@ -29,6 +30,8 @@ use function React\Promise\Timer\timeout;
 
 class Linker
 {
+    private const PING_AFTER = 60 * 5; // 5min
+
     private Parser $parser;
     private ?HappyEyeBallsConnector $connector = null;
     private ?Connection $connection = null;
@@ -36,6 +39,7 @@ class Linker
     public ?User $user = null;
     public ?PresenceBuffer $presenceBuffer = null;
     public ?TimerInterface $presenceBufferTimer = null;
+    private ?TimerInterface $pingTimer = null;
     public ?ChatOwnState $chatOwnState = null;
     public ?CurrentCall $currentCall = null;
     public ?ChatroomPings $chatroomPings = null;
@@ -72,6 +76,24 @@ class Linker
         $loop->addPeriodicTimer(5, function () {
             if ($this->timestampSend < time() - 3600 * 24 /* 24h */ || $this->timestampReceive < time() - 60 * 30 /* 30min */) {
                 $this->logout();
+            }
+        });
+
+        /**
+         * XEP-0199: XMPP Ping
+         * Some servers don't send anything when the account is idle, ping them to
+         * ensure that the session is not killed by the previous timer
+         */
+        $this->pingTimer = $loop->addPeriodicTimer(60, function () {
+            if (
+                $this->connected()
+                && $this->user?->session?->active
+                && $this->timestampReceive < time() - self::PING_AFTER
+            ) {
+                // The pings should not keep an unused session alive
+                $timestampSend = $this->timestampSend;
+                (new PingServer($this->user, sessionId: $this->sessionId))->request();
+                $this->timestampSend = $timestampSend;
             }
         });
 
@@ -134,9 +156,15 @@ class Linker
 
     public function logout(): void
     {
+        global $loop;
+
         if ($this->presenceBufferTimer) {
-            global $loop;
             $loop->cancelTimer($this->presenceBufferTimer);
+        }
+
+        if ($this->pingTimer) {
+            $loop->cancelTimer($this->pingTimer);
+            $this->pingTimer = null;
         }
 
         if ($this->connected()) {
