@@ -10,6 +10,6 @@ class Server extends Action
     public function request()
     {
         $this->store();
-        Ping::entity();
+        $this->iq(Ping::entity(), type: 'get');
     }
 }
