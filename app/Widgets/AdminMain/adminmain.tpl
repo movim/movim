@@ -70,8 +70,8 @@
                     <i class="material-symbols">image</i>
                 </span>
                 <div>
-                    <input type="url" name="banner" id="banner" placeholder="http://server.tld/banner.jpg" value="{$configuration->banner}" />
                     <label for="description">{$c->__('information.banner')}</label>
+                    <input type="url" name="banner" id="banner" placeholder="http://server.tld/banner.jpg" value="{$configuration->banner}" />
                     <span class="supporting"><i class="material-symbols">lightbulb</i> {$c->__('information.banner_info')}</span>
                 </div>
             </li>
@@ -100,8 +100,8 @@
                     <i class="material-symbols">frame_person</i>
                 </span>
                 <div>
-                    <input type="number" min="0" name="maxsessions" id="maxsessions" value="{$configuration->maxsessions}" />
                     <label for="description">{$c->__('maxsessions.title')}</label>
+                    <input type="number" min="0" name="maxsessions" id="maxsessions" value="{$configuration->maxsessions}" />
                     <span class="supporting"><i class="material-symbols">lightbulb</i> {$c->__('maxsessions.info')}</span>
                 </div>
             </li>
@@ -184,8 +184,8 @@
                             <i class="material-symbols">domain</i>
                         </span>
                         <div>
-                            <input type="text" name="xmppdomain" id="xmppdomain" placeholder="server.tld" value="{$configuration->xmppdomain}" />
                             <label for="xmppdomain">{$c->__('xmpp.domain')}</label>
+                            <input type="text" name="xmppdomain" id="xmppdomain" placeholder="server.tld" value="{$configuration->xmppdomain}" />
                         </div>
                     </li>
                     <li>
@@ -205,8 +205,8 @@
                             <i class="material-symbols">checklist_rtl</i>
                         </span>
                         <div>
-                            <input type="text" name="xmppwhitelist" id="xmppwhitelist" placeholder="{$c->__('whitelist.label')}" value="{$configuration->xmppwhitelist_string ?? ''}" />
                             <label for="xmppwhitelist">{$c->__('whitelist.label')}</label>
+                            <input type="text" name="xmppwhitelist" id="xmppwhitelist" placeholder="{$c->__('whitelist.label')}" value="{$configuration->xmppwhitelist_string ?? ''}" />
                             <span class="supporting"><i class="material-symbols">lightbulb</i> {$c->__('whitelist.info1')}</span>
                             <span class="supporting"><i class="material-symbols">lightbulb</i> {$c->__('whitelist.info2')}</span>
                         </div>
@@ -249,8 +249,8 @@
                     <i class="material-symbols">ar_stickers</i>
                 </span>
                 <div>
-                    <input type="text" name="gifapikey" id="gifapikey" placeholder="123ABC" value="{$configuration->gifapikey ?? ''}" />
                     <label for="info">{$c->__('tenor.label')}</label>
+                    <input type="text" name="gifapikey" id="gifapikey" placeholder="123ABC" value="{$configuration->gifapikey ?? ''}" />
                 </div>
             </li>
             <li>

@@ -2,8 +2,8 @@
     <form name="spacesmenu_create">
         <h3>{$c->__('spacesmenu.create_space_title')}</h3>
         <div>
-            <input name="title" placeholder="{$c->__('spacesmenu.space_title')}" required/>
             <label for="title">{$c->__('spacesmenu.space_title')}</label>
+            <input name="title" placeholder="{$c->__('spacesmenu.space_title')}" required/>
         </div>
     </form>
 </section>

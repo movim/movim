@@ -62,8 +62,8 @@
                             {/loop}
                         {/if}
                     </datalist>
-                    <input type="text" list="jid_list" name="jid" placeholder="user@server.tld"/>
                     <label for="jid">Jabber ID</label>
+                    <input type="text" list="jid_list" name="jid" placeholder="user@server.tld"/>
                 </div>
             </li>
             <li>

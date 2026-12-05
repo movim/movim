@@ -8,8 +8,8 @@
             </span>
             <form name="communitiesservers_discover_server">
                 <div>
-                    <input placeholder="pubsub.server.com" name="server">
                     <label>{$c->__('communities.search_server')}</label>
+                    <input placeholder="pubsub.server.com" name="server">
                 </div>
             </form>
         </li>

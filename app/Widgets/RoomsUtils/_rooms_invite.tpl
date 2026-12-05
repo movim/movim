@@ -26,8 +26,8 @@
                             <i class="material-symbols">content_copy</i>
                         </span>
                         <div>
-                            <input readonly value="{$c->route('login', $invite->code)}">
                             <label>{$c->__('room.invite_code')}</label>
+                            <input readonly value="{$c->route('login', $invite->code)}">
                         </div>
                     </li>
                 </ul>

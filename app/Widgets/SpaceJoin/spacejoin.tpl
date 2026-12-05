@@ -43,8 +43,8 @@
                             </span>
 
                             <div>
-                                <input name="title" value="{$space->uri}" readonly="">
                                 <label for="title">{$c->__('spaceinfo.invite_key')}</label>
+                                <input name="title" value="{$space->uri}" readonly="">
                                 <span class="supporting"><i class="material-symbols">lightbulb</i> {$c->__('spaceinfo.join_text')}</span>
                             </div>
                         </li>

@@ -64,6 +64,7 @@ form div>span.supporting {
 form div.select select {
     appearance: base-select;
     -moz-appearance: none;
+    -webkit-appearance: none;
 }
 
 form div.select:has(option:nth-child(2)):after {

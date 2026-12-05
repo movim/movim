@@ -14,8 +14,8 @@
                         <i class="material-symbols">content_copy</i>
                     </span>
                     <div>
-                        <input name="title" value="{$subscription->uri}" readonly/>
                         <label for="title">{$c->__('spaceinfo.invite_uri_title')}</label>
+                        <input name="title" value="{$subscription->uri}" readonly/>
                     </div>
                 </li>
                 <h2 style="text-align: center;">{$c->__('global.or')}</h2>
@@ -27,8 +27,8 @@
                         <i class="material-symbols">content_copy</i>
                     </span>
                     <div>
-                        <input readonly value="{$inviteUrl}">
                         <label>{$c->__('room.invite_code')}</label>
+                        <input readonly value="{$inviteUrl}">
                     </div>
                 </li>
             </ul>

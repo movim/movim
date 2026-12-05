@@ -19,8 +19,8 @@
                 <li>
                     <span class="control">
                         <div class="checkbox">
-                            <input id="share" name="share" type="checkbox">
                             <label for="share"></label>
+                            <input id="share" name="share" type="checkbox">
                         </div>
                     </span>
                     <div>

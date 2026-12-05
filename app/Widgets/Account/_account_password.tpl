@@ -9,15 +9,15 @@
                     <i class="material-symbols">password</i>
                 </span>
                 <div>
-                    <input type="password" placeholder="Choose a nice password" name="password"/>
                     <label>{$c->__('account.password')}</label>
+                    <input type="password" placeholder="Choose a nice password" name="password"/>
                 </div>
             </li>
             <li>
                 <span class="primary icon"></span>
                 <div>
-                    <input type="password" placeholder="Type your password again" name="password_confirmation"/>
                     <label>{$c->__('account.password_confirmation')}</label>
+                    <input type="password" placeholder="Type your password again" name="password_confirmation"/>
                 </div>
             </li>
         </ul>

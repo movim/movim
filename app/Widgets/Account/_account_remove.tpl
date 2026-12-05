@@ -7,8 +7,8 @@
 
     <form name="confirmdelete">
         <div>
-            <input name="jid" placeholder="username@server.com" type="text" required>
             <label>{$c->__('account.delete_text_confirm')}</label>
+            <input name="jid" placeholder="username@server.com" type="text" required>
         </div>
     </form>
 </section>

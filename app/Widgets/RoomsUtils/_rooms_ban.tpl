@@ -3,8 +3,8 @@
         <h3>{$c->__('room.banned_add')}</h3>
 
         <div>
-            <input type="text" name="jid" placeholder="username@server.com"/>
             <label for="jid">{$c->__('input.username')}</label>
+            <input type="text" name="jid" placeholder="username@server.com"/>
         </div>
 
         <div>

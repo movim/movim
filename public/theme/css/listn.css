@@ -355,7 +355,7 @@ ul.list li.subheader.sticky {
 
 /* Main forms */
 
-form ul.list>li.main div input,
+form ul.list>li.main div input:not([type=checkbox]):not([type=radio]):not([type=range]),
 form ul.list>li.main div textarea {
     border-radius: 3rem;
     padding-left: 5.5rem;
