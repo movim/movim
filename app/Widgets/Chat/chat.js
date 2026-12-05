@@ -1008,16 +1008,7 @@ var Chat = {
                 Chat.scrollRestore();
             }
 
-            var chat = document.querySelector('#chat_widget');
-            var lastMessage = chat.querySelector('ul li:not(.oppose):last-child div.bubble > div:last-child');
-            var textarea = Chat.getTextarea();
-
-            if (textarea && lastMessage) {
-                Chat_ajaxDisplayed(
-                    textarea.dataset.jid,
-                    lastMessage.id.substring(2) // 'id' is appended to the id
-                );
-            }
+            Chat.setDisplayed();
         } else if (discussion !== null) {
             const list = discussion.querySelector('ul');
             if (list && !list.hasChildNodes()) {
@@ -1043,6 +1034,20 @@ var Chat = {
         Chat.setAudioPlayersBehaviour();
         Chat.setMessagePressBehaviour();
         Chat.setMessageSwipeBehaviour();
+    },
+    setDisplayed: function () {
+        // Don't tell the other clients that the messages were read if the page is not visible
+        if (document.visibilityState !== 'visible') return;
+
+        var lastMessage = document.querySelector('#chat_widget ul li:not(.oppose):last-child div.bubble > div:last-child');
+        var textarea = Chat.getTextarea();
+
+        if (textarea && lastMessage) {
+            Chat_ajaxDisplayed(
+                textarea.dataset.jid,
+                lastMessage.id.substring(2) // 'id' is appended to the id
+            );
+        }
     },
     appendMessage: function (idjidtime, data, prepend) {
         if (data.body === null) return;
@@ -1811,6 +1816,8 @@ MovimEvents.registerWindow('focus', 'chat', () => {
 
     var textarea = Chat.getTextarea();
     if (textarea) textarea.focus();
+
+    Chat.setDisplayed();
 });
 
 MovimEvents.registerWindow('resize', 'chat', () => Chat.scrollRestore());
