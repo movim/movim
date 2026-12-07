@@ -37,7 +37,6 @@ ul.list li>* {
     flex: 1;
     min-width: 0;
     max-width: 100%;
-    transition: background-color 0.15s ease, filter 0.15s ease;
 }
 
 ul.list li:not(.subheader)>div {
@@ -75,12 +74,13 @@ ul.list.active>li.active:not(.subheader):not(.color):before {
     content: '';
     display: block;
     position: absolute;
-    top: 0.25rem;
+    top: 0;
     left: 0.25rem;
     width: calc(100% - 0.5rem);
-    height: calc(100% - 0.5rem);
+    height: 100%;
     background-color: rgba(var(--movim-element-action), 0.1);
     border-radius: 1rem;
+    transition: background-color 0.15s ease, filter 0.15s ease;
 }
 
 ul.list.divided.active>li:hover:not(.subheader):not(.color):before,
@@ -91,9 +91,7 @@ ul.list.card.active>li:hover:not(.subheader):not(.color):before,
 ul.list.card.active.all>li:hover:not(.color):before,
 ul.list.card>li.active:hover:not(.color):before,
 ul.list.card.active>li.active:not(.subheader):not(.color):before {
-    height: 100%;
     width: 100%;
-    top: 0;
     left: 0;
     border-radius: 0;
 }

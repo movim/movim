@@ -23,7 +23,7 @@ var Publish = {
 
         document.querySelector('#publish textarea[name=title]').addEventListener('keyup', function (event) {
             if (Publish.titleTimeout) clearTimeout(Publish.titleTimeout);
-            document.querySelector('#publish textarea[name=title] + label span.save').classList.remove('saved');
+            document.querySelector('#publish label:has(+textarea[name=title]) span.save').classList.remove('saved');
 
             Publish.titleTimeout = setTimeout(function () {
                 Publish.saveTitle();
@@ -33,7 +33,7 @@ var Publish = {
 
         document.querySelector('#publish textarea[name=content]').addEventListener('keyup', function (event) {
             if (Publish.contentTimeout) clearTimeout(Publish.contentTimeout);
-            document.querySelector('#publish textarea[name=content] + label span.save').classList.remove('saved');
+            document.querySelector('#publish label:has(+textarea[name=content]) span.save').classList.remove('saved');
 
             Publish.contentTimeout = setTimeout(function () {
                 Publish.saveContent();

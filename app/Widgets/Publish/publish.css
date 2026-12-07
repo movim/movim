@@ -43,6 +43,10 @@ section#sidebar:has(+#publish div[data-type="article"]):hover {
     margin-right: 1rem;
 }
 
+#publish form {
+    margin-top: 1rem;
+}
+
 #publish span.privacy form>div .checkbox>input[type="checkbox"]+label i:before {
     content: 'lock';
 }
@@ -66,16 +70,16 @@ section#sidebar:has(+#publish div[data-type="article"]):hover {
 #publish form[data-type="brief"] div#title textarea {
     min-height: 10rem;
     padding-top: 1rem;
-    margin-bottom: 2rem;
 }
 
 #publish form[data-type="brief"] div#title label {
     top: initial;
-    bottom: -1rem;
+    bottom: -1.5rem;
     right: 0;
     left: auto;
 }
 
+#publish #publishembeds:empty,
 #publish #publish_open_link_preview:empty,
 #publish form[data-type="brief"] div#content {
     display: none;

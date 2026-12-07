@@ -107,7 +107,7 @@ class Publish extends Base
         if ($draft) {
             $draft->title = $title;
             $draft->save();
-            $this->rpc('MovimUtils.addClass', '#publish textarea[name=title] + label span.save', 'saved');
+            $this->rpc('MovimUtils.addClass', '#publish label:has(+textarea[name=title]) span.save', 'saved');
         }
     }
 
@@ -118,7 +118,7 @@ class Publish extends Base
         if ($draft) {
             $draft->content = $content;
             $draft->save();
-            $this->rpc('MovimUtils.addClass', '#publish textarea[name=content] + label span.save', 'saved');
+            $this->rpc('MovimUtils.addClass', '#publish label:has(+textarea[name=content]) span.save', 'saved');
         }
     }
 

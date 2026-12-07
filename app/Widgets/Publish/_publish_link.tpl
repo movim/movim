@@ -1,13 +1,17 @@
 <section>
     <h3>{$c->__('publish.add_link')}</h3>
     <form name="link" onsubmit="return false;">
-        <div>
-            <input name="url"
-                id="url"
-                type="url"
-                placeholder="http://myurl.com/picture.jpg"/>
-            <label for="url">URL</label>
-        </div>
+        <ul class="list">
+            <li>
+                <div>
+                    <label for="url">URL</label>
+                    <input name="url"
+                        id="url"
+                        type="url"
+                        placeholder="http://myurl.com/picture.jpg"/>
+                </div>
+            </li>
+        </ul>
     </form>
 </section>
 <footer>
