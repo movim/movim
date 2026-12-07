@@ -10,6 +10,7 @@ var Notif = {
     document_title: document.title,
     notifs_key: '',
     favicon: null,
+    permissionRequested: false,
 
     audioCall: null,
 
@@ -203,9 +204,17 @@ var Notif = {
                 if (e.name == 'TypeError')
                     return false;
             }
-        } else if (Notification.permission !== 'denied') {
+        } else if (Notification.permission !== 'denied'
+            && !Notif.permissionRequested
+            && !localStorage.getItem('notif_request_never')) {
+            // Only ask once per page load, the permission can still be requested from the configuration
+            Notif.permissionRequested = true;
             Notif_ajaxHttpRequest();
         }
+    },
+    neverAskAgain: function () {
+        localStorage.setItem('notif_request_never', true);
+        Dialog_ajaxClear();
     },
     clear: function (tag) {
         if ('serviceWorker' in navigator) {

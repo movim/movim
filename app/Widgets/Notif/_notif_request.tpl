@@ -14,6 +14,9 @@
     </ul>
 </section>
 <footer>
+    <button onclick="Notif.neverAskAgain()" class="button flat">
+        {$c->__('notification.request_never')}
+    </button>
     <button
         name="submit"
         class="button flat"
