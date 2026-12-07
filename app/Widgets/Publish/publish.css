@@ -44,7 +44,7 @@ section#sidebar:has(+#publish div[data-type="article"]):hover {
 }
 
 #publish form {
-    margin-top: 1rem;
+    margin-top: 0.5rem;
 }
 
 #publish span.privacy form>div .checkbox>input[type="checkbox"]+label i:before {
