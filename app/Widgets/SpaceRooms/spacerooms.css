@@ -15,7 +15,9 @@ ul#spacerooms_widget li div.controls {
     transition: transform 0.2s var(--accelerate-easing);
     box-shadow: var(--elevation-1);
     height: 5.25rem;
+    z-index: 1;
 }
+
 
 ul#spacerooms_widget li div.controls span {
     padding: 0 1rem;
