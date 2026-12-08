@@ -369,7 +369,7 @@ class SpaceInfo extends Base
         $image = new Image;
         $image->fromBase64($form->photobin->value);
         $image->setKey($key);
-        $image->save(format: 'jpeg', width: $width, height: $height, directory: IMAGES_DIR);
+        $image->save(format: 'jpeg', directory: IMAGES_DIR);
 
         // Reload the freshly compressed picture
         $image->load('jpeg', directory: IMAGES_DIR);
