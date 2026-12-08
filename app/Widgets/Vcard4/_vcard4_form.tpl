@@ -91,27 +91,28 @@
                     </div>
                 </div>
             </li>
+            <li>
+                <div>
+                    <button
+                        onclick="
+                            Vcard4_ajaxVcardSubmit(MovimUtils.formToJson('vcard4'));
+                            this.value = '{$c->__('button.submitting')}';
+                            this.className='button oppose inactive';"
+                        class="button color oppose"
+                        type="button"
+                        id="vcard4validate"
+                        >
+                        {$c->__('button.save')}
+                    </button>
+                    <button
+                        onclick="document.querySelector('#vcard4form').reset();"
+                        type="button"
+                        class="button flat oppose">
+                        {$c->__('button.reset')}
+                    </button>
+                </div>
+            </li>
         </ul>
-    </div>
-
-    <div class="block large">
-        <button
-            onclick="
-                Vcard4_ajaxVcardSubmit(MovimUtils.formToJson('vcard4'));
-                this.value = '{$c->__('button.submitting')}';
-                this.className='button oppose inactive';"
-            class="button color oppose"
-            type="button"
-            id="vcard4validate"
-            >
-            {$c->__('button.save')}
-        </button>
-        <button
-            onclick="document.querySelector('#vcard4form').reset();"
-            type="button"
-            class="button flat oppose">
-            {$c->__('button.reset')}
-        </button>
     </div>
 </form>
 {else}
