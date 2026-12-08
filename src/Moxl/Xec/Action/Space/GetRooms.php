@@ -2,7 +2,6 @@
 
 namespace Moxl\Xec\Action\Space;
 
-use App\BookmarksDirectory;
 use App\Conference;
 use Moxl\Stanza\Avatar;
 use Moxl\Stanza\Bookmark2;
@@ -25,29 +24,6 @@ class GetRooms extends Action
     {
         $conferences = [];
         $conferenceIds = [];
-
-        foreach ($stanza->pubsub->items->item as $item) {
-            if ($item->directories && $item->directories->attributes()->xmlns == Bookmark2::HIERARCHY_NAMESPACE) {
-                $this->me->session->bookmarksDirectories()
-                    ->where('server', $this->_to)
-                    ->where('node', $this->_node)
-                    ->delete();
-
-                $i = 0;
-
-                foreach ($item->directories->directory as $directory) {
-                    $dir = new BookmarksDirectory;
-                    $dir->session_id = $this->me->session->id;
-                    $dir->server = $this->_to;
-                    $dir->node = $this->_node;
-                    $dir->id = (string) $directory->attributes()->id;
-                    $dir->title = (string) $directory->attributes()->title;
-                    $dir->order = $i;
-                    $dir->save();
-                    $i++;
-                }
-            }
-        }
 
         foreach ($stanza->pubsub->items->item as $item) {
             if ($item->conference && $item->conference->attributes()->xmlns == Bookmark2::NODE . Bookmark2::VERSION) {

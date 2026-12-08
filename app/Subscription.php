@@ -43,6 +43,31 @@ class Subscription extends Model
             ->withCount('unreads', 'quoted');
     }
 
+    public function spaceRoomsHealed()
+    {
+        $directories = [];
+
+        return $this->spaceRooms()
+            ->get()
+            ->sortBy(fn ($room) => $room->directory !== null)
+            ->map(function ($room) use (&$directories) {
+                if ($room->directory != null && $room->directory_weight != null) {
+                    if (!isset($directories[$room->directory])) {
+                        $directories[$room->directory] = $room->directory_weight;
+                    } elseif ($room->directory_weight > $directories[$room->directory]) {
+                        $room->directory_weight = $directories[$room->directory];
+                    }
+                }
+
+                return $room;
+            })
+            ->sortBy([
+                ['directory_weight', 'asc'],
+                ['directory', 'asc'],
+                ['weight', 'asc'],
+            ]);
+    }
+
     public function getPicture(ImageSize $size = ImageSize::M): string
     {
         return $this->contact

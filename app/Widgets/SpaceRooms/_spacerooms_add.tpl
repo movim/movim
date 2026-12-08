@@ -11,7 +11,7 @@
             <div>
                 {if="$directory"}
                     <p>{$c->__('spaceinfo.add_room_title')}</p>
-                    <p>{$directory->title}</p>
+                    <p>{$directory}</p>
                 {else}
                     <h3>{$c->__('spaceinfo.add_room_title')}</h3>
                 {/if}
@@ -22,7 +22,7 @@
         <input type="hidden" name="server" value="{$server|echapJS}">
         <input type="hidden" name="node" value="{$node|echapJS}">
         {if="$directory"}
-            <input type="hidden" name="directory_id" value="{$directory->id|echapJS}">
+            <input type="hidden" name="directory" value="{$directory|echapJS}">
         {/if}
         <div>
             <ul class="list">

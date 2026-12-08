@@ -13,7 +13,7 @@
     <form name="spacerooms_directory_remove">
         <input type="hidden" name="server" value="{$directory->server|echapJS}">
         <input type="hidden" name="node" value="{$directory->node|echapJS}">
-        <input type="hidden" name="directory_id" value="{$directory->id|echapJS}">
+        <input type="hidden" name="directory" value="{$directory|echapJS}">
     </form>
     <ul class="list">
         <li>
@@ -22,8 +22,8 @@
             </span>
             <div>
                 <p>{$c->__('spaceinfo.remove_directory_confirm')}</p>
-                {if="$directory->conferences_count > 0"}
-                    <p>{$c->__('spaceinfo.remove_directory_text', $directory->conferences_count)}</p>
+                {if="$conferences_count > 0"}
+                    <p>{$c->__('spaceinfo.remove_directory_text', $conferences_count)}</p>
                 {/if}
             </div>
         </li>

@@ -23,7 +23,8 @@ class Conference extends Model
         'space_server',
         'space_node',
         'weight',
-        'directory_id',
+        'directory',
+        'directory_weight'
     ];
     protected $with = ['contact', 'mujiPresences', 'sfuPresence'];
 
@@ -211,7 +212,6 @@ class Conference extends Model
         \SimpleXMLElement $item,
         ?string $spaceServer = null,
         ?string $spaceNode = null,
-        ?array $directoryIds = null,
     ) {
         $this->user_id = $session->user_id;
         $this->session_id = $session->id;
@@ -278,8 +278,10 @@ class Conference extends Model
             ) {
                 $this->weight = (float) $item->conference->extensions->hierarchy->attributes()->weight;
 
-                if ($item->conference->extensions->hierarchy->attributes()->{'directory-id'}) {
-                    $this->directory_id = (string) $item->conference->extensions->hierarchy->attributes()->{'directory-id'};
+                if ($item->conference->extensions->hierarchy->attributes()->directory
+                && $item->conference->extensions->hierarchy->attributes()->{'directory-weight'}) {
+                    $this->directory = (string) $item->conference->extensions->hierarchy->attributes()->{'directory'};
+                    $this->directory_weight = (float) $item->conference->extensions->hierarchy->attributes()->{'directory-weight'};
                 }
 
                 unset($item->conference->extensions->hierarchy);
@@ -410,7 +412,8 @@ class Conference extends Model
             'bookmarkversion' => $this->attributes['bookmarkversion'] ?? 0,
             'notify' => $this->attributes['notify'] ?? 1,
             'weight' => $this->attributes['weight'] ?? null,
-            'directory_id' => $this->attributes['directory_id'] ?? null,
+            'directory' => $this->attributes['directory'] ?? null,
+            'directory_weight' => $this->attributes['directory_weight'] ?? null,
         ];
     }
 }

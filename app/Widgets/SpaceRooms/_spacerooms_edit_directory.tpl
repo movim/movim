@@ -4,20 +4,20 @@
             <span class="primary icon gray">
                 <i class="material-symbols">folder</i>
             </span>
-            <span class="control icon gray active" onclick="SpaceRooms_ajaxAskDestroyDirectory('{$directory->server}', '{$directory->node}', '{$directory->id}')">
+            <span class="control icon gray active" onclick="SpaceRooms_ajaxAskDestroyDirectory('{$server}', '{$node}', '{$directory}')">
                 <i class="material-symbols">delete</i>
             </span>
             <div>
                 <p>{$c->__('spaceinfo.edit_directory_title')}</p>
-                <p>{$directory->title}</p>
+                <p>{$directory}</p>
             </div>
         </li>
     </ul>
     <form name="spacerooms_directory_edit">
 
-        <input type="hidden" name="server" value="{$directory->server|echapJS}">
-        <input type="hidden" name="node" value="{$directory->node|echapJS}">
-        <input type="hidden" name="directory_id" value="{$directory->id|echapJS}">
+        <input type="hidden" name="server" value="{$server|echapJS}">
+        <input type="hidden" name="node" value="{$node|echapJS}">
+        <input type="hidden" name="directory" value="{$directory|echapJS}">
         <div>
             <ul class="list">
                 <li>
@@ -29,7 +29,7 @@
                         <input
                             name="title"
                             placeholder="{$c->__('chatrooms.name_placeholder')}"
-                            value="{$directory->title|echapJS}"
+                            value="{$directory|echapJS}"
                             required />
                     </div>
                 </li>

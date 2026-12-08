@@ -12,6 +12,7 @@
     <form name="spacerooms_directory_add">
         <input type="hidden" name="server" value="{$server|echapJS}">
         <input type="hidden" name="node" value="{$node|echapJS}">
+        <input type="hidden" name="weight" value="{$weight|echapJS}">
         <div>
             <ul class="list">
                 <li>
