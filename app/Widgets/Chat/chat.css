@@ -629,7 +629,8 @@ li div.bubble.file:not(.audio):after {
 #chat_widget .bubble div span.reply:hover,
 #chat_widget .bubble ul.reactions li:hover {
     cursor: pointer;
-    background-color: rgba(var(--movim-element-action), 0.1);
+    background-color: rgba(var(--movim-element-action), 0.5);
+    backdrop-filter: blur(1rem);
     box-shadow: var(--elevation-1);
 }
 
@@ -692,7 +693,7 @@ li div.bubble.file:not(.audio):after {
 @media screen and (min-width: 1025px) {
 
     #chat_widget li .bubble div:not(.encrypted):hover p:not(.retracted)~ul.reactions:empty~span.reaction,
-    #chat_widget li .bubble div:not(.encrypted):hover p:not(.retracted)~span.reply {
+    #chat_widget li .bubble div:hover p:not(.retracted)~span.reply {
         display: inline-flex;
         position: absolute;
         left: calc(100% - 7rem);
@@ -700,7 +701,7 @@ li div.bubble.file:not(.audio):after {
     }
 
     #chat_widget li .bubble.file div:not(.encrypted):hover p:not(.retracted)~ul.reactions:empty~span.reaction,
-    #chat_widget li .bubble.file div:not(.encrypted):hover p:not(.retracted)~span.reply {
+    #chat_widget li .bubble.file div:hover p:not(.retracted)~span.reply {
         transform: translateX(-0.75rem);
     }
 
@@ -710,6 +711,10 @@ li div.bubble.file:not(.audio):after {
 
     #chat_widget li .bubble div:hover ul.reactions:empty~span.reaction~span.reply {
         left: calc(100% - 7rem + 3.5rem);
+    }
+
+    #chat_widget li .bubble div.encrypted:hover ul.reactions:empty~span.reaction~span.reply {
+        left: calc(100% - 7rem);
     }
 }
 
