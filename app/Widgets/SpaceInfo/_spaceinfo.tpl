@@ -1,7 +1,7 @@
 
 <header class="big top color {$subscription->info->color}"
     style="background-image: url('{$subscription->info->getBanner(\Movim\ImageSize::B)}');">
-    <ul class="list middle">
+    <ul class="list thick">
         <li>
             <span class="primary icon bubble space">
                 <img src="{$subscription->info->getPicture(placeholder: $subscription->info->name)}">

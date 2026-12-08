@@ -8,3 +8,7 @@
     line-height: 10rem;
     font-size: 5rem;
 }
+
+#avatar header ul {
+    padding-bottom: 1rem;
+}

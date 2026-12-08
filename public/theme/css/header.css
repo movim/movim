@@ -10,8 +10,9 @@ header.big {
 
 header.big>ul {
     position: absolute;
-    bottom: 1rem;
+    bottom: 0;
     width: 100%;
+    z-index: 1;
 }
 
 header.big span.primary.icon a i,
@@ -27,15 +28,33 @@ header.big.top {
     overflow: hidden;
 }
 
-header.big::before {
-    content: "";
-    display: block;
-    position: absolute;
-    bottom: 0;
-    width: 100%;
-    height: 70%;
-    min-height: 15rem;
-    background-image: linear-gradient(to top, rgba(23, 23, 23, 0.9) 0, rgba(23, 23, 23, 0.6) 5rem, rgba(23, 23, 23, 0) 12rem);
-    backdrop-filter: blur(1rem);
-    mask: linear-gradient(transparent, black 70%);
+header.big:before,
+header.big:after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 70%;
+  min-height: 15rem;
+  pointer-events: none;
+}
+
+header.big:before {
+  backdrop-filter: blur(1rem);
+  mask-image: linear-gradient(to bottom,
+    transparent 0%,
+    rgb(0 0 0 / 0.1) 20%,
+    rgb(0 0 0 / 0.35) 40%,
+    rgb(0 0 0 / 0.7) 60%,
+    black 80%);
+}
+
+header.big:after {
+  background-image: linear-gradient(to top,
+    rgb(23 23 23 / 0.9) 0%,
+    rgb(23 23 23 / 0.8) 15%,
+    rgb(23 23 23 / 0.62) 30%,
+    rgb(23 23 23 / 0.4) 45%,
+    rgb(23 23 23 / 0.22) 60%,
+    rgb(23 23 23 / 0.08) 75%,
+    rgb(23 23 23 / 0) 90%);
 }
