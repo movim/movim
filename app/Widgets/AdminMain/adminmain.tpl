@@ -2,8 +2,7 @@
 <form name="admin" id="adminform" action="#" method="post">
     <input type="hidden" name="adminform" id="adminform" value="true"/>
     <div>
-        <br />
-        <ul class="list middle card shadow">
+        <ul class="list thick card shadow">
             <li class="block color cyan">
                 <i class="material-symbols main">hub</i>
                 <span class="primary icon">
@@ -18,7 +17,7 @@
                 </div>
             </li>
         </ul>
-        <ul class="list middle card">
+        <ul class="list">
             <li class="subheader">
                 <div><p>{$c->__('config.general')}</p></div>
             </li>
@@ -147,7 +146,9 @@
                     <p class="all">{$c->__('chatonly.text')}</p>
                 </div>
             </li>
-
+        </ul>
+        <br />
+        <ul class="list card">
             <li class="block">
                 <ul class="list">
                     <li>
@@ -241,6 +242,8 @@
                 </ul>
             </li>
 
+            <!--
+
             <li class="subheader">
                 <div><p>{$c->__('tenor.title')}</p></div>
             </li>
@@ -262,6 +265,8 @@
                     <p><a href="https://tenor.com/" target="_blank">{$c->__('tenor.info2')}</a></p>
                 </div>
             </li>
+
+            -->
         </ul>
     </div>
 
