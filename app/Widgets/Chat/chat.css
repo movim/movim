@@ -1,6 +1,7 @@
 #chat_widget {
     background-color: rgb(var(--movim-background-main));
     overflow: hidden;
+    z-index: 2;
 }
 
 #chat_widget:has(header) {
