@@ -8,8 +8,11 @@ use Movim\Widget\Base;
 class SpaceJoin extends Base
 {
     private Info $space;
+
     public function load()
     {
+        $this->addcss('spacejoin.css');
+
         $this->space = Info::where('server', $this->get('s'))
             ->where('node', $this->get('n'))
             ->first();
