@@ -3,13 +3,13 @@
         {$c->prepareSearchPlaceholder()}
     {/autoescape}
 </section>
-<ul class="list">
-    <li class="search">
-        <form name="search" onsubmit="return false;">
+<form name="search" onsubmit="return false;">
+    <ul class="list">
+        <li class="main">
             <div>
                 <input name="keyword" autocomplete="off"
                     placeholder="{$c->__('button.search')}" oninput="ChatActions_ajaxSearchMessages('{$jid|echapJS}', this.value, {if="$muc"}true{else}false{/if});" type=" text">
             </div>
-        </form>
-    </li>
-</ul>
+        </li>
+    </ul>
+</form>

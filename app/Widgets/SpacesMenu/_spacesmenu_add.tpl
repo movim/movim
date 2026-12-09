@@ -16,6 +16,7 @@
             </li>
         </ul>
 
+        <br />
         <hr />
         <br />
     {/if}
@@ -51,7 +52,7 @@
                     <span class="primary icon gray">
                         <i class="material-symbols">join</i>
                     </span>
-                    <span class="control icon divided gray active">
+                    <span class="control icon gray active">
                         <i class="material-symbols">search</i>
                     </span>
                     <div>
