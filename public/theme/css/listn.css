@@ -75,8 +75,8 @@ ul.list.active>li.active:not(.subheader):not(.color):before {
     display: block;
     position: absolute;
     top: 0;
-    left: 0.25rem;
-    width: calc(100% - 0.5rem);
+    left: 0.5rem;
+    width: calc(100% - 1rem);
     height: 100%;
     background-color: rgba(var(--movim-element-action), 0.1);
     border-radius: 1rem;
