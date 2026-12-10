@@ -2,6 +2,15 @@ var Drawer = {
     open: function (key) {
         document.querySelector('#drawer').dataset.type = key;
         MovimTpl.pushAnchorState(key, function () { Drawer.clear(key) });
+
+        if (!document.querySelector('#drawer form')) {
+            return;
+        }
+
+        if (item = Array.from(document.querySelector('#drawer form').elements).filter(e => e.type != 'hidden')[0]) {
+            item.focus();
+        }
+
     },
     filled: function () {
         return (document.querySelector('#drawer').innerHTML != '');
@@ -28,16 +37,14 @@ if (typeof MovimWebsocket != 'undefined') {
 }
 
 MovimEvents.registerBody('click', 'drawer', (e) => {
-    if (Drawer.filled()
-    && document.querySelector('body') == e.target) {
+    if (Drawer.filled() && document.querySelector('body') == e.target) {
         e.stopPropagation();
         history.back();
     }
 });
 
 MovimEvents.registerBody('keydown', 'drawer', (e) => {
-    if (Drawer.filled()
-        && e.key == 'Escape') {
+    if (Drawer.filled() && e.key == 'Escape') {
         history.back();
     }
 });

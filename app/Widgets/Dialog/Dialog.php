@@ -25,6 +25,8 @@ class Dialog extends Base
         if ($locked) {
             (new RPC(user: $this->me, sessionId: $this->sessionId))->call('Dialog.addLocked');
         }
+
+        (new RPC(user: $this->me, sessionId: $this->sessionId))->call('Dialog.focus');
     }
 
     public function ajaxClear()
