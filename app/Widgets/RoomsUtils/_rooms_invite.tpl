@@ -1,38 +1,49 @@
 <section>
     <form name="invite">
-        <h3>{$c->__('room.invite')}</h3>
-        <h4>{$conference->conference}</h4>
-        <div>
-            <input type="hidden" value="{$conference->conference}" name="to" id="to"/>
-            <datalist id="contact_list">
-                {loop="$contacts"}
-                    <option value="{$value}"/>
-                {/loop}
-            </datalist>
-            <input
-                name="invite"
-                list="contact_list"
-                id="invite"
-                required
-                placeholder="user@server.tld"/>
-            <label>{$c->__('roster.add_contact_info1')}</label>
-        </div>
-        {if="!$conference->isGroupChat()"}
-            <h2 style="text-align: center;">{$c->__('global.or')}</h2>
-            <div>
-                <ul class="list">
-                    <li>
-                        <span class="control icon gray active" onclick="Preview.copyToClipboard('{$c->route('login', $invite->code)}')">
-                            <i class="material-symbols">content_copy</i>
-                        </span>
-                        <div>
-                            <label>{$c->__('room.invite_code')}</label>
-                            <input readonly value="{$c->route('login', $invite->code)}">
-                        </div>
-                    </li>
-                </ul>
-            </div>
-        {/if}
+        <input type="hidden" value="{$conference->conference}" name="to" id="to"/>
+        <datalist id="contact_list">
+            {loop="$contacts"}
+                <option value="{$value}"/>
+            {/loop}
+        </datalist>
+        <ul class="list middle">
+            <li>
+                <span class="primary icon gray">
+                    <i class="material-symbols">person_add</i>
+                </span>
+                <div>
+                    <p>{$c->__('room.invite')}</>
+                    <p>{$conference->conference}</p>
+                </div>
+            </li>
+            <li>
+                <div>
+                    <label>{$c->__('roster.add_contact_info1')}</label>
+                    <input
+                        name="invite"
+                        list="contact_list"
+                        id="invite"
+                        required
+                        placeholder="user@server.tld"/>
+                </div>
+            </li>
+            {if="!$conference->isGroupChat()"}
+                <li>
+                    <div>
+                        <h3 style="text-align: center;">{$c->__('global.or')}</h3>
+                    </div>
+                </li>
+                <li>
+                    <span class="control icon gray active" onclick="Preview.copyToClipboard('{$c->route('login', $invite->code)}')">
+                        <i class="material-symbols">content_copy</i>
+                    </span>
+                    <div>
+                        <label>{$c->__('room.invite_code')}</label>
+                        <input readonly value="{$c->route('login', $invite->code)}">
+                    </div>
+                </li>
+            {/if}
+        </ul>
     </section>
     <footer>
         <button class="button flat" onclick="Dialog_ajaxClear()">
