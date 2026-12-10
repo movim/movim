@@ -18,6 +18,18 @@ ul#spacerooms_widget li div.controls {
     z-index: 1;
 }
 
+ul#spacerooms_widget li.empty {
+    display: none;
+    pointer-events: none;
+    opacity: 0.8;
+    border: 0.4rem dashed rgba(var(--movim-font), 0.25);
+    border-radius: 2rem;
+    margin: 0 1.5rem;
+}
+
+ul#spacerooms_widget li.subheader + li.empty {
+    display: flex;
+}
 
 ul#spacerooms_widget li div.controls span {
     padding: 0 1rem;

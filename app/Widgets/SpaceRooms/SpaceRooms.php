@@ -14,7 +14,6 @@ use Moxl\Xec\Action\Muc\SetConfig;
 use Moxl\Xec\Action\Muc\SetSubject;
 use Moxl\Xec\Action\Presence\Muc;
 use Moxl\Xec\Action\Space\DeleteRoom;
-use Moxl\Xec\Action\Space\SetDirectories;
 use Moxl\Xec\Action\Space\SetRoom;
 use Moxl\Xec\Payload\Packet;
 
@@ -173,13 +172,6 @@ class SpaceRooms extends Base
             ->where('jid', $this->me->id)
             ->first();
 
-        $directories = $this->me->session->bookmarksDirectories()
-            ->where('server', $server)
-            ->where('node', $node)
-            ->orderBy('order')
-            ->get()
-            ->keyBy('id');
-
         if ($setup) {
             $this->rpc('MovimUtils.setClass', '#spacerooms', $this->getSpaceHTMLId($server, $node));
         }
@@ -188,13 +180,7 @@ class SpaceRooms extends Base
             'MovimTpl.fill',
             '#spacerooms.' . $this->getSpaceHTMLId($server, $node) . ' #spacerooms_widget',
             $this->view('_spacerooms', [
-                'space_rooms' => $subscription->spaceRooms->sortBy(function ($conference) use ($directories) {
-                    $directoriesKeys = $directories->keys();
-                    $directoriesKeys->prepend('null');
-
-                    return $directoriesKeys->flip()->get($conference->directory_id ?? 'null', $directories->count());
-                }),
-                'directories' => $directories,
+                'space_rooms' => $subscription->spaceRoomsHealed(),
                 'edit' => ($affiliation && $affiliation->affiliation == 'owner'),
                 'addplaceholder' => __('chatrooms.first_room_placeholder', '<i class="material-symbols">rule</i>'),
             ])
@@ -206,7 +192,7 @@ class SpaceRooms extends Base
         }
     }
 
-    public function ajaxAskAdd(string $server, string $node, ?string $directoryId = null)
+    public function ajaxAskAdd(string $server, string $node, ?string $directory = null)
     {
         $affiliation = Affiliation::where('server', $server)
             ->where('node', $node)
@@ -217,13 +203,7 @@ class SpaceRooms extends Base
             $this->dialog($this->view('_spacerooms_add', [
                 'server' => $server,
                 'node' => $node,
-                'directory' => $directoryId
-                    ? $this->me->session->bookmarksDirectories()
-                    ->where('server', $server)
-                    ->where('node', $node)
-                    ->where('id', $directoryId)
-                    ->first()
-                    : null,
+                'directory' => $directory
             ]));
         }
     }
@@ -277,15 +257,26 @@ class SpaceRooms extends Base
         $conference->autojoin = true;
         $conference->call = (bool) $form->call->value;
 
+        $conference->weight = (float) $form->weight->value;
         if (
-            isset($form->directory_id)
-            && $directory = $this->me->session->bookmarksDirectories()
-            ->where('server', $form->server->value)
-            ->where('node', $form->node->value)
-            ->where('id', $form->directory_id->value)->first()
+            isset($form->directory)
         ) {
-            $conference->weight = (float) $directory->conferences()->count();
-            $conference->directory_id = $directory->id;
+            $subscription = $this->me->subscriptions()
+                ->spaces()
+                ->where('server', $form->server->value)
+                ->where('node', $form->node->value)
+                ->first();
+
+            if ($subscription) {
+                if ($firstConference = $subscription->spaceRooms()
+                    ->where('directory', $form->directory->value)
+                    ->orderBy('directory_weight', 'asc')
+                    ->first()
+                ) {
+                    $conference->directory_weight = $firstConference->directory_weight;
+                    $conference->directory = $firstConference->directory;
+                }
+            }
         }
 
         $this->xmpp(new SetRoom)
@@ -373,22 +364,20 @@ class SpaceRooms extends Base
         }
     }
 
-    public function ajaxSetHierarchy(string $server, string $node, string $id, float $weight, ?string $directoryId = null)
-    {
+    public function ajaxSetHierarchy(
+        string $server,
+        string $node,
+        string $id,
+        float $weight,
+        ?string $directory = null,
+        ?float $directoryWeight = 0
+    ) {
         $subscription = $this->me->subscriptions()->space($server, $node)->first();
 
         if ($subscription && $conference = $subscription->spaceRooms()->where('conference', $id)->first()) {
             $conference->weight = $weight;
-
-            if (
-                $directoryId == null || $this->me->session->bookmarksDirectories()
-                ->where('server', $server)
-                ->where('node', $node)
-                ->where('id', $directoryId)
-                ->exists()
-            ) {
-                $conference->directory_id = $directoryId;
-            }
+            $conference->directory = $directory;
+            $conference->directory_weight = $directoryWeight;
 
             $this->xmpp(new SetRoom)
                 ->setConference($conference)
@@ -422,7 +411,7 @@ class SpaceRooms extends Base
             ->request();
     }
 
-    public function ajaxAskAddDirectory(string $server, string $node)
+    public function ajaxAskAddDirectory(string $server, string $node, float $lastDirectoryWeight)
     {
         $affiliation = Affiliation::where('server', $server)
             ->where('node', $node)
@@ -433,6 +422,7 @@ class SpaceRooms extends Base
             $this->dialog($this->view('_spacerooms_add_directory', [
                 'server' => $server,
                 'node' => $node,
+                'weight' => $lastDirectoryWeight + 1
             ]));
         }
     }
@@ -445,38 +435,37 @@ class SpaceRooms extends Base
             return;
         }
 
-        $this->rpc('Dialog.clear');
+        if (!validateServerNode($form->server->value, $form->node->value)) {
+            return;
+        }
 
-        $directories = $this->me->session->bookmarksDirectories()
-            ->where('server', $form->server->value)
-            ->where('node', $form->node->value)
-            ->pluck('title', 'id');
+        $subscription = $this->me->subscriptions()->space($form->server->value, $form->node->value)->first();
 
-        $directories->put(generateUUID(), $form->title->value);
+        if ($subscription) {
+            if ($subscription->spaceRooms()->where('directory', $form->title->value)->exists()) {
+                $this->toast($this->__('spaceinfo.directory_exists'));
+                return;
+            }
 
-        $this->xmpp(new SetDirectories)
-            ->setTo($form->server->value)
-            ->setNode($form->node->value)
-            ->setDirectories($directories)
-            ->request();
+            $this->rpc('Dialog.clear');
+            $this->rpc('MovimTpl.append', '#spacerooms_widget', $this->view('_spacerooms_new_directory', [
+                'directory' => $form->title->value,
+                'weight' => $form->weight->value,
+            ]));
+        }
     }
 
-    public function ajaxAskEditDirectory(string $server, string $node, string $directoryId)
+    public function ajaxAskEditDirectory(string $server, string $node, string $directory)
     {
         $affiliation = Affiliation::where('server', $server)
             ->where('node', $node)
             ->where('jid', $this->me->id)
             ->first();
 
-        if (
-            $affiliation->affiliation == 'owner'
-            && $directory = $this->me->session->bookmarksDirectories()
-            ->where('server', $server)
-            ->where('node', $node)
-            ->where('id', $directoryId)
-            ->first()
-        ) {
+        if ($affiliation->affiliation == 'owner') {
             $this->dialog($this->view('_spacerooms_edit_directory', [
+                'server' => $server,
+                'node' => $node,
                 'directory' => $directory,
             ]));
         }
@@ -484,18 +473,29 @@ class SpaceRooms extends Base
 
     public function ajaxEditDirectory(\stdClass $form)
     {
-        $directories = $this->me->session->bookmarksDirectories()
-            ->where('server', $form->server->value)
-            ->where('node', $form->node->value)
-            ->pluck('title', 'id');
+        if (
+            !validateServerNode($form->server->value, $form->node->value)
+            || empty($form->directory->value)
+            || empty($form->title->value)
+        ) {
+            return;
+        }
 
-        if ($directories->has($form->directory_id->value)) {
-            $directories->put($form->directory_id->value, $form->title->value);
+        $subscription = $this->me->subscriptions()->space($form->server->value, $form->node->value)->first();
 
-            $this->xmpp(new SetDirectories)
-                ->setTo($form->server->value)
-                ->setNode($form->node->value)
-                ->setDirectories($directories)
+        if (! $subscription) {
+            return;
+        }
+
+        foreach (
+            $subscription->spaceRooms()
+                ->where('directory', $form->directory->value)
+                ->get() as $conference
+        ) {
+            $conference->directory = $form->title->value;
+
+            $this->xmpp(new SetRoom)
+                ->setConference($conference)
                 ->request();
         }
     }
@@ -507,16 +507,10 @@ class SpaceRooms extends Base
             ->where('jid', $this->me->id)
             ->first();
 
-        if (
-            $affiliation->affiliation == 'owner'
-            && $directory = $this->me->session->bookmarksDirectories()
-            ->where('server', $server)
-            ->where('node', $node)
-            ->where('id', $directoryId)
-            ->withCount('conferences')
-            ->first()
-        ) {
+        if ($affiliation->affiliation == 'owner') {
             $this->dialog($this->view('_spacerooms_destroy_directory', [
+                'server' => $server,
+                'node' => $node,
                 'directory' => $directory,
             ]));
         }
@@ -524,49 +518,46 @@ class SpaceRooms extends Base
 
     public function ajaxDestroyDirectory(\stdClass $form)
     {
-        $directories = $this->me->session->bookmarksDirectories()
-            ->where('server', $form->server->value)
-            ->where('node', $form->node->value)
-            ->get();
+        $subscription = $this->me->subscriptions()->space($form->server->value, $form->node->value)->first();
 
-        if ($directories->contains('id', $form->directory_id->value)) {
-            if ($directory = $directories->firstWhere('id', $form->directory_id->value)) {
-                foreach ($directory->conferences as $conference) {
-                    $conference->directory_id = null;
+        if (! $subscription) {
+            return;
+        }
 
-                    $this->xmpp(new SetRoom)
-                        ->setConference($conference)
-                        ->request();
-                }
+        foreach (
+            $subscription->spaceRooms()
+                ->where('directory', $form->directory->value)
+                ->get() as $conference
+        ) {
+            $conference->directory = null;
+            $conference->directory_weight = null;
 
-                $directories = $directories->whereNotIn('id', [$form->directory_id->value]);
-
-                $this->xmpp(new SetDirectories)
-                    ->setTo($form->server->value)
-                    ->setNode($form->node->value)
-                    ->setDirectories($directories->pluck('title', 'id'))
-                    ->request();
-            }
+            $this->xmpp(new SetRoom)
+                ->setConference($conference)
+                ->request();
         }
     }
 
-    public function ajaxSortDirectories(string $server, string $node, array $ids)
+    public function ajaxSortDirectories(string $server, string $node, array $directories)
     {
-        $directories = $this->me->session->bookmarksDirectories()
-            ->where('server', $server)
-            ->where('node', $node)
-            ->pluck('title', 'id');
+        if (!validateServerNode($server, $node)) {
+            return;
+        }
 
-        if (collect($ids)->diff($directories->keys())->isEmpty()) {
-            $directories = $directories->sortBy(function ($value, $key) use ($ids) {
-                return array_search($key, $ids);
-            });
+        $subscription = $this->me->subscriptions()->space($server, $node)->first();
 
-            $this->xmpp(new SetDirectories)
-                ->setTo($server)
-                ->setNode($node)
-                ->setDirectories($directories)
-                ->request();
+        if (! $subscription) {
+            return;
+        }
+
+        foreach ($subscription->spaceRooms as $conference) {
+            if (in_array($conference->directory, $directories)) {
+                $conference->directory_weight = array_search($conference->directory, $directories) + 1;
+
+                $this->xmpp(new SetRoom)
+                    ->setConference($conference)
+                    ->request();
+            }
         }
     }
 

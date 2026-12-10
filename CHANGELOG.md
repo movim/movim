@@ -13,6 +13,7 @@ v0.35.6 (master)
 * Removing the old URL format redirection
 * Important refactoring and simplification of the forms layout and related CSS
 * Move the form inputs to Material Design 3
+* Update the XEP-xxxx: Bookmarks hierarchy implementation to the new flow
 
 v0.35.5
 ---------------------------

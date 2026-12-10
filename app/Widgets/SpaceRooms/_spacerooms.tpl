@@ -1,38 +1,32 @@
 {$currentDirectory = null}
 {loop="$space_rooms"}
-    {if="$value->directory_id != $currentDirectory"}
-        {loop="$directories"}
-            <hr />
-            <li {if="$edit"}draggable="true"{/if} class="subheader" data-id="{$value->id}">
-                {if="$edit"}
-                    <div class="controls">
-                        <span class="control icon gray active edition" onclick="SpaceRooms_ajaxAskEditDirectory('{$value->server}', '{$value->node}', '{$value->id}')"
-                            title="{$c->__('spaceinfo.edit_directory_title')}">
-                            <i class="material-symbols">folder_managed</i>
-                        </span>
-                        <span class="control icon gray active edition" onclick="SpaceRooms_ajaxAskAdd('{$value->server}', '{$value->node}', '{$value->id}')"
-                            title="{$c->__('spaceinfo.add_room_title')}">
-                            <i class="material-symbols">add</i>
-                        </span>
-                    </div>
-                {/if}
-                <div>
-                    <p class="line">
-                        <span class="second">
-                            <span class="material-symbols">folder</span>
-                            {$value->title}
-                        </span>
-                    </p>
+    {if="$value->directory != $currentDirectory"}
+        <hr />
+        <li {if="$edit"}draggable="true"{/if} class="subheader" data-directory="{$value->directory}" data-weight="{$value->directory_weight}">
+            {if="$edit"}
+                <div class="controls">
+                    <span class="control icon gray active edition" onclick="SpaceRooms_ajaxAskEditDirectory('{$value->space_server}', '{$value->space_node}', '{$value->directory}')"
+                        title="{$c->__('spaceinfo.edit_directory_title')}">
+                        <i class="material-symbols">folder_managed</i>
+                    </span>
+                    <span class="control icon gray active edition" onclick="SpaceRooms_ajaxAskAdd('{$value->space_server}', '{$value->space_node}', '{$value->directory}')"
+                        title="{$c->__('spaceinfo.add_room_title')}">
+                        <i class="material-symbols">add</i>
+                    </span>
                 </div>
-            </li>
-            {if="$directories->forget($key)"}{/if}
-            {if="$value1->directory_id == $value->id"}
-                {break}
             {/if}
-        {/loop}
+            <div>
+                <p class="line">
+                    <span class="second">
+                        <span class="material-symbols">folder</span>
+                        {$value->directory}
+                    </span>
+                </p>
+            </div>
+        </li>
     {/if}
 
-    {$currentDirectory = $value->directory_id}
+    {$currentDirectory = $value->directory}
 
     <li {if="$edit"}draggable="true"{/if} data-jid="{$value->conference|echapJS}" id="space{$value->conference|cleanupId}">
         <ul class="list thin">
@@ -123,31 +117,6 @@
                 {/loop}
             {/if}
         </ul>
-    </li>
-{/loop}
-
-{loop="$directories"}
-    <li {if="$edit"}draggable="true"{/if} class="subheader" data-id="{$value->id}">
-        {if="$edit"}
-            <div class="controls">
-                <span class="control icon gray active edition" onclick="SpaceRooms_ajaxAskEditDirectory('{$value->server}', '{$value->node}', '{$value->id}')"
-                    title="{$c->__('spaceinfo.edit_directory_title')}">
-                    <i class="material-symbols">folder_managed</i>
-                </span>
-                <span class="control icon gray active edition" onclick="SpaceRooms_ajaxAskAdd('{$value->server}', '{$value->node}', '{$value->id}')"
-                    title="{$c->__('spaceinfo.add_room_title')}">
-                    <i class="material-symbols">add</i>
-                </span>
-            </div>
-        {/if}
-        <div>
-            <p class="line">
-                <span class="second">
-                    <span class="material-symbols">folder</span>
-                    {$value->title}
-                </span>
-            </p>
-        </div>
     </li>
 {/loop}
 

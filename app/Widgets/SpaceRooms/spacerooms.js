@@ -23,6 +23,9 @@ var SpaceRooms = {
             }
         });
     },
+    lastDirectoryWeight: function() {
+        return document.querySelector('ul#spacerooms_widget > li:nth-last-child(1 of .subheader)')?.dataset.weight ?? 0;
+    },
     editable: function () {
         var items = document.querySelectorAll('ul#spacerooms_widget > li');
 
@@ -46,13 +49,13 @@ var SpaceRooms = {
                                 node,
                                 Array.from(
                                     document.querySelectorAll('ul#spacerooms_widget > li.subheader'),
-                                    node => node.dataset.id
+                                    node => node.dataset.directory
                                 )
                             );
                         }
                     } else {
                         let firstItem = item;
-                        let directoryId = null;
+                        let directory = directoryWeight = null;
 
                         // Find the first item and see if its a directory
 
@@ -61,7 +64,8 @@ var SpaceRooms = {
                         }
 
                         if (firstItem.previousElementSibling?.classList.contains('subheader')) {
-                            directoryId = firstItem.previousElementSibling.dataset.id;
+                            directory = firstItem.previousElementSibling.dataset.directory;
+                            directoryWeight = firstItem.previousElementSibling.dataset.weight;
                         }
 
                         // Then we iterate on the items of the directory
@@ -69,15 +73,21 @@ var SpaceRooms = {
                             let currentItem = firstItem;
                             let weight = 0;
 
-                            // Extract URL parameters once to avoid repeating the function calls inside a loop
+                            // In case we have a new directory
+                            /*if (directoryWeight == null) {
+                                directoryWeight = document.querySelectorAll('#spacerooms_widget > li.subheader').length + 1;
+                            }*/
+
                             while (currentItem && !currentItem.classList.contains('subheader') && currentItem.localName == 'li') {
                                 SpaceRooms_ajaxSetHierarchy(
                                     server,
                                     node,
                                     currentItem.dataset.jid,
                                     weight++,
-                                    directoryId
-                                );
+                                    directory,
+                                    directoryWeight
+                                 );
+                                console.log('SET HIERARCHY',server, node, currentItem.dataset.jid, weight, directory, directoryWeight );
 
                                 currentItem = currentItem.nextElementSibling;
                             }

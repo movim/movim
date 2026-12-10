@@ -147,8 +147,9 @@ class Bookmark2
             $hierarchy->setAttribute('xmlns', Bookmark2::HIERARCHY_NAMESPACE);
             $hierarchy->setAttribute('weight', $configuration->weight);
 
-            if ($configuration->directory_id) {
-                $hierarchy->setAttribute('directory-id', $configuration->directory_id);
+            if ($configuration->directory && $configuration->directory_weight) {
+                $hierarchy->setAttribute('directory', $configuration->directory);
+                $hierarchy->setAttribute('directory-weight', $configuration->directory_weight);
             }
 
             $extensions->appendChild($hierarchy);

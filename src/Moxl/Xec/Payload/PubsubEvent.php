@@ -2,7 +2,6 @@
 
 namespace Moxl\Xec\Payload;
 
-use App\BookmarksDirectory;
 use App\Conference;
 use App\Post;
 use App\Post as AppPost;
@@ -122,42 +121,6 @@ class PubsubEvent extends Payload
                     ]);
                     $this->deliver('space_addedroom');
                 }
-            } elseif (
-                $stanza->items->item->directories
-                && $stanza->items->item->directories->attributes()->xmlns == Bookmark2::HIERARCHY_NAMESPACE
-            ) {
-                if (!$this->me->subscriptions()
-                    ->spaces()
-                    ->where('server', $from)
-                    ->where('node', $node)
-                    ->exists()) {
-                    return;
-                }
-
-                $this->me->session->bookmarksDirectories()
-                    ->where('server', $from)
-                    ->where('node', $node)
-                    ->delete();
-
-                $i = 0;
-
-                foreach ($stanza->items->item->directories->directory as $directory) {
-                    $dir = new BookmarksDirectory;
-                    $dir->session_id = $this->me->session->id;
-                    $dir->server = $from;
-                    $dir->node = $node;
-                    $dir->id = (string) $directory->attributes()->id;
-                    $dir->title = (string) $directory->attributes()->title;
-                    $dir->order = $i;
-                    $dir->save();
-                    $i++;
-                }
-
-                $this->pack([
-                    'server' => $from,
-                    'node' => $node,
-                ]);
-                $this->deliver('space_directories');
             } elseif (
                 isset($stanza->items->item->attributes()->id)
                 && ! filter_var($from, FILTER_VALIDATE_EMAIL)
