@@ -299,7 +299,9 @@ class Contact extends Model
     {
         $tune = '';
 
-        if (!$this->tuneartist && !$this->tunetitle) return null;
+        if (!$this->tuneartist && !$this->tunetitle) {
+            return null;
+        }
 
         if ($this->tuneartist) {
             $tune .= $this->tuneartist;
