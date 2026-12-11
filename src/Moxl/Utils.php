@@ -189,6 +189,7 @@ class Utils
             'http://jabber.org/protocol/disco#info',
             'http://jabber.org/protocol/disco#items',
             'http://jabber.org/protocol/geoloc+notify',
+            'http://jabber.org/protocol/tune+notify',
             'http://jabber.org/protocol/pubsub',
         ];
 

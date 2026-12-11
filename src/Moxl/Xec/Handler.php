@@ -165,6 +165,7 @@ class Handler
 
             '0981a46bbfa88b3500c4bccda18ccb89' => 'Location',
             '9c8ed44d4528a66484b0fbd44b0a9070' => 'Nickname',
+            '6b38ed328fb77617c6e4a5ac9dda0ad2' => 'Tune',
 
             '40ed26a65a25ab8bf809dd998d541d95' => 'PingPong',
 

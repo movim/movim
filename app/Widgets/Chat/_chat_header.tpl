@@ -367,6 +367,13 @@
                     {if="$c->me->isBlocked($contact)"}
                         <span class="tag color red">{$c->__('blocked.title')}</span>
                     {/if}
+
+                    {if="$contact->tune"}
+                        <span class="second">
+                            <i class="material-symbols">music_note_2</i>
+                            {$contact->tune}
+                        </span>
+                    {/if}
                 </p>
 
                 <p class="line active" onclick="ChatActions_ajaxGetContact('{$contact->id|echapJS}')">

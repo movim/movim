@@ -207,10 +207,10 @@ class Contact extends Model
         }
     }
 
-    public function setTune($stanza)
+    public function setTune(\SimpleXMLElement $stanza)
     {
         $this->tuneartist = (string) $stanza->items->item->tune->artist;
-        $this->tunelenght = (int) $stanza->items->item->tune->lenght;
+        $this->tunelenght /*typo */ = (int) $stanza->items->item->tune->length;
         $this->tunerating = (int) $stanza->items->item->tune->rating;
         $this->tunesource = (string) $stanza->items->item->tune->source;
         $this->tunetitle = (string) $stanza->items->item->tune->title;
@@ -293,6 +293,23 @@ class Contact extends Model
         }
 
         return null;
+    }
+
+    public function getTuneAttribute(): ?string
+    {
+        $tune = '';
+
+        if (!$this->tuneartist && !$this->tunetitle) return null;
+
+        if ($this->tuneartist) {
+            $tune .= $this->tuneartist;
+        }
+
+        if ($this->tunetitle) {
+            $tune .= ' – ' . $this->tunetitle;
+        }
+
+        return $tune;
     }
 
     public function getTruenameAttribute(): string

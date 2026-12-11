@@ -76,6 +76,13 @@
                     <i class="material-symbols">{$roster->presence->capability->getDeviceIcon()}</i>
                 </span>
             {/if}
+
+            {if="$contact->tune"}
+                <span class="second">
+                    <i class="material-symbols">music_note_2</i>
+                    {$contact->tune}
+                </span>
+            {/if}
         </p>
         {if="$status"}
             <p class="line">{$status}</p>
