@@ -43,7 +43,7 @@
 
     <form onsubmit="return: false;" name="metadata">
         <ul class="list">
-            <li>
+            <li class="main">
                 <div>
                     <textarea id="title" type="text" dir="auto" name="title" required placeholder="{$c->__('publish.placeholder')}" spellcheck="false"></textarea>
                 </div>

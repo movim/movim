@@ -31,6 +31,10 @@
     padding: 1rem 0;
 }
 
+#publishstories form[name="metadata"] textarea {
+    padding-left: 2rem;
+}
+
 #publishstories #publishstoriesshoot,
 #publishstories #publishstoriesgallery,
 #publishstories #publishstoriesswitch,
