@@ -17,12 +17,12 @@
 
 #visio_lobby #mic_preview {
     height: 2rem;
-    margin-left: 7rem;
+    margin-left: 6.5rem;
+    margin-bottom: 1rem;
 }
 
 #visio_lobby #mic_preview .level {
     display: block;
-    margin-top: 0.5rem;
     text-align: center;
 }
 

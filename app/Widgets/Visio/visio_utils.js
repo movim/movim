@@ -26,6 +26,14 @@ var VisioUtils = {
             audioWorkletNode.port.onmessage = (e) => {
                 var step = 0;
 
+                if (microphone_level = document.querySelector('#visio_lobby #default_microphone')) {
+                    if (e.data.level > 0) {
+                        microphone_level.classList.remove('muted');
+                    } else {
+                        microphone_level.classList.add('muted');
+                    }
+                }
+
                 document.querySelectorAll('.level span').forEach(span => {
                     if (step < Math.floor(e.data.level * 10)) {
                         span.classList.remove('disabled');

@@ -567,5 +567,4 @@ body>#visio:not(:fullscreen) .participant img.avatar {
 #visio #participants.active:has(.participant:nth-child(2)) .participant:not(.active) {
     height: calc(22cqh - var(--gap));
     width: auto;
-    max-width: 25rem;
 }

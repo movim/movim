@@ -392,6 +392,7 @@ main:not(.enabled) #chat_widget {
     text-align: center;
     margin-top: 0.25rem;
     max-height: 10.5rem;
+    padding-top: 0.5rem;
     overflow: hidden;
     flex-wrap: wrap;
     justify-content: center;

@@ -62,9 +62,15 @@ form div>span.supporting {
 }
 
 form div.select select {
+    box-sizing: border-box;
+    padding-right: 6rem;
     appearance: base-select;
     -moz-appearance: none;
     -webkit-appearance: none;
+}
+
+form div.select select:has(:not(option:nth-child(2))) {
+    pointer-events: none;
 }
 
 form div.select:has(option:nth-child(2)):after {

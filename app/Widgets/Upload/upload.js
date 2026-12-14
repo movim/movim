@@ -8,6 +8,7 @@ var Upload = {
     get: null,
     prependName: null,
     name: null,
+    uploadName: null,
     file: null,
     canvas: null,
     thumbhash: null,
@@ -31,17 +32,16 @@ var Upload = {
             }
 
             if (appendDate) {
-                let now = new Date();
-                now = now.toISOString().replace(/[-:]/g, '_').replaceAll('_', '');
-                now = now.substring(0, now.length - 5);
+                // 20261214T160500
+                const now = new Date().toISOString().replace(/[-:]/g, '').slice(0, -5);
 
                 name += '_' + now;
             }
 
-            Upload.name = extension ? `${name}.${extension}` : name;
+            Upload.uploadName = extension ? `${name}.${extension}` : name;
 
             Upload_ajaxPrepare({
-                name: Upload.name,
+                name: Upload.uploadName,
                 size: Upload.file.size,
                 type: Upload.file.type
             });
@@ -124,13 +124,29 @@ var Upload = {
         Upload.check(resolvedFile);
     },
 
+    thumbhashFrom: function (source, w, h) {
+        if (!w || !h) return null;
+        const scale = 100 / Math.max(w, h);
+        const c = document.createElement('canvas');
+
+        c.width = Math.max(1, Math.round(w * scale));
+        c.height = Math.max(1, Math.round(h * scale));
+
+        const ctx = c.getContext('2d');
+        ctx.drawImage(source, 0, 0, c.width, c.height);
+        const px = ctx.getImageData(0, 0, c.width, c.height);
+
+        return MovimUtils.arrayBufferToBase64(rgbaToThumbHash(px.width, px.height, px.data));
+    },
+
     check: async function (file) {
+        const current = Upload.checking = file;
+
         if (!file.type.startsWith('image/')) {
             Upload.prepare(file);
             return;
         }
 
-        const current = Upload.checking = file;
         let result;
 
         try {
@@ -143,10 +159,12 @@ var Upload = {
         if (Upload.checking !== current) return;
 
         Upload.canvas = result.canvas;
+        Upload.thumbhash = result.canvas
+            ? Upload.thumbhashFrom(result.canvas, result.canvas.width, result.canvas.height)
+            : null;
 
-        // Converted to JPEG: don't keep a misleading original extension
         if (result.blob.type === 'image/jpeg' && file.type !== 'image/jpeg') {
-            Upload.name += '.jpg';
+            Upload.name = Upload.name.replace(/\.[^.]*$/, '') + '.jpg';
         }
 
         Upload.prepare(result.blob);
@@ -178,12 +196,13 @@ var Upload = {
 
         ctx.drawImage(image, 0, 0, width, height);
 
-        const [type, quality] = resize ? ['image/jpeg', 0.85] : [file.type, 0.92];
-        const blob = await new Promise((resolve) => canvas.toBlob(resolve, type, quality));
+        if (!resize) return { blob: file, canvas };
+
+        const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.85));
 
         if (!blob) throw new Error('Canvas encoding failed');
 
-        if (resize) Upload.setCompress('photo_size_select_small');
+        Upload.setCompress('photo_size_select_small');
 
         return { blob, canvas };
     },
@@ -191,37 +210,22 @@ var Upload = {
     prepare: function (file) {
         Upload.file = file;
 
-        var preview = document.querySelector('#upload img.preview_picture');
-        var fileInfo = document.querySelector('#upload li.file');
+        const preview = document.querySelector('#upload img.preview_picture');
+        const fileInfo = document.querySelector('#upload li.file');
 
         // If the preview system is there
         if (preview) {
             var toDraw = fileInfo.querySelector('span.primary');
             fileInfo.classList.remove('preview');
             fileInfo.querySelector('p.name').innerText = Upload.name;
-            var type = file.type ? file.type + ' · ' : '';
+            const type = file.type ? file.type + ' · ' : '';
             fileInfo.querySelector('p.desc').innerText = type + MovimUtils.humanFileSize(file.size);
 
             if (Upload.file.type.startsWith('image/')) {
                 const url = URL.createObjectURL(Upload.file);
                 preview.src = url;
 
-                // Thumbhash
-                preview.addEventListener('load', e => {
-                    URL.revokeObjectURL(url);
-                    const canvas = document.createElement('canvas');
-                    const context = canvas.getContext('2d');
-                    const scale = 100 / Math.max(preview.naturalWidth, preview.naturalHeight);
-
-                    canvas.width = Math.round(preview.naturalWidth * scale);
-                    canvas.height = Math.round(preview.naturalHeight * scale);
-
-                    context.drawImage(preview, 0, 0, canvas.width, canvas.height);
-                    const pixels = context.getImageData(0, 0, canvas.width, canvas.height);
-
-                    Upload.thumbhash = MovimUtils.arrayBufferToBase64(rgbaToThumbHash(pixels.width, pixels.height, pixels.data));
-                }, { once: true });
-
+                preview.addEventListener('error', () => URL.revokeObjectURL(url), { once: true });
                 toDraw.onclick = () => {
                     Draw.initCanvas = Upload.canvas ?? preview;
                     Draw_ajaxHttpGet();
@@ -232,7 +236,7 @@ var Upload = {
 
                 fileInfo.classList.add('preview');
             } else {
-                preview.src = '';
+                preview.removeAttribute('src');
             }
         }
 
@@ -246,6 +250,8 @@ var Upload = {
     },
 
     request: function (route, id) {
+        if (!Upload.file) return;
+
         Upload.xhr = new XMLHttpRequest();
         Upload.id = id;
 
@@ -259,7 +265,7 @@ var Upload = {
 
             Upload.launchProgressed(percent);
             Upload.setProgress('arrow_upload_progress', percent == 100 ? '' : percent + '%');
-        }, false);
+        });
 
         const fail = () => {
             Upload.launchFailed();
@@ -282,13 +288,11 @@ var Upload = {
 
         Upload.xhr.open("POST", route, true);
 
-        if (Upload.file != null) {
-            const formData = new FormData();
-            formData.append(Upload.id, Upload.file, Upload.name);
-            Upload.xhr.send(formData);
+        const formData = new FormData();
+        formData.append(Upload.id, Upload.file, Upload.uploadName ?? Upload.name);
+        Upload.xhr.send(formData);
 
-            Upload.setProgress('arrow_upload_ready', '');
-        }
+        Upload.setProgress('arrow_upload_ready', '');
     },
 
     setCompress: function (icon) {
@@ -320,46 +324,47 @@ var Upload = {
 
         Upload.checking = null;
         Upload.name = null;
+        Upload.uploadName = null;
         Upload.prependName = null;
         Upload.file = null;
+        Upload.thumbhash = null;
+        Upload.canvas = null;
     },
 
     attachEvents: function () {
-        if (Upload.file) {
-            Upload.preview(Upload.file);
-        }
+        if (Upload.file) Upload.preview(Upload.file);
 
-        if (typeof Chat != 'undefined' && Chat.isEncrypted()) {
-            document.querySelector('#upload').classList.add('encrypted');
-        }
+        const upload = document.querySelector('#upload');
+        if (typeof Chat != 'undefined' && Chat.isEncrypted()) upload.classList.add('encrypted');
 
-        document.querySelector('#upload div.drop').addEventListener('drop', ev => {
-            ev.preventDefault();
-
-            const [file] = ev.dataTransfer.files;
-            if (file) Upload.preview(file);
-        });
-
-        var dropArea = document.querySelector('#upload div.drop');
-
-        dropArea.querySelector('img.preview_picture')
-            .addEventListener('drop', ev => ev.preventDefault());
+        const dropArea = upload.querySelector('div.drop');
 
         dropArea.addEventListener('dragover', ev => {
             ev.preventDefault();
             dropArea.classList.add('dropped');
-        }, false);
-
+        });
+        dropArea.addEventListener('dragleave', ev => {
+            if (ev.relatedTarget && dropArea.contains(ev.relatedTarget)) return;
+            dropArea.classList.remove('dropped');
+        });
         dropArea.addEventListener('drop', ev => {
             ev.preventDefault();
             dropArea.classList.remove('dropped');
-        }, false);
+            const [file] = ev.dataTransfer.files;
+            if (file) Upload.preview(file);
+        });
+    },
 
-        dropArea.addEventListener('dragleave', ev => {
-            ev.preventDefault();
-            dropArea.classList.remove('dropped');
-        }, false);
-    }
+    dragHasFiles: function (ev) {
+        return ev.dataTransfer?.types?.includes('Files') ?? false;
+    },
+
+    receive: function (file) {
+        if (!file || document.getElementById('upload')) return;
+        Upload.file = file;
+        Upload.name = file.name;
+        Upload_ajaxGetPanel();
+    },
 }
 
 /**
@@ -367,14 +372,7 @@ var Upload = {
  */
 
 MovimEvents.registerWindow('paste', 'upload', (e) => {
-    if (Upload.file != null) return;
-
-    const [file] = e.clipboardData?.files ?? [];
-    if (!file) return;
-
-    Upload.file = file;
-    Upload.name = file.name;
-    Upload_ajaxGetPanel();
+    Upload.receive(e.clipboardData?.files?.[0]);
 });
 
 /**
@@ -382,33 +380,22 @@ MovimEvents.registerWindow('paste', 'upload', (e) => {
  */
 
 MovimEvents.registerBody('dragover', 'upload', (ev) => {
-    if (document.getElementById('upload')) return;
-    ev.preventDefault();
+    if (document.getElementById('upload') || !Upload.dragHasFiles(ev)) return;
 
-    if (ev.dataTransfer.items[0] && ev.dataTransfer.items[0].kind == 'file') {
-        document.body.classList.add('dropped');
-    }
+    ev.preventDefault();
+    document.body.classList.add('dropped');
 });
 
 MovimEvents.registerBody('drop', 'upload', (ev) => {
-    if (document.getElementById('upload')) return;
+    if (document.getElementById('upload') || !Upload.dragHasFiles(ev)) return;
+
     ev.preventDefault();
-
-    if (ev.dataTransfer.items.length > 0
-        && ev.dataTransfer.items[0].kind === 'file') {
-        var file = ev.dataTransfer.items[0].getAsFile();
-
-        Upload.file = file;
-        Upload.name = file.name;
-
-        Upload_ajaxGetPanel();
-    }
-
     document.body.classList.remove('dropped');
+
+    Upload.receive(ev.dataTransfer.files[0]);
 });
 
 MovimEvents.registerBody('dragleave', 'upload', (ev) => {
-    if (document.getElementById('upload')) return;
-    ev.preventDefault();
+    if (ev.relatedTarget && document.body.contains(ev.relatedTarget)) return;
     document.body.classList.remove('dropped');
 });
