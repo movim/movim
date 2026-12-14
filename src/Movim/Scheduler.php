@@ -14,6 +14,7 @@ class Scheduler
 {
     protected static $instance;
     private $_stack = [];
+    private $_periodics = [];
 
     public static function getInstance()
     {
@@ -37,8 +38,16 @@ class Scheduler
         });
     }
 
-    public function append(string $key, $function)
+    public function append(string $key, callable $function)
     {
         $this->_stack[$key] = $function;
+    }
+
+    public function registerPeriodic(string $key, float $eachXSeconds, callable $function)
+    {
+        global $loop;
+        if ($loop && !isset($this->_periodics[$key])) {
+            $this->_periodics[$key] = $loop->addPeriodicTimer($eachXSeconds, $function);
+        }
     }
 }
