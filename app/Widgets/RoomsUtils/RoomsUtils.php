@@ -178,7 +178,7 @@ class RoomsUtils extends Base
         }
 
         if (! $havePagination) {
-            $ownerFilter = fn($p) => $p->mucaffiliation == 'owner';
+            $ownerFilter = fn ($p) => $p->mucaffiliation == 'owner';
             $owners = $presences->reject($ownerFilter);
             $presences = $presences->filter($ownerFilter)->union($owners);
         }
@@ -563,8 +563,8 @@ class RoomsUtils extends Base
             ->orderBy('server')
             ->get();
 
-        $gateways = $gateways->filter(fn($gateway) => $gateway->parent === $this->me->session->host)
-            ->concat($gateways->reject(fn($gateway) => $gateway->parent === $this->me->session->host));
+        $gateways = $gateways->filter(fn ($gateway) => $gateway->parent === $this->me->session->host)
+            ->concat($gateways->reject(fn ($gateway) => $gateway->parent === $this->me->session->host));
 
         $this->dialog($this->view('_rooms_room_discover', [
             'room' => $room,
