@@ -178,7 +178,7 @@ class RoomsUtils extends Base
         }
 
         if (! $havePagination) {
-            $ownerFilter = fn ($p) => $p->mucaffiliation == 'owner';
+            $ownerFilter = fn($p) => $p->mucaffiliation == 'owner';
             $owners = $presences->reject($ownerFilter);
             $presences = $presences->filter($ownerFilter)->union($owners);
         }
@@ -563,8 +563,8 @@ class RoomsUtils extends Base
             ->orderBy('server')
             ->get();
 
-        $gateways = $gateways->filter(fn ($gateway) => $gateway->parent === $this->me->session->host)
-            ->concat($gateways->reject(fn ($gateway) => $gateway->parent === $this->me->session->host));
+        $gateways = $gateways->filter(fn($gateway) => $gateway->parent === $this->me->session->host)
+            ->concat($gateways->reject(fn($gateway) => $gateway->parent === $this->me->session->host));
 
         $this->dialog($this->view('_rooms_room_discover', [
             'room' => $room,
@@ -983,17 +983,28 @@ class RoomsUtils extends Base
             return;
         }
 
-        $this->dialog($this->view('_rooms_ban', ['room' => $this->me->session->conferences()
+        $conference = $this->me->session->conferences()
             ->where('conference', $room)
-            ->first()]));
+            ->first();
+
+        if ($conference) {
+            $this->dialog($this->view('_rooms_ban', [
+                'conference' => $conference
+            ]));
+        }
     }
 
     /**
      * @brief Ban someone
      */
-    public function ajaxAddBannedConfirm(string $room, $form)
+    public function ajaxAddBannedConfirm(string $room, \stdClass $form)
     {
         if (! validateJid($room)) {
+            return;
+        }
+
+        if (! validateJid($form->jid->value)) {
+            $this->toast($this->__('error.jid'));
             return;
         }
 
@@ -1006,6 +1017,7 @@ class RoomsUtils extends Base
         }
 
         $p->request();
+        $this->rpc('Dialog_ajaxClear');
     }
 
     /**

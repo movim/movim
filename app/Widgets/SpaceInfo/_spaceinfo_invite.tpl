@@ -18,7 +18,11 @@
                         <input name="title" value="{$subscription->uri}" readonly/>
                     </div>
                 </li>
-                <h2 style="text-align: center;">{$c->__('global.or')}</h2>
+                <li>
+                    <div>
+                        <h3 style="text-align: center;">{$c->__('global.or')}</h3>
+                    </div>
+                </li>
                 <li>
                     <span class="primary icon gray">
                         <i class="material-symbols">link</i>

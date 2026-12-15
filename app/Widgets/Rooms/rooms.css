@@ -25,14 +25,6 @@
     overflow-x: hidden;
 }
 
-#gateway_rooms:empty {
-    min-height: 0;
-}
-
-#gateway_rooms:not(:empty)+div {
-    display: none;
-}
-
 #rooms ul.list.rooms li:not(.connecting) li span.control.connecting {
     display: none;
 }

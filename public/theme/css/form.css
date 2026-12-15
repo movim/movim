@@ -69,10 +69,6 @@ form div.select select {
     -webkit-appearance: none;
 }
 
-form div.select select:has(:not(option:nth-child(2))) {
-    pointer-events: none;
-}
-
 form div.select:has(option:nth-child(2)):after {
     font-family: 'Material Symbols';
     content: "\e5c5";

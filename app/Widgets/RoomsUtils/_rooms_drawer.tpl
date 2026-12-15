@@ -214,7 +214,7 @@
 
     {if="$conference->isGroupChat()"}
         <div class="tabelem" title="{$c->__('chatrooms.members')}" id="room_members">
-            <ul class="list">
+            <ul class="list middle">
                 <li class="active" onclick="RoomsUtils_ajaxAskInvite('{$conference->conference|echapJS}'); Drawer.clear();">
                     <span class="primary icon gray">
                         <i class="material-symbols">person_add</i>
@@ -286,7 +286,7 @@
         </div>
     {else}
         <div class="tabelem" title="{$c->__('chatrooms.users')}" id="room_users">
-            <ul class="list">
+            <ul class="list middle">
                 <li class="active" onclick="RoomsUtils_ajaxAskInvite('{$conference->conference|echapJS}'); Drawer.clear();">
                     <span class="primary icon gray">
                         <i class="material-symbols">person_add</i>
@@ -308,10 +308,10 @@
 
     {if="$conference->presence && ($conference->presence->mucrole == 'moderator' || $conference->presence->mucaffiliation == 'owner')"}
         <div class="tabelem" title="{$c->__('chatrooms.banned')}" id="room_banned">
-            <ul class="list">
+            <ul class="list middle">
                 <li class="active" onclick="RoomsUtils_ajaxAddBanned('{$conference->conference|echapJS}'); Drawer.clear();">
                     <span class="primary icon gray">
-                        <i class="material-symbols">person_add</i>
+                        <i class="material-symbols">person_cancel</i>
                     </span>
                     <span class="control icon gray">
                         <i class="material-symbols">chevron_right</i>

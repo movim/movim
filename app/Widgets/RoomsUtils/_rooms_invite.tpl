@@ -1,4 +1,15 @@
 <section>
+    <ul class="list thick">
+        <li>
+            <span class="primary icon bubble">
+                <img src="{$conference->getPicture(\Movim\ImageSize::M)}">
+            </span>
+            <div>
+                <p class="line">{$conference->title}</p>
+                <p>{$c->__('room.invite')}</p>
+            </div>
+        </li>
+    </ul>
     <form name="invite">
         <input type="hidden" value="{$conference->conference}" name="to" id="to"/>
         <datalist id="contact_list">
@@ -11,12 +22,6 @@
                 <span class="primary icon gray">
                     <i class="material-symbols">person_add</i>
                 </span>
-                <div>
-                    <p>{$c->__('room.invite')}</>
-                    <p>{$conference->conference}</p>
-                </div>
-            </li>
-            <li>
                 <div>
                     <label>{$c->__('roster.add_contact_info1')}</label>
                     <input
@@ -34,6 +39,9 @@
                     </div>
                 </li>
                 <li>
+                    <span class="primary icon gray">
+                        <i class="material-symbols">link</i>
+                    </span>
                     <span class="control icon gray active" onclick="Preview.copyToClipboard('{$c->route('login', $invite->code)}')">
                         <i class="material-symbols">content_copy</i>
                     </span>
