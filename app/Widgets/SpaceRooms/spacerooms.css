@@ -31,6 +31,10 @@ ul#spacerooms_widget li.subheader + li.empty {
     display: flex;
 }
 
+ul#spacerooms_widget li.subheader span.second i {
+    margin-right: 0.75rem;
+}
+
 ul#spacerooms_widget li div.controls span {
     padding: 0 1rem;
     line-height: 5.25rem;

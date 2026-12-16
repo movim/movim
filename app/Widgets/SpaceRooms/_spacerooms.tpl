@@ -18,7 +18,7 @@
             <div>
                 <p class="line">
                     <span class="second">
-                        <span class="material-symbols">folder</span>
+                        <i class="material-symbols">folder</i>
                         {$value->directory}
                     </span>
                 </p>

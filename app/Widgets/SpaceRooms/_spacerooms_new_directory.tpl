@@ -1,6 +1,11 @@
 <li class="subheader" data-directory="{$directory}" data-weight="{$weight}">
     <div>
-        <p>{$directory}</p>
+        <p>
+            <span class="second">
+                <i class="material-symbols">create_new_folder</i>
+                {$directory}
+            </span>
+        </p>
     </div>
 </li>
 <li class="empty">

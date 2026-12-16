@@ -226,7 +226,7 @@ class SpaceRooms extends Base
             return;
         }
 
-        $this->rpc('Dialog.clear');
+        $this->rpc('Dialog_ajaxClear');
 
         $id = generateUUID() . '@' . $this->me->session->getChatroomsServices()->first()->server;
 
