@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-16 22:14+0200\n"
+"POT-Creation-Date: 2026-12-16 11:39+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -121,4 +121,12 @@ msgstr ""
 
 #: [spaceinfo]login_join
 msgid "Login and Join"
+msgstr ""
+
+#: [spaceinfo]empty_directory
+msgid "Drag or create a room in this directory to finalize its creation"
+msgstr ""
+
+#: [spaceinfo]directory_exists
+msgid "The directory already exists"
 msgstr ""

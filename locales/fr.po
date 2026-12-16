@@ -132,7 +132,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: movim\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-16 22:14+0200\n"
+"POT-Creation-Date: 2026-12-16 11:39+0200\n"
 "PO-Revision-Date: 2015-06-24 09:45+0000\n"
 "Last-Translator: Jaussoin Timothée <edhelas@movim.eu>, 2015-2026\n"
 "Language-Team: French (France) (http://app.transifex.com/movim/movim/language/fr_FR/)\n"
@@ -1074,7 +1074,7 @@ msgstr "Publier et voir des images"
 
 #: [communitydata]members
 msgid "%s members"
-msgstr ""
+msgstr "%s membres"
 
 #: [communitydata]num
 msgid "%s posts"
@@ -1783,6 +1783,10 @@ msgstr "Cette autorisation peut être révoquée à tout moment"
 #: [notification]request_button
 msgid "Request"
 msgstr "Demander"
+
+#: [notification]request_never
+msgid "Don't ask me again"
+msgstr "Ne plus redemander"
 
 #: [notification]request_granted
 msgid "Authorization granted"
@@ -2727,11 +2731,11 @@ msgstr "Envoyer une clef d'invitation à vos contacts"
 
 #: [spaceinfo]invite_key
 msgid "Invitation key"
-msgstr ""
+msgstr "Clef d'invitation"
 
 #: [spaceinfo]join_text
 msgid "Once logged in, copy the invitation key in the Add Space dialog."
-msgstr ""
+msgstr "Une fois authentifié, copiez la clef d'invitation dans le formulaire d'Ajout d'Espace"
 
 #: [spaceinfo]leave_title [spacesmenu]leave_title
 msgid "Leave the space"
@@ -2795,7 +2799,15 @@ msgstr "Supprimer de l'espace"
 
 #: [spaceinfo]login_join
 msgid "Login and Join"
-msgstr ""
+msgstr "S'authentifier et rejoindre"
+
+#: [spaceinfo]empty_directory
+msgid "Drag or create a room in this directory to finalize its creation"
+msgstr "Déposez ou créez un salon dans ce dossier pour finaliser sa création"
+
+#: [spaceinfo]directory_exists
+msgid "The directory already exists"
+msgstr "Le dossier existe déjà"
 
 #: [spacesmenu]create_space_title
 msgid "Create a space"
@@ -2835,7 +2847,7 @@ msgstr "Souscrit à l'espace"
 
 #: [spacesmenu]invitation_key
 msgid "Use an invitation key or a URL"
-msgstr ""
+msgstr "Utilisez une clef d'invitation ou une URL"
 
 #: [spacesmenu]key_required
 msgid "A valid key is required"
@@ -2883,7 +2895,7 @@ msgstr "Contact refusé dans l'espace"
 
 #: [spacesmenu]disco_error
 msgid "Movim was not able to find a valid Space."
-msgstr ""
+msgstr "Aucun Espace valide n'a été trouvé par Movim"
 
 #: [sticker]title
 msgid "Stickers"
@@ -3151,11 +3163,11 @@ msgstr "Dé-épinglé"
 
 #: [visio]grid_view
 msgid "Switching to Grid View"
-msgstr ""
+msgstr "Passage en mode grille"
 
 #: [visio]speaker_view
 msgid "Switching to Speaker View"
-msgstr ""
+msgstr "Passage en mode intervenant"
 
 #: [visiolobby]called
 msgid "%s is calling you"
@@ -4186,9 +4198,3 @@ msgstr "L’API est indisponible pour le moment, réessayez plus tard."
 #: [field]type_here
 msgid "Type here"
 msgstr "Rédigez votre message ici"
-
-#~ msgid "%s subscribers"
-#~ msgstr "%s abonnés"
-
-#~ msgid "Use an invitation key"
-#~ msgstr "Utiliser une clef d'invitation"
