@@ -4198,6 +4198,3 @@ msgstr "De API is niet bereikbaar, probeer later nog eens"
 #: [field]type_here
 msgid "Type here"
 msgstr "Typ hier"
-
-#~ msgid "%s subscribers"
-#~ msgstr "%s geabbonneerde"

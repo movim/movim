@@ -4191,9 +4191,3 @@ msgstr "Ezin da APIa eskuratu, saiatu berriro beranduago"
 #: [field]type_here
 msgid "Type here"
 msgstr "Idatzi hemen"
-
-#~ msgid "%s subscribers"
-#~ msgstr "%s harpidedun"
-
-#~ msgid "Use an invitation key"
-#~ msgstr "Erabili gonbidapen-gako bat"

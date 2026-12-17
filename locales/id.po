@@ -4191,6 +4191,3 @@ msgstr ""
 #: [field]type_here
 msgid "Type here"
 msgstr ""
-
-#~ msgid "%s subscribers"
-#~ msgstr "%s pelanggan"

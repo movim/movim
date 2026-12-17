@@ -246,7 +246,7 @@ msgstr "Ju ndan një hap nga asgjësimi i kyçit vijues OMEMO. Kontaktet tuaja s
 
 #: [account]xmpp_server_info
 msgid "XMPP Server Information"
-msgstr ""
+msgstr "Hollësi Shërbyesi XMPP"
 
 #: [adhoc]title
 msgid "Actions"
@@ -354,27 +354,27 @@ msgstr "Listë e shërbyesve XMPP të lejuar"
 
 #: [ssrfwhitelist]title
 msgid "Whitelisted Domains for SSRF Protection"
-msgstr ""
+msgstr "Përkatësi të Lejuara, për Mbrojtje nga SSRF"
 
 #: [ssrfwhitelist]info1
 msgid "Movim is protecting you against SSRF vulnerabilities. This means that Movim blocks all URLs (shared links, avatars, and pictures) that point to your local network IPs."
-msgstr ""
+msgstr "Movim po ju mbron nga cenueshmëri SSRF. Kjo do të thotë se Movim bllokon krejt URL-të (lidhje të ndara, avatarë dhe foto) që shpien te IP-të e rrjetit tuaj vendor."
 
 #: [ssrfwhitelist]info2
 msgid "See the related SSRF documentation on developer.mozilla.org."
-msgstr ""
+msgstr "Shihni dokumentimin e lidhur me SSRF te developer.mozilla.org."
 
 #: [ssrfwhitelist]info3
 msgid "Add all domains hosted locally here (for example, if you host a blog, an XMPP file upload service, or other web services)."
-msgstr ""
+msgstr "Shtoni krejt përkatësisë e strehuara lokalisht këtu (për shembull, nëse strehoni një blog, një shërbim ngarkimi kartelash SMPP, ose të tjera shërbime web)."
 
 #: [ssrfwhitelist]info4
 msgid "This setting will be applied after a daemon restart."
-msgstr ""
+msgstr "Ky rregullim do të aplikohet pasi të riniset një demon."
 
 #: [ssrfwhitelist]label
 msgid "List of Locally Authorized Domains"
-msgstr ""
+msgstr "Listë Përkatësish të Autorizuara Lokalisht"
 
 #: [information]description [communityconfig]description
 msgid "Description"
@@ -754,19 +754,19 @@ msgstr "Bllokoje"
 
 #: [wide_conference_call]enable_title
 msgid "Enable Wide Conference Call"
-msgstr ""
+msgstr "Aktivizo Thirrje Konferencë e Gjerë"
 
 #: [wide_conference_call]enable_text
 msgid "Scale this call to more participants."
-msgstr ""
+msgstr "Përshkallëzoje këtë thirrje për më tepër pjesëmarrës."
 
 #: [wide_conference_call]enable_info
 msgid "An SFU (Selective Forwarding Unit) service was detected on this server. Unlike the current peer-to-peer (P2P) setup, where every participant sends their audio/video stream directly to everyone else, an SFU relays streams through a central server. This significantly reduces the bandwidth and CPU load on each participant's device, allowing the conference call to scale to many more people."
-msgstr ""
+msgstr "Në këtë shërbyes u pikas një SFU (Selective Forwarding Unit). Ndryshe nga mekanizmi i tanishëm “peer-to-peer” (P2P), ku secili pjesëmarrës dërgon rrjedhën e vet audio/video drejtpërdrejt te gjithkush tjetër, një SFU i dërgon rrjedhat përmes një shërbyesi qendror. Kjo zvogëlon ndjeshëm vëllimin e të dhënave që transmetohen dhe ngarkesën e CPU-së në pajisjen e cilitdo pjesëmarrës, duke lejuar që thirrja konferencë të përshkallëzohet te shumë më tepër persona."
 
 #: [wide_conference_call]enable_info2
 msgid "Enabling Wide Conference Call will invite the SFU service into this conference call."
-msgstr ""
+msgstr "Aktivizimi i Thirrjes Konferencë të Gjerë do të ftojë shërbimin SFU te kjo thirrje konferencë."
 
 #: [chatactions]copy_text
 msgid "Copy the text"
@@ -1067,7 +1067,7 @@ msgstr "Publikoni dhe shfletoni foto"
 
 #: [communitydata]members
 msgid "%s members"
-msgstr ""
+msgstr "%s anëtarë"
 
 #: [communitydata]num
 msgid "%s posts"
@@ -2220,7 +2220,7 @@ msgstr "S’u gjet në shërbyes formular krijimi llogarish"
 
 #: [create]server_on
 msgid "on"
-msgstr ""
+msgstr "në"
 
 #: [create]successfull
 msgid "Your account has been successfully registered"
@@ -2252,7 +2252,7 @@ msgstr "Hyr te kjo dhomë fjalosje gjatë hyrjes në llogari"
 
 #: [chatrooms]avatar
 msgid "Change the chatroom avatar"
-msgstr ""
+msgstr "Ndryshoni avatarin e dhomës së fjalosjeve"
 
 #: [chatrooms]bad_id
 msgid "Bad Chatroom Address"
@@ -2272,7 +2272,7 @@ msgstr "Thirrje konference"
 
 #: [chatrooms]conference_call_edit
 msgid "Edit the conference call"
-msgstr ""
+msgstr "Përpunoni thirrjen konferencë"
 
 #: [chatrooms]conference_call_text
 msgid "Call your contacts and share your webcam or screen"
@@ -2280,7 +2280,7 @@ msgstr "Thirrni kontaktet tuaja dhe ndani me ta kamerën tuaj web, ose ekranin"
 
 #: [chatrooms]configure
 msgid "Configure the chatroom"
-msgstr ""
+msgstr "Formësoni dhomën e fjalosjeve"
 
 #: [chatrooms]conflict
 msgid "Nickname already taken"
@@ -2336,11 +2336,11 @@ msgstr "Doli nga dhoma e fjalosjeve"
 
 #: [chatrooms]discover
 msgid "Discover a chatroom"
-msgstr ""
+msgstr "Zbuloni një dhomë fjalosjeje"
 
 #: [chatrooms]edit
 msgid "Edit the chatroom"
-msgstr ""
+msgstr "Përpunoni dhomën e fjalosjeve"
 
 #: [chatrooms]empty_name
 msgid "Empty name"
@@ -2360,7 +2360,7 @@ msgstr "Emër ose përshkrim"
 
 #: [chatrooms]first_room_placeholder
 msgid "Press the %s button to add a first chatroom"
-msgstr ""
+msgstr "Që të shtoni një dhomë të parë fjalosjesh, shtypni butonin %s"
 
 #: [chatrooms]forbidden
 msgid "You are not allowed to join this chatroom"
@@ -2400,7 +2400,7 @@ msgstr "Anëtarë"
 
 #: [chatrooms]name_placeholder
 msgid "My Favorite Chatroom"
-msgstr ""
+msgstr "Dhoma Ime e Parapëlqyer e Fjalosjeve"
 
 #: [chatrooms]notacceptable
 msgid "Not acceptable"
@@ -2528,11 +2528,11 @@ msgstr "Shtoni një anëtar të ri"
 
 #: [room]group_chat_remove
 msgid "Remove a member"
-msgstr ""
+msgstr "Hiqni një anëtar"
 
 #: [room]group_chat_remove_text
 msgid "You will remove the following member, are you sure?"
-msgstr ""
+msgstr "Do të hiqni anëtarin vijues, jeni i sigurt?"
 
 #: [room]banned_add
 msgid "Ban someone"
@@ -2724,11 +2724,11 @@ msgstr "Dërgoni një kyç ftese te kontaktet tuaja"
 
 #: [spaceinfo]invite_key
 msgid "Invitation key"
-msgstr ""
+msgstr "Kyç ftese"
 
 #: [spaceinfo]join_text
 msgid "Once logged in, copy the invitation key in the Add Space dialog."
-msgstr ""
+msgstr "Pasi të keni bërë hyrjen, kopjoni kyçin e ftesës te dialogu Shtoni Hapësirë."
 
 #: [spaceinfo]leave_title [spacesmenu]leave_title
 msgid "Leave the space"
@@ -2740,31 +2740,31 @@ msgstr "Shtoni një dhomë"
 
 #: [spaceinfo]add_directory_title
 msgid "Add a directory"
-msgstr ""
+msgstr "Shtoni një drejtori"
 
 #: [spaceinfo]edit_directory_title
 msgid "Edit a directory"
-msgstr ""
+msgstr "Përpunoni një drejtori"
 
 #: [spaceinfo]remove_directory_title
 msgid "Remove a directory"
-msgstr ""
+msgstr "Hiqni një drejtori"
 
 #: [spaceinfo]remove_directory_confirm
 msgid "Do you really want to remove this directory?"
-msgstr ""
+msgstr "Doni vërtet të hiqni këtë drejtori?"
 
 #: [spaceinfo]remove_directory_text
 msgid "The %s rooms will be preserved"
-msgstr ""
+msgstr "Do të ruhen %s dhoma"
 
 #: [spaceinfo]edited_directories
 msgid "Edited directories"
-msgstr ""
+msgstr "U përpunuan drejtori"
 
 #: [spaceinfo]edited_room
 msgid "Edited room"
-msgstr ""
+msgstr "U përpunua dhomë"
 
 #: [spaceinfo]pending_approvals
 msgid "%s subscriptions requests are waiting for your approval"
@@ -2792,7 +2792,7 @@ msgstr "Hiqe nga hapësira"
 
 #: [spaceinfo]login_join
 msgid "Login and Join"
-msgstr ""
+msgstr "Bëni hyrjen dhe Merrni pjesë"
 
 #: [spaceinfo]empty_directory
 msgid "Drag or create a room in this directory to finalize its creation"
@@ -2840,7 +2840,7 @@ msgstr "U pajtuat te hapësira"
 
 #: [spacesmenu]invitation_key
 msgid "Use an invitation key or a URL"
-msgstr ""
+msgstr "Përdorni një kyç ftese, ose një URL"
 
 #: [spacesmenu]key_required
 msgid "A valid key is required"
@@ -2888,7 +2888,7 @@ msgstr "Kontaktit iu mohua hyrja në hapësirë"
 
 #: [spacesmenu]disco_error
 msgid "Movim was not able to find a valid Space."
-msgstr ""
+msgstr "Movim-i s’qe në gjendje të gjejë një Hapësirë të vlefshme."
 
 #: [sticker]title
 msgid "Stickers"
@@ -3156,11 +3156,11 @@ msgstr "Iu hoq fiksimi"
 
 #: [visio]grid_view
 msgid "Switching to Grid View"
-msgstr ""
+msgstr "Po Kalohet te Pamja Mozaik"
 
 #: [visio]speaker_view
 msgid "Switching to Speaker View"
-msgstr ""
+msgstr "Po kalohet te Pamja Folës"
 
 #: [visiolobby]called
 msgid "%s is calling you"
@@ -3602,7 +3602,7 @@ msgstr "Kanal"
 
 #: [client]im
 msgid "Server"
-msgstr ""
+msgstr "Shërbyes"
 
 #: [presence]online
 msgid "Online"
@@ -4191,9 +4191,3 @@ msgstr "API nuk kapet dot, riprovoni më vonë"
 #: [field]type_here
 msgid "Type here"
 msgstr "Shtypni këtu"
-
-#~ msgid "%s subscribers"
-#~ msgstr "%s pajtimtarë"
-
-#~ msgid "Use an invitation key"
-#~ msgstr "Përdorni një kyç ftese"

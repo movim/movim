@@ -4190,6 +4190,3 @@ msgstr "بۇ API غا ئېرىشكىلى بولمىدى، كىيىن قايتا 
 #: [field]type_here
 msgid "Type here"
 msgstr "بۇ يەرگە يېزىڭ"
-
-#~ msgid "%s subscribers"
-#~ msgstr "%sمۇشتەرى بولغۇچىلار"

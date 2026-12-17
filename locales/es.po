@@ -4199,6 +4199,3 @@ msgstr "La API no se puede alcanzar, inténtalo de nuevo más tarde"
 #: [field]type_here
 msgid "Type here"
 msgstr "Escribe aquí"
-
-#~ msgid "%s subscribers"
-#~ msgstr "%s suscriptores"

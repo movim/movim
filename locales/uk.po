@@ -4190,6 +4190,3 @@ msgstr "API недоступний, спробуйте пізніше"
 #: [field]type_here
 msgid "Type here"
 msgstr "Напишіть тут"
-
-#~ msgid "%s subscribers"
-#~ msgstr "%s підписників"

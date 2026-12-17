@@ -4190,6 +4190,3 @@ msgstr "API에 연결할 수 없습니다. 나중에 다시 시도하십시오."
 #: [field]type_here
 msgid "Type here"
 msgstr "여기에 입력하세요"
-
-#~ msgid "%s subscribers"
-#~ msgstr "구독자 %s명"

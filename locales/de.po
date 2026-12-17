@@ -8,7 +8,7 @@
 # Dominik George <nik@naturalnet.de>, 2017-2019
 # Fabian Thiele <fabian.thiele@posteo.de>, 2016
 # Henri <h.chilla97@gmail.com>, 2016
-# Jaussoin Timothée <edhelas@movim.eu>, 2017,2023
+# Jaussoin Timothée <edhelas@movim.eu>, 2017,2023,2026
 # j k <yky.yode@gmail.com>, 2016
 # Johann Philipp Strathausen <strathausen@gmail.com>, 2015
 # Lyn, 2022
@@ -148,7 +148,7 @@ msgstr ""
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-16 11:39+0200\n"
 "PO-Revision-Date: 2015-06-24 09:45+0000\n"
-"Last-Translator: Tobias Bannert <tobannert@gmail.com>, 2015\n"
+"Last-Translator: Jaussoin Timothée <edhelas@movim.eu>, 2017,2023,2026\n"
 "Language-Team: German (http://app.transifex.com/movim/movim/language/de/)\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
@@ -4212,9 +4212,3 @@ msgstr "Die API ist nicht erreichbar, bitte später erneut versuchen"
 #: [field]type_here
 msgid "Type here"
 msgstr "Hier schreiben"
-
-#~ msgid "%s subscribers"
-#~ msgstr "%s Abonnenten"
-
-#~ msgid "Use an invitation key"
-#~ msgstr "Nutze einen Einladungsschlüssel"

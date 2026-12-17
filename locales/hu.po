@@ -4193,6 +4193,3 @@ msgstr "Az API nem elérhető, próbáld újra később"
 #: [field]type_here
 msgid "Type here"
 msgstr "Ide írj"
-
-#~ msgid "%s subscribers"
-#~ msgstr "%s feliratkozó"

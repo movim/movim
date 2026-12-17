@@ -4194,6 +4194,3 @@ msgstr "APIにアクセスできません、後ほど再試行してください
 #: [field]type_here
 msgid "Type here"
 msgstr "ここに入力してください"
-
-#~ msgid "%s subscribers"
-#~ msgstr "%s人の購読者"

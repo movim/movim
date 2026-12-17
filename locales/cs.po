@@ -4193,6 +4193,3 @@ msgstr "API je nedostupná, zkuste to znovu později"
 #: [field]type_here
 msgid "Type here"
 msgstr "Pište sem"
-
-#~ msgid "%s subscribers"
-#~ msgstr "%s odběratelů"

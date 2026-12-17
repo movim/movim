@@ -1064,7 +1064,7 @@ msgstr "Publish and browse pictures"
 
 #: [communitydata]members
 msgid "%s members"
-msgstr ""
+msgstr "%s members"
 
 #: [communitydata]num
 msgid "%s posts"
@@ -1776,7 +1776,7 @@ msgstr "Request"
 
 #: [notification]request_never
 msgid "Don't ask me again"
-msgstr ""
+msgstr "Don't ask me again"
 
 #: [notification]request_granted
 msgid "Authorization granted"
@@ -2721,11 +2721,11 @@ msgstr "Send an invitation key to your contacts"
 
 #: [spaceinfo]invite_key
 msgid "Invitation key"
-msgstr ""
+msgstr "Invitation key"
 
 #: [spaceinfo]join_text
 msgid "Once logged in, copy the invitation key in the Add Space dialog."
-msgstr ""
+msgstr "Once logged in, copy the invitation key in the Add Space dialog."
 
 #: [spaceinfo]leave_title [spacesmenu]leave_title
 msgid "Leave the space"
@@ -2789,15 +2789,15 @@ msgstr "Remove from the space"
 
 #: [spaceinfo]login_join
 msgid "Login and Join"
-msgstr ""
+msgstr "Login and Join"
 
 #: [spaceinfo]empty_directory
 msgid "Drag or create a room in this directory to finalize its creation"
-msgstr ""
+msgstr "Drag or create a room in this directory to finalize its creation"
 
 #: [spaceinfo]directory_exists
 msgid "The directory already exists"
-msgstr ""
+msgstr "The directory already exists"
 
 #: [spacesmenu]create_space_title
 msgid "Create a space"
@@ -2837,7 +2837,7 @@ msgstr "Subscribed to the space"
 
 #: [spacesmenu]invitation_key
 msgid "Use an invitation key or a URL"
-msgstr ""
+msgstr "Use an invitation key or a URL"
 
 #: [spacesmenu]key_required
 msgid "A valid key is required"
@@ -2885,7 +2885,7 @@ msgstr "Contact denied in the space"
 
 #: [spacesmenu]disco_error
 msgid "Movim was not able to find a valid Space."
-msgstr ""
+msgstr "Movim was not able to find a valid Space."
 
 #: [sticker]title
 msgid "Stickers"
@@ -3153,11 +3153,11 @@ msgstr "Unpinned"
 
 #: [visio]grid_view
 msgid "Switching to Grid View"
-msgstr ""
+msgstr "Switching to Grid View"
 
 #: [visio]speaker_view
 msgid "Switching to Speaker View"
-msgstr ""
+msgstr "Switching to Speaker View"
 
 #: [visiolobby]called
 msgid "%s is calling you"
@@ -4188,9 +4188,3 @@ msgstr "The API is not reachable, try again later"
 #: [field]type_here
 msgid "Type here"
 msgstr "Type here"
-
-#~ msgid "%s subscribers"
-#~ msgstr "%s subscribers"
-
-#~ msgid "Use an invitation key"
-#~ msgstr "Use an invitation key"

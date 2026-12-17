@@ -4203,6 +4203,3 @@ msgstr "A API está inalcançável, tente mais tarde"
 #: [field]type_here
 msgid "Type here"
 msgstr "Digite aqui"
-
-#~ msgid "%s subscribers"
-#~ msgstr "%s inscritos"

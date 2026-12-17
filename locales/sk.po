@@ -4192,6 +4192,3 @@ msgstr "API nie je dostupné, skúste neskôr"
 #: [field]type_here
 msgid "Type here"
 msgstr "Píšte tu"
-
-#~ msgid "%s subscribers"
-#~ msgstr "Odberateľov: %s"

@@ -4193,6 +4193,3 @@ msgstr "Interfejs nieosiągalny, spróbuj ponownie później"
 #: [field]type_here
 msgid "Type here"
 msgstr "Pisz tutaj"
-
-#~ msgid "%s subscribers"
-#~ msgstr "%s subskrybujących"

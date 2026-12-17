@@ -4190,6 +4190,3 @@ msgstr "API אינו נגיש, נסה שוב מאוחר יותר"
 #: [field]type_here
 msgid "Type here"
 msgstr "הקלד כאן"
-
-#~ msgid "%s subscribers"
-#~ msgstr "%s מנויים"

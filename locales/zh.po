@@ -260,7 +260,7 @@ msgstr "您即将销毁以下 OMEMO 密钥。您的联系人将无法再使用�
 
 #: [account]xmpp_server_info
 msgid "XMPP Server Information"
-msgstr ""
+msgstr "XMPP 服务器信息"
 
 #: [adhoc]title
 msgid "Actions"
@@ -1081,7 +1081,7 @@ msgstr "发布和浏览图片"
 
 #: [communitydata]members
 msgid "%s members"
-msgstr ""
+msgstr "%s 位成员"
 
 #: [communitydata]num
 msgid "%s posts"
@@ -2738,11 +2738,11 @@ msgstr "向您的联系人发送邀请密钥"
 
 #: [spaceinfo]invite_key
 msgid "Invitation key"
-msgstr ""
+msgstr "邀请密钥"
 
 #: [spaceinfo]join_text
 msgid "Once logged in, copy the invitation key in the Add Space dialog."
-msgstr ""
+msgstr "登录后，请在“添加空间”对话框中复制邀请密钥。"
 
 #: [spaceinfo]leave_title [spacesmenu]leave_title
 msgid "Leave the space"
@@ -2754,31 +2754,31 @@ msgstr "添加群聊"
 
 #: [spaceinfo]add_directory_title
 msgid "Add a directory"
-msgstr ""
+msgstr "添加目录"
 
 #: [spaceinfo]edit_directory_title
 msgid "Edit a directory"
-msgstr ""
+msgstr "编辑目录"
 
 #: [spaceinfo]remove_directory_title
 msgid "Remove a directory"
-msgstr ""
+msgstr "移除目录"
 
 #: [spaceinfo]remove_directory_confirm
 msgid "Do you really want to remove this directory?"
-msgstr ""
+msgstr "确定要移除此目录吗？"
 
 #: [spaceinfo]remove_directory_text
 msgid "The %s rooms will be preserved"
-msgstr ""
+msgstr "%s 个群聊将被保留"
 
 #: [spaceinfo]edited_directories
 msgid "Edited directories"
-msgstr ""
+msgstr "已编辑目录"
 
 #: [spaceinfo]edited_room
 msgid "Edited room"
-msgstr ""
+msgstr "已编辑群聊"
 
 #: [spaceinfo]pending_approvals
 msgid "%s subscriptions requests are waiting for your approval"
@@ -2806,7 +2806,7 @@ msgstr "从空间移除"
 
 #: [spaceinfo]login_join
 msgid "Login and Join"
-msgstr ""
+msgstr "登录并加入"
 
 #: [spaceinfo]empty_directory
 msgid "Drag or create a room in this directory to finalize its creation"
@@ -2854,7 +2854,7 @@ msgstr "已订阅此空间"
 
 #: [spacesmenu]invitation_key
 msgid "Use an invitation key or a URL"
-msgstr ""
+msgstr "使用邀请密钥或 URL"
 
 #: [spacesmenu]key_required
 msgid "A valid key is required"
@@ -2902,7 +2902,7 @@ msgstr "联系人被拒绝加入空间"
 
 #: [spacesmenu]disco_error
 msgid "Movim was not able to find a valid Space."
-msgstr ""
+msgstr "Movim 无法找到有效的空间。"
 
 #: [sticker]title
 msgid "Stickers"
@@ -3170,11 +3170,11 @@ msgstr "已取消固定"
 
 #: [visio]grid_view
 msgid "Switching to Grid View"
-msgstr ""
+msgstr "切换到网格视图"
 
 #: [visio]speaker_view
 msgid "Switching to Speaker View"
-msgstr ""
+msgstr "切换到演讲者视图"
 
 #: [visiolobby]called
 msgid "%s is calling you"
@@ -4205,9 +4205,3 @@ msgstr "无法访问 API，请稍后重试"
 #: [field]type_here
 msgid "Type here"
 msgstr "在此输入"
-
-#~ msgid "%s subscribers"
-#~ msgstr "%s 位订阅者"
-
-#~ msgid "Use an invitation key"
-#~ msgstr "使用邀请密钥"

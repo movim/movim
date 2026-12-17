@@ -4189,6 +4189,3 @@ msgstr "API'et kan ikke nåes, prøv igen senere"
 #: [field]type_here
 msgid "Type here"
 msgstr "Skriv her"
-
-#~ msgid "%s subscribers"
-#~ msgstr "%s abonnenter"
