@@ -14,6 +14,7 @@ v0.35.6 (master)
 * Important refactoring and simplification of the forms layout and related CSS
 * Move the form inputs to Material Design 3
 * Update the XEP-xxxx: Bookmarks hierarchy implementation to the new flow
+* Add an indicator for ongoing calls in Spaces (divya)
 
 v0.35.5
 ---------------------------
