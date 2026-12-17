@@ -1793,7 +1793,7 @@ msgstr "请求"
 
 #: [notification]request_never
 msgid "Don't ask me again"
-msgstr ""
+msgstr "不再询问"
 
 #: [notification]request_granted
 msgid "Authorization granted"
@@ -2810,11 +2810,11 @@ msgstr "登录并加入"
 
 #: [spaceinfo]empty_directory
 msgid "Drag or create a room in this directory to finalize its creation"
-msgstr ""
+msgstr "在此目录中拖动或创建群聊以完成其创建"
 
 #: [spaceinfo]directory_exists
 msgid "The directory already exists"
-msgstr ""
+msgstr "目录已存在"
 
 #: [spacesmenu]create_space_title
 msgid "Create a space"

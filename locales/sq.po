@@ -1779,7 +1779,7 @@ msgstr "Kërkesë"
 
 #: [notification]request_never
 msgid "Don't ask me again"
-msgstr ""
+msgstr "Mos më pyet sërish"
 
 #: [notification]request_granted
 msgid "Authorization granted"
@@ -2796,11 +2796,11 @@ msgstr "Bëni hyrjen dhe Merrni pjesë"
 
 #: [spaceinfo]empty_directory
 msgid "Drag or create a room in this directory to finalize its creation"
-msgstr ""
+msgstr "Tërhiqni, ose krijoni një dhomë në këtë drejtori, që të përfundohet krijimi i saj"
 
 #: [spaceinfo]directory_exists
 msgid "The directory already exists"
-msgstr ""
+msgstr "Drejtoria ekziston tashmë"
 
 #: [spacesmenu]create_space_title
 msgid "Create a space"
