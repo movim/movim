@@ -20,15 +20,18 @@ ul#spacerooms_widget li div.controls {
 
 ul#spacerooms_widget li.empty {
     display: none;
-    pointer-events: none;
     opacity: 0.8;
     border: 0.4rem dashed rgba(var(--movim-font), 0.25);
     border-radius: 2rem;
     margin: 0 1.5rem;
 }
 
-ul#spacerooms_widget li.subheader + li.empty {
+ul#spacerooms_widget li.subheader+li.empty {
     display: flex;
+}
+
+ul#spacerooms_widget li.subheader.dropping+li.empty {
+    border-color: var(--movim-accent);
 }
 
 ul#spacerooms_widget li.subheader span.second i {
@@ -70,11 +73,11 @@ ul#spacerooms_widget li {
     transition: padding-bottom 0.1s ease;
 }
 
-ul#spacerooms_widget li.dropping {
+ul#spacerooms_widget li.dropping:not(:has(+li.empty)) {
     padding-bottom: 2rem;
 }
 
-ul#spacerooms_widget li.dropping:before {
+ul#spacerooms_widget li.dropping:not(:has(+li.empty)):before {
     animation: fadeIn 0.3s;
     content: '';
     display: block;

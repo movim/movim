@@ -1,7 +1,10 @@
 Movim Changelog
 ================
 
-v0.36 (master)
+v0.36.1 (master)
+---------------------------
+
+v0.36
 ---------------------------
 * In a call a user is now having the same layout as all the others participants
 * Add a Space invitation URL flow
@@ -15,6 +18,7 @@ v0.36 (master)
 * Move the form inputs to Material Design 3
 * Update the XEP-xxxx: Bookmarks hierarchy implementation to the new flow
 * Add an indicator for ongoing calls in Spaces (divya)
+* Add a per-participant audio control
 
 v0.35.5
 ---------------------------

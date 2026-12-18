@@ -23,7 +23,7 @@ var SpaceRooms = {
             }
         });
     },
-    lastDirectoryWeight: function() {
+    lastDirectoryWeight: function () {
         return document.querySelector('ul#spacerooms_widget > li:nth-last-child(1 of .subheader)')?.dataset.weight ?? 0;
     },
     editable: function () {
@@ -73,12 +73,9 @@ var SpaceRooms = {
                             let currentItem = firstItem;
                             let weight = 0;
 
-                            // In case we have a new directory
-                            /*if (directoryWeight == null) {
-                                directoryWeight = document.querySelectorAll('#spacerooms_widget > li.subheader').length + 1;
-                            }*/
-
-                            while (currentItem && !currentItem.classList.contains('subheader') && currentItem.localName == 'li') {
+                            while (currentItem
+                                && !currentItem.classList.contains('subheader')
+                                && currentItem.localName == 'li') {
                                 SpaceRooms_ajaxSetHierarchy(
                                     server,
                                     node,
@@ -86,8 +83,7 @@ var SpaceRooms = {
                                     weight++,
                                     directory,
                                     directoryWeight
-                                 );
-                                console.log('SET HIERARCHY',server, node, currentItem.dataset.jid, weight, directory, directoryWeight );
+                                );
 
                                 currentItem = currentItem.nextElementSibling;
                             }

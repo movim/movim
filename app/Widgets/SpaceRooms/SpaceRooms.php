@@ -104,8 +104,13 @@ class SpaceRooms extends Base
 
     public function onEditedRooms(Packet $packet)
     {
-        $this->ajaxHttpGet($packet->content['server'], $packet->content['node']);
         $this->onRooms($packet);
+
+        // Lets wait for the room to refresh
+        global $loop;
+        $loop->addTimer(2, function () use ($packet) {
+            $this->ajaxHttpGet($packet->content['server'], $packet->content['node']);
+        });
     }
 
     public function onRooms(Packet $packet)
@@ -192,7 +197,7 @@ class SpaceRooms extends Base
             'MovimUtils.setDataItem',
             '#' . $subscription->counterId,
             'call',
-            $subscription->spaceRooms->contains(fn ($conference) => $conference->hasActiveCall())
+            $subscription->spaceRooms->contains(fn($conference) => $conference->hasActiveCall())
                 ? 'active'
                 : null
         );
@@ -263,7 +268,7 @@ class SpaceRooms extends Base
         $conference->space_server = $form->server->value;
         $conference->space_node = $form->node->value;
         $conference->conference = $id;
-        $conference->name = $form->name->value;
+        $conference->name = trim($form->name->value);
         $conference->autojoin = true;
         $conference->call = (bool) $form->call->value;
 
@@ -271,6 +276,8 @@ class SpaceRooms extends Base
         if (
             isset($form->directory)
         ) {
+            $directory = trim($form->directory->value);
+
             $subscription = $this->me->subscriptions()
                 ->spaces()
                 ->where('server', $form->server->value)
@@ -278,13 +285,17 @@ class SpaceRooms extends Base
                 ->first();
 
             if ($subscription) {
+                $conference->directory = $directory;
+                $conference->directory_weight = 1;
+
                 if ($firstConference = $subscription->spaceRooms()
-                    ->where('directory', $form->directory->value)
+                    ->where('directory', $directory)
                     ->orderBy('directory_weight', 'asc')
                     ->first()
                 ) {
                     $conference->directory_weight = $firstConference->directory_weight;
-                    $conference->directory = $firstConference->directory;
+                } elseif ($maxDirectoryWeight = $subscription->spaceRooms()->max('directory_weight')) {
+                    $conference->directory_weight = $maxDirectoryWeight + 1;
                 }
             }
         }
@@ -459,6 +470,8 @@ class SpaceRooms extends Base
 
             $this->rpc('Dialog.clear');
             $this->rpc('MovimTpl.append', '#spacerooms_widget', $this->view('_spacerooms_new_directory', [
+                'server' => $form->server->value,
+                'node' => $form->node->value,
                 'directory' => $form->title->value,
                 'weight' => $form->weight->value,
             ]));
