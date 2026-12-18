@@ -69,6 +69,16 @@ class Conference extends Model
             ->whereNotNull('coin_xml');
     }
 
+    public function spaceAffiliation()
+    {
+        return $this->hasOne(Affiliation::class, ['server', 'node'], ['space_server', 'space_node'])
+            ->where('jid', function ($query) {
+                $query->select('user_id')
+                    ->from('sessions')
+                    ->where('id', $this->session_id);
+            });
+    }
+
     public function hasActiveCall(): bool
     {
         return $this->mujiPresences->isNotEmpty()
@@ -284,8 +294,10 @@ class Conference extends Model
             ) {
                 $this->weight = (float) $item->conference->extensions->hierarchy->attributes()->weight;
 
-                if ($item->conference->extensions->hierarchy->attributes()->directory
-                && $item->conference->extensions->hierarchy->attributes()->{'directory-weight'}) {
+                if (
+                    $item->conference->extensions->hierarchy->attributes()->directory
+                    && $item->conference->extensions->hierarchy->attributes()->{'directory-weight'}
+                ) {
                     $this->directory = (string) $item->conference->extensions->hierarchy->attributes()->{'directory'};
                     $this->directory_weight = (float) $item->conference->extensions->hierarchy->attributes()->{'directory-weight'};
                 }

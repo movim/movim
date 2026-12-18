@@ -56,6 +56,14 @@
                 </span>
             {/if}
 
+            {if="$conference && $conference->isFromSpace() && $conference->spaceAffiliation && $conference->spaceAffiliation->affiliation == 'owner'"}
+                <span
+                    class="control icon active on_mobile"
+                    onclick="SpaceRooms_ajaxAskEdit('{$conference->conference}')">
+                    <i class="material-symbols">edit</i>
+                </span>
+            {/if}
+
             {if="!$conference->isConferenceCall() && $c->database('pgsql')"}
                 <span class="control icon active" onclick="ChatActions_ajaxShowSearchDialog('{$jid|echapJS}', true)">
                     <i class="material-symbols">manage_search</i>

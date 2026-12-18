@@ -3,24 +3,7 @@ var SpaceRooms = {
 
     init: function () {
         document.querySelectorAll('ul#spacerooms_widget > li > ul.list > li:not(.subheader)[data-jid]').forEach(li => {
-            const jid = li.dataset.jid;
-
-            li.onclick = () => Chat.getRoom(jid);
-
-            if (MovimUtils.isMobile()) {
-                let touchTimer;
-                let isMoving = false;
-
-                li.ontouchstart = () => {
-                    isMoving = false;
-                    touchTimer = setTimeout(() => {
-                        if (!isMoving) SpaceRooms_ajaxAskEdit(jid);
-                    }, 1000);
-                };
-
-                li.ontouchmove = () => { isMoving = true; };
-                li.ontouchend = () => clearTimeout(touchTimer);
-            }
+            li.onclick = () => Chat.getRoom(li.dataset.jid);
         });
     },
     lastDirectoryWeight: function () {
