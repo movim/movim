@@ -197,7 +197,7 @@ class SpaceRooms extends Base
             'MovimUtils.setDataItem',
             '#' . $subscription->counterId,
             'call',
-            $subscription->spaceRooms->contains(fn($conference) => $conference->hasActiveCall())
+            $subscription->spaceRooms->contains(fn ($conference) => $conference->hasActiveCall())
                 ? 'active'
                 : null
         );
