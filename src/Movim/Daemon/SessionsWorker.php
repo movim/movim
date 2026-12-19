@@ -10,7 +10,7 @@ use React\EventLoop\LoopInterface;
 
 class SessionsWorker
 {
-    public const MAX_SESSIONS = 8;
+    public const MAX_SESSIONS = 12;
 
     public string $id;
     public ?Process $process = null;
