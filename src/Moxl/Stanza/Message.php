@@ -51,7 +51,8 @@ class Message
         $replyId = false,
         $replyTo = false,
         $replyQuotedBodyLength = 0,
-        ?MessageOmemoHeader $messageOMEMO = null
+        ?MessageOmemoHeader $messageOMEMO = null,
+        ?string $mood = null
     ) {
         $dom = Message::factory($to, $messageId, $from, $type);
 
@@ -281,6 +282,15 @@ class Message
 
             $messageOMEMOXML = $dom->importNode($messageOMEMO->getDom(), true);
             $dom->documentElement->appendChild($messageOMEMOXML);
+        }
+
+        // Mood
+        if ($mood) {
+            $moodElement = $dom->createElement('mood');
+            $moodElement->setAttribute('xmlns', 'http://jabber.org/protocol/mood');
+            $dom->documentElement->appendChild($moodElement);
+
+            $moodElement->appendChild($dom->createElement($mood));
         }
 
         return $dom;

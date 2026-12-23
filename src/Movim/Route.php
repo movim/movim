@@ -46,6 +46,7 @@ class Route extends Base
         'system' => false,
         'tag' => ['t', 'i'],
         'upload' => ['f'],
+        'uploadvrm' => ['id'],
     ];
     private ?string $_page = null;
     private ?string $_redirect = null;

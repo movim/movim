@@ -73,8 +73,10 @@ class Bootstrap
         define('PUBLIC_PATH', DOCUMENT_ROOT . '/public/');
         define('CACHE_DIR', 'cache/');
         define('IMAGES_DIR', 'images/');
+        define('VRM_DIR', 'vrms/');
         define('PUBLIC_CACHE_PATH', PUBLIC_PATH . CACHE_DIR);
         define('PUBLIC_IMAGES_PATH', PUBLIC_PATH . IMAGES_DIR);
+        define('PUBLIC_VRMS_PATH', PUBLIC_PATH . VRM_DIR);
         define('PUBLIC_EMOJIS_PATH', PUBLIC_PATH . 'emojis/');
         define('PUBLIC_STICKERS_PATH', PUBLIC_PATH . 'stickers/');
         define('VIEWS_PATH', DOCUMENT_ROOT . '/app/Views/');
@@ -274,6 +276,7 @@ class Bootstrap
             'Dialog',
             'Drawer',
             'EmojisConfig',
+            'LiveAvatars',
             'Login',
             'Menu',
             'Navigation',

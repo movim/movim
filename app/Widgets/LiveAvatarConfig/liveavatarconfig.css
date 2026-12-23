@@ -1,0 +1,51 @@
+#liveavatarconfig form {
+    padding-bottom: 3rem;
+}
+
+#liveavatarconfig .block ul {
+    margin: 1.5rem 0;
+}
+
+#liveavatarconfig ul li:first-child {
+    margin-bottom: 1.5rem;
+}
+
+#liveavatarconfig .block {
+    padding: 0;
+}
+
+#liveavatarconfig .status {
+    margin-top: 2rem;
+    line-height: 6rem;
+    text-align: right;
+}
+
+#liveavatarconfig .status span {
+    margin-right: 2rem;
+}
+
+#liveavatarconfig .block section {
+    padding: 1rem;
+    border-radius: 1rem;
+    background-color: rgb(var(--movim-background-main));
+}
+
+#liveavatarconfig .block canvas {
+    height: 20rem;
+}
+
+#liveavatarconfig .block #stage:not(.loaded)::before {
+    font-family: 'Material Symbols';
+    content: '\f6a6';
+    transform: rotate(var(-8deg));
+    display: block;
+    font-size: 6rem;
+    opacity: 0.5;
+    position: absolute;
+    top: calc(50% - 3.5rem);
+    left: calc(50% - 3rem);
+}
+
+#liveavatarconfig .block ul.list li:last-child div:last-child {
+    margin-left: 2rem;
+}

@@ -1,0 +1,18 @@
+#liveavatars {
+    animation: slideUp 0.1s;
+    animation-timing-function: var(--decelerate-easing);
+    display: none;
+    overflow: hidden;
+}
+
+#liveavatars.show {
+    display: block;
+    margin-top: -3rem;
+    width: 100%;
+}
+
+#liveavatars canvas {
+    height: 30rem;
+    background-image: linear-gradient(to bottom, transparent, black);
+    width: 100%;
+}

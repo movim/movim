@@ -13,6 +13,7 @@ use App\Reaction;
 use App\Url;
 use App\Widgets\Chats\Chats;
 use App\Widgets\Dictaphone\Dictaphone;
+use App\Widgets\LiveAvatars\LiveAvatars;
 use App\Widgets\Notif\Notif;
 use App\Widgets\Post\Post;
 use App\Widgets\Rooms\Rooms;
@@ -460,6 +461,12 @@ class Chat extends Base
                 $this->rpc('MovimUtils.pushSoftState', $this->route('chat', $jid));
                 $this->rpc('MovimTpl.fill', '#chat_widget', $this->prepareChat($jid));
 
+                if ($openChat = $this->me->openChats()->where('jid', $jid)->first()) {
+                    if ($openChat->live_avatars) {
+                        $this->rpc('LiveAvatars.toggle');
+                    }
+                }
+
                 $this->onChatState(linker($this->sessionId)->chatStates->getState($jid), false);
 
                 $this->rpc('MovimTpl.showPanel');
@@ -758,6 +765,12 @@ class Chat extends Base
 
         $m->body = $body;
 
+        // Mood
+
+        /*if ($mood = detectEmojiToMood($body)) {
+            $p->setMood($mood);
+        }*/
+
         // Custom emojis
 
         $matchedCustomEmojis = [];
@@ -848,6 +861,10 @@ class Chat extends Base
             // We refresh the Chats list
             $c = new Chats($this->me, sessionId: $this->sessionId);
             $c->onMessage($packet);
+
+            // ...and the LiveAvatar mood
+            $liveAvatar = new LiveAvatars($this->me, sessionId: $this->sessionId);
+            $liveAvatar->onMessage($packet, who: 1);
 
             $this->onMessage($packet);
         }
@@ -1246,11 +1263,14 @@ class Chat extends Base
         $this->ajaxGet($jid);
     }
 
-    public function prepareChat($jid, ?bool $muc = false)
+    public function prepareChat(string $jid, ?bool $muc = false)
     {
         return $this->view('_chat', [
             'jid' => $jid,
             'muc' => $muc,
+            'open_chat' => !$muc
+                ? $this->me->openChats()->where('jid', $jid)->first()
+                : null,
             'emoji' => addEmojis('😀'),
         ]);
     }

@@ -291,11 +291,15 @@ class Builder
         $widgets = Wrapper::getInstance();
 
         foreach ($this->scripts as $script) {
-            $out .= $this->printScript($script, 'page');
+            $out .= $this->printScript($script, class: 'page');
         }
 
         foreach ($widgets->loadjs() as $script) {
-            $out .= $this->printScript($script, 'widget');
+            $out .= $this->printScript($script, class: 'widget');
+        }
+
+        foreach ($widgets->loadjsModules() as $script) {
+            $out .= $this->printScript($script, class: 'widget', module: true);
         }
 
         $ajaxer = Ajax::getInstance();
@@ -304,7 +308,7 @@ class Builder
         return $out;
     }
 
-    private function printScript(string $script, string $class = ''): string
+    private function printScript(string $script, string $class = '', ?bool $module = false): string
     {
         $dom = new \DOMDocument('1.0', 'UTF-8');
         $s = $dom->createElement('script');
@@ -317,6 +321,10 @@ class Builder
 
         if (! empty($class)) {
             $s->setAttribute('class', $class);
+        }
+
+        if ($module) {
+            $s->setAttribute('type', 'module');
         }
 
         $dom->appendChild($s);

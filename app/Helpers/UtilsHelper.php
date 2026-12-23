@@ -1141,3 +1141,256 @@ function mimeToLabel(string $type): string
         default => $subtype,
     });
 }
+
+/**
+ * @desc Emoji to what a VRM avatar should show.
+ *
+ * Returns, or null for an unknown emoji:
+ *   [
+ *     'label' => 'stressed',
+ *     'mix'   => ['sad' => 0.5, 'blink' => 0.7],  // face expressions: happy angry sad relaxed surprised blink blinkLeft blinkRight
+ *     'mouth' => [],                              // mouth shapes: aa ih ou ee oh
+ *     'eyes'  => [0, -1],                         // where the eyes look: [x, y] from -1 to 1 (right, up), null follows the pointer
+ *     'head'  => [0, -0.5],                       // where the head turns: [yaw, pitch] from -1 to 1 (right, up), null follows the pointer
+ *     'hold'  => 0,                               // ms before going back to neutral, 0 keeps it until the next one
+ *   ]
+ * Entries below only list the keys they need; the others get the defaults shown above.
+ * Keys have no variation selector (U+FE0F); the function removes it, and skin tones, from its input.
+ */
+function emojiToVRM(string $emoji): ?array
+{
+    static $emojis = [
+        // Happy, playful
+        '😀' => ['label' => 'happy', 'mix' => ['happy' => 0.8], 'mouth' => ['aa' => 0.3]],
+        '😃' => ['label' => 'happy', 'mix' => ['happy' => 0.9], 'mouth' => ['aa' => 0.4]],
+        '😄' => ['label' => 'happy', 'mix' => ['happy' => 1], 'mouth' => ['aa' => 0.4]],
+        '😁' => ['label' => 'happy', 'mix' => ['happy' => 1], 'mouth' => ['ih' => 0.6]],
+        '😊' => ['label' => 'happy', 'mix' => ['happy' => 0.6, 'blink' => 0.3]],
+        '🙂' => ['label' => 'contented', 'mix' => ['happy' => 0.3, 'relaxed' => 0.3]],
+        '😆' => ['label' => 'excited', 'mix' => ['happy' => 1, 'blink' => 0.6], 'mouth' => ['aa' => 0.6]],
+        '🥳' => ['label' => 'excited', 'mix' => ['happy' => 1, 'surprised' => 0.2], 'mouth' => ['aa' => 0.5], 'head' => [0, 0.3]],
+        '🎉' => ['label' => 'excited', 'mix' => ['happy' => 1], 'mouth' => ['aa' => 0.5], 'eyes' => [0, 0.5], 'head' => [0, 0.3]],
+        '🙌' => ['label' => 'excited', 'mix' => ['happy' => 1, 'surprised' => 0.2], 'mouth' => ['aa' => 0.4], 'head' => [0, 0.3]],
+        '😂' => ['label' => 'playful', 'mix' => ['happy' => 1, 'blink' => 0.5], 'mouth' => ['aa' => 0.9]],
+        '🤣' => ['label' => 'playful', 'mix' => ['happy' => 1, 'blink' => 0.7], 'mouth' => ['aa' => 1], 'head' => [0, 0.4]],
+        '😹' => ['label' => 'playful', 'mix' => ['happy' => 1, 'blink' => 0.5], 'mouth' => ['aa' => 0.8]],
+        '😛' => ['label' => 'playful', 'mix' => ['happy' => 0.6], 'mouth' => ['oh' => 0.4]],
+        '😜' => ['label' => 'playful', 'mix' => ['happy' => 0.6, 'blinkRight' => 1], 'mouth' => ['oh' => 0.4], 'head' => [0.2, 0], 'hold' => 1200],
+        '😝' => ['label' => 'playful', 'mix' => ['happy' => 0.6, 'blink' => 0.8], 'mouth' => ['oh' => 0.4]],
+        '🤪' => ['label' => 'crazy', 'mix' => ['happy' => 0.8, 'surprised' => 0.3], 'mouth' => ['oh' => 0.4], 'eyes' => [0.8, 0.5]],
+        '🙃' => ['label' => 'sarcastic', 'mix' => ['happy' => 0.4, 'relaxed' => 0.3], 'head' => [0.3, 0]],
+        '😏' => ['label' => 'sarcastic', 'mix' => ['happy' => 0.4, 'relaxed' => 0.4, 'blink' => 0.3], 'eyes' => [1, 0], 'head' => [0.4, 0]],
+        '😎' => ['label' => 'confident', 'mix' => ['happy' => 0.4, 'relaxed' => 0.5, 'blink' => 0.2], 'head' => [0, 0.3]],
+        '🍀' => ['label' => 'lucky', 'mix' => ['happy' => 0.8, 'surprised' => 0.2]],
+        '🏆' => ['label' => 'proud', 'mix' => ['happy' => 0.7, 'relaxed' => 0.3, 'blink' => 0.2], 'head' => [0, 0.5]],
+        '🏅' => ['label' => 'proud', 'mix' => ['happy' => 0.6, 'relaxed' => 0.3], 'head' => [0, 0.4]],
+        '👍' => ['label' => 'satisfied', 'mix' => ['happy' => 0.6, 'relaxed' => 0.3]],
+        '🦁' => ['label' => 'brave', 'mix' => ['happy' => 0.3, 'angry' => 0.3], 'head' => [0, 0.4]],
+        '💪' => ['label' => 'strong', 'mix' => ['happy' => 0.4, 'angry' => 0.3], 'head' => [0, 0.3]],
+        '🦸' => ['label' => 'invincible', 'mix' => ['happy' => 0.5, 'angry' => 0.2], 'head' => [0, 0.5]],
+
+        // Love, affection, thanks
+        '🥰' => ['label' => 'in_love', 'mix' => ['happy' => 0.8, 'relaxed' => 0.6, 'blink' => 0.4]],
+        '😍' => ['label' => 'in_love', 'mix' => ['happy' => 0.8, 'relaxed' => 0.3, 'surprised' => 0.2]],
+        '😻' => ['label' => 'in_love', 'mix' => ['happy' => 0.8, 'relaxed' => 0.3, 'surprised' => 0.2]],
+        '❤' => ['label' => 'in_love', 'mix' => ['happy' => 0.8, 'relaxed' => 0.6]],
+        '😘' => ['label' => 'amorous', 'mix' => ['happy' => 0.5, 'blinkRight' => 1], 'mouth' => ['ou' => 0.9], 'hold' => 1500],
+        '😗' => ['label' => 'amorous', 'mix' => ['relaxed' => 0.3], 'mouth' => ['ou' => 0.9], 'hold' => 1500],
+        '😚' => ['label' => 'amorous', 'mix' => ['happy' => 0.4, 'blink' => 1], 'mouth' => ['ou' => 0.9], 'hold' => 1500],
+        '😉' => ['label' => 'flirtatious', 'mix' => ['happy' => 0.5, 'blinkRight' => 1], 'head' => [0.2, 0], 'hold' => 1200],
+        '🤗' => ['label' => 'grateful', 'mix' => ['happy' => 0.8, 'relaxed' => 0.4]],
+        '🥹' => ['label' => 'grateful', 'mix' => ['happy' => 0.4, 'sad' => 0.3, 'surprised' => 0.2], 'eyes' => [0, 0.5]],
+        '🙏' => ['label' => 'thankful', 'mix' => ['happy' => 0.3, 'relaxed' => 0.6, 'blink' => 0.7], 'head' => [0, -0.5]],
+        '🤩' => ['label' => 'impressed', 'mix' => ['happy' => 1, 'surprised' => 0.5], 'mouth' => ['oh' => 0.4]],
+        '👏' => ['label' => 'impressed', 'mix' => ['happy' => 0.6, 'surprised' => 0.3]],
+        '🤞' => ['label' => 'hopeful', 'mix' => ['happy' => 0.4, 'surprised' => 0.2], 'eyes' => [0, 0.6], 'head' => [0, 0.2]],
+        '💚' => ['label' => 'jealous', 'mix' => ['angry' => 0.3, 'sad' => 0.3], 'eyes' => [1, 0]],
+
+        // Calm, tired
+        '😌' => ['label' => 'relieved', 'mix' => ['happy' => 0.2, 'relaxed' => 0.8, 'blink' => 0.8], 'head' => [0, 0.2]],
+        '🧘' => ['label' => 'calm', 'mix' => ['relaxed' => 1, 'blink' => 0.9]],
+        '🛀' => ['label' => 'relaxed', 'mix' => ['relaxed' => 1, 'blink' => 0.6]],
+        '😴' => ['label' => 'sleepy', 'mix' => ['relaxed' => 0.6, 'blink' => 1], 'head' => [0, -0.8]],
+        '😪' => ['label' => 'sleepy', 'mix' => ['sad' => 0.2, 'relaxed' => 0.5, 'blink' => 0.8], 'head' => [0, -0.6]],
+        '😫' => ['label' => 'tired', 'mix' => ['sad' => 0.4, 'relaxed' => 0.3, 'blink' => 0.8], 'mouth' => ['aa' => 0.3], 'head' => [0, -0.4]],
+        '😑' => ['label' => 'bored', 'mix' => ['relaxed' => 0.5, 'blink' => 0.5]],
+        '🥱' => ['label' => 'bored', 'mix' => ['relaxed' => 0.6, 'blink' => 0.8], 'mouth' => ['aa' => 1], 'head' => [0, 0.4]],
+        '😐' => ['label' => 'neutral', 'mix' => []],
+        '🤐' => ['label' => 'serious', 'mix' => ['angry' => 0.15]],
+
+        // Thinking, curious
+        '🤔' => ['label' => 'contemplative', 'mix' => ['sad' => 0.1, 'relaxed' => 0.3], 'mouth' => ['ou' => 0.3], 'eyes' => [0.8, 0.8], 'head' => [0.2, 0.2]],
+        '🧐' => ['label' => 'curious', 'mix' => ['surprised' => 0.3], 'eyes' => [0.5, 0], 'head' => [0.3, 0]],
+        '🤓' => ['label' => 'interested', 'mix' => ['happy' => 0.3, 'surprised' => 0.2]],
+        '🤫' => ['label' => 'cautious', 'mix' => ['sad' => 0.1], 'mouth' => ['ou' => 0.5], 'eyes' => [1, 0], 'head' => [0.4, 0]],
+        '🤨' => ['label' => 'cautious', 'mix' => ['angry' => 0.2, 'surprised' => 0.2], 'eyes' => [1, 0.3], 'head' => [0.2, 0]],
+        '💡' => ['label' => 'creative', 'mix' => ['happy' => 0.6, 'surprised' => 0.4], 'eyes' => [0, 1], 'head' => [0, 0.4]],
+        '🎨' => ['label' => 'creative', 'mix' => ['happy' => 0.4, 'relaxed' => 0.3], 'eyes' => [0.5, 0.5]],
+        '😕' => ['label' => 'confused', 'mix' => ['sad' => 0.2, 'surprised' => 0.2], 'mouth' => ['ou' => 0.3], 'eyes' => [0.6, -0.2], 'head' => [0.3, 0]],
+        '😵' => ['label' => 'confused', 'mix' => ['sad' => 0.3, 'surprised' => 0.4, 'blink' => 1], 'mouth' => ['aa' => 0.3]],
+        '🧭' => ['label' => 'lost', 'mix' => ['sad' => 0.2, 'surprised' => 0.3], 'eyes' => [1, 0], 'head' => [0.5, 0]],
+
+        // Shy, embarrassed
+        '🤭' => ['label' => 'shy', 'mix' => ['happy' => 0.5, 'surprised' => 0.2, 'blink' => 0.3], 'eyes' => [0.5, -0.5], 'head' => [0, -0.2], 'hold' => 2500],
+        '😶' => ['label' => 'shy', 'mix' => ['relaxed' => 0.2], 'eyes' => [0.8, -0.5], 'head' => [0.2, -0.2]],
+        '🙈' => ['label' => 'ashamed', 'mix' => ['sad' => 0.4, 'blink' => 1], 'head' => [0, -0.5]],
+        '😳' => ['label' => 'embarrassed', 'mix' => ['happy' => 0.2, 'sad' => 0.2, 'surprised' => 0.6], 'eyes' => [0.8, -0.6], 'head' => [0.2, -0.3], 'hold' => 3000],
+
+        // Sad, hurt
+        '😢' => ['label' => 'sad', 'mix' => ['sad' => 0.8], 'eyes' => [0, -0.6], 'head' => [0, -0.3]],
+        '😭' => ['label' => 'sad', 'mix' => ['sad' => 1, 'blink' => 0.6], 'mouth' => ['aa' => 0.8], 'head' => [0, -0.4]],
+        '😿' => ['label' => 'sad', 'mix' => ['sad' => 0.8, 'blink' => 0.3]],
+        '😞' => ['label' => 'disappointed', 'mix' => ['sad' => 0.6], 'eyes' => [0, -1], 'head' => [0, -0.5]],
+        '👎' => ['label' => 'disappointed', 'mix' => ['sad' => 0.5, 'angry' => 0.1]],
+        '😔' => ['label' => 'dejected', 'mix' => ['sad' => 0.7, 'relaxed' => 0.2], 'eyes' => [0, -1], 'head' => [0, -0.4]],
+        '🙁' => ['label' => 'dejected', 'mix' => ['sad' => 0.5], 'mouth' => ['ee' => 0.2]],
+        '💔' => ['label' => 'grieving', 'mix' => ['sad' => 1], 'eyes' => [0, -0.8], 'head' => [0, -0.4]],
+        '🥀' => ['label' => 'lonely', 'mix' => ['sad' => 0.7, 'relaxed' => 0.2], 'eyes' => [0.6, -0.6], 'head' => [0.3, -0.3]],
+        '🥺' => ['label' => 'hurt', 'mix' => ['sad' => 0.6, 'surprised' => 0.3], 'eyes' => [0, 0.3], 'head' => [0, -0.2]],
+        '🤕' => ['label' => 'hurt', 'mix' => ['sad' => 0.5, 'blink' => 0.3]],
+
+        // Angry, annoyed
+        '😠' => ['label' => 'angry', 'mix' => ['angry' => 0.8]],
+        '😡' => ['label' => 'angry', 'mix' => ['angry' => 1], 'mouth' => ['ih' => 0.4]],
+        '😾' => ['label' => 'angry', 'mix' => ['angry' => 0.8]],
+        '🤬' => ['label' => 'outraged', 'mix' => ['angry' => 1, 'surprised' => 0.2], 'mouth' => ['ee' => 0.6]],
+        '😒' => ['label' => 'annoyed', 'mix' => ['angry' => 0.3, 'relaxed' => 0.3, 'blink' => 0.3], 'eyes' => [1, 0], 'head' => [0.5, 0]],
+        '🙄' => ['label' => 'annoyed', 'mix' => ['angry' => 0.25, 'relaxed' => 0.2], 'eyes' => [0, 1], 'head' => [0, 0.4], 'hold' => 2000],
+        '😖' => ['label' => 'frustrated', 'mix' => ['angry' => 0.4, 'sad' => 0.3, 'blink' => 0.9], 'mouth' => ['ee' => 0.5]],
+        '😩' => ['label' => 'frustrated', 'mix' => ['sad' => 0.5, 'angry' => 0.2, 'blink' => 0.7], 'mouth' => ['aa' => 0.6], 'head' => [0, 0.3]],
+        '😤' => ['label' => 'frustrated', 'mix' => ['angry' => 0.6, 'happy' => 0.1], 'mouth' => ['ou' => 0.4], 'head' => [0, 0.3]],
+        '😈' => ['label' => 'mean', 'mix' => ['angry' => 0.5, 'happy' => 0.5]],
+        '👿' => ['label' => 'mean', 'mix' => ['angry' => 0.7, 'happy' => 0.3]],
+
+        // Surprised, afraid, worried
+        '😮' => ['label' => 'surprised', 'mix' => ['surprised' => 1], 'mouth' => ['oh' => 0.6]],
+        '😯' => ['label' => 'surprised', 'mix' => ['surprised' => 0.7], 'mouth' => ['oh' => 0.3]],
+        '😲' => ['label' => 'amazed', 'mix' => ['surprised' => 1], 'mouth' => ['aa' => 0.7]],
+        '🤯' => ['label' => 'in_awe', 'mix' => ['surprised' => 1], 'mouth' => ['aa' => 0.8], 'eyes' => [0, 1], 'head' => [0, 0.5], 'hold' => 3000],
+        '😱' => ['label' => 'shocked', 'mix' => ['surprised' => 1, 'sad' => 0.2], 'mouth' => ['aa' => 1], 'head' => [0, 0.3], 'hold' => 3000],
+        '😨' => ['label' => 'afraid', 'mix' => ['surprised' => 0.5, 'sad' => 0.5], 'mouth' => ['ee' => 0.3], 'eyes' => [0.6, 0.2]],
+        '😰' => ['label' => 'anxious', 'mix' => ['sad' => 0.5, 'surprised' => 0.3, 'blink' => 0.3], 'mouth' => ['ee' => 0.3], 'eyes' => [0.5, -0.3]],
+        '😓' => ['label' => 'stressed', 'mix' => ['sad' => 0.5, 'blink' => 0.7], 'eyes' => [0, -1], 'head' => [0, -0.5]],
+        '😣' => ['label' => 'stressed', 'mix' => ['sad' => 0.3, 'angry' => 0.3, 'blink' => 1], 'mouth' => ['ee' => 0.5]],
+        '😟' => ['label' => 'worried', 'mix' => ['sad' => 0.5, 'surprised' => 0.2], 'eyes' => [0, -0.3]],
+        '😅' => ['label' => 'nervous', 'mix' => ['happy' => 0.5, 'sad' => 0.2], 'mouth' => ['ee' => 0.4], 'eyes' => [1, 0], 'head' => [0.3, 0]],
+        '😬' => ['label' => 'nervous', 'mix' => ['happy' => 0.1, 'surprised' => 0.3], 'mouth' => ['ee' => 1], 'eyes' => [1, 0]],
+        '😦' => ['label' => 'dismayed', 'mix' => ['sad' => 0.5, 'surprised' => 0.4], 'mouth' => ['oh' => 0.5]],
+        '😧' => ['label' => 'dismayed', 'mix' => ['sad' => 0.5, 'surprised' => 0.5], 'mouth' => ['oh' => 0.5]],
+
+        // Body
+        '🤢' => ['label' => 'disgusted', 'mix' => ['angry' => 0.3, 'sad' => 0.3, 'blink' => 0.5], 'mouth' => ['ih' => 0.5], 'head' => [0, -0.3]],
+        '🤮' => ['label' => 'sick', 'mix' => ['sad' => 0.5, 'angry' => 0.2, 'blink' => 0.8], 'mouth' => ['aa' => 1], 'head' => [0, -0.6]],
+        '🤧' => ['label' => 'sick', 'mix' => ['sad' => 0.4, 'blink' => 1], 'mouth' => ['oh' => 0.4], 'head' => [0, -0.5]],
+        '🤒' => ['label' => 'sick', 'mix' => ['sad' => 0.5, 'blink' => 0.5], 'eyes' => [0, -0.5], 'head' => [0, -0.2]],
+        '😷' => ['label' => 'sick', 'mix' => ['sad' => 0.3, 'relaxed' => 0.3, 'blink' => 0.3]],
+        '🥵' => ['label' => 'hot', 'mix' => ['sad' => 0.3, 'relaxed' => 0.2, 'blink' => 0.4], 'mouth' => ['aa' => 0.4], 'head' => [0, 0.2]],
+        '🥶' => ['label' => 'cold', 'mix' => ['sad' => 0.3, 'blink' => 0.4], 'mouth' => ['ee' => 0.6], 'head' => [0, -0.2]],
+        '😋' => ['label' => 'hungry', 'mix' => ['happy' => 0.7], 'mouth' => ['oh' => 0.3], 'eyes' => [0.5, 0.3]],
+        '🤤' => ['label' => 'hungry', 'mix' => ['happy' => 0.3, 'relaxed' => 0.4, 'blink' => 0.3], 'mouth' => ['aa' => 0.3], 'eyes' => [0, -0.3]],
+        '🍕' => ['label' => 'hungry', 'mix' => ['happy' => 0.5], 'mouth' => ['aa' => 0.4], 'eyes' => [0, -0.4]],
+        '🥤' => ['label' => 'thirsty', 'mix' => ['relaxed' => 0.3], 'mouth' => ['ou' => 0.4], 'eyes' => [1, 0.2]],
+        '🍺' => ['label' => 'intoxicated', 'mix' => ['happy' => 0.5, 'relaxed' => 0.7, 'blink' => 0.4], 'head' => [0, 0.3]],
+        '🥴' => ['label' => 'intoxicated', 'mix' => ['happy' => 0.3, 'sad' => 0.1, 'relaxed' => 0.6, 'blink' => 0.6], 'eyes' => [0.7, 0.3], 'head' => [0.3, 0]],
+        '🤷' => ['label' => 'undefined', 'mix' => ['relaxed' => 0.3], 'eyes' => [0, 0.5], 'head' => [0, 0.2]],
+
+        // More faces
+        '😥' => ['label' => 'disappointed', 'mix' => ['sad' => 0.5, 'relaxed' => 0.2, 'blink' => 0.3], 'eyes' => [0, -0.8], 'head' => [0, -0.3]],
+        '😙' => ['label' => 'amorous', 'mix' => ['happy' => 0.4], 'mouth' => ['ou' => 0.9], 'hold' => 1500],
+        '☺' => ['label' => 'happy', 'mix' => ['happy' => 0.6, 'relaxed' => 0.3, 'blink' => 0.2]],
+        '😇' => ['label' => 'humbled', 'mix' => ['happy' => 0.5, 'relaxed' => 0.4], 'eyes' => [0, 0.4], 'head' => [0, 0.3]],
+        '🥲' => ['label' => 'happy', 'mix' => ['happy' => 0.5, 'sad' => 0.4, 'blink' => 0.2]],
+        '🤑' => ['label' => 'excited', 'mix' => ['happy' => 0.8, 'surprised' => 0.3], 'mouth' => ['aa' => 0.3], 'eyes' => [0, 0.3]],
+        '😺' => ['label' => 'happy', 'mix' => ['happy' => 0.9], 'mouth' => ['aa' => 0.3]],
+        '😸' => ['label' => 'happy', 'mix' => ['happy' => 1, 'blink' => 0.4], 'mouth' => ['ih' => 0.5]],
+        '😼' => ['label' => 'sarcastic', 'mix' => ['happy' => 0.4, 'angry' => 0.2, 'relaxed' => 0.2], 'eyes' => [1, 0], 'head' => [0.3, 0]],
+        '😽' => ['label' => 'amorous', 'mix' => ['happy' => 0.3, 'blink' => 1], 'mouth' => ['ou' => 0.8], 'hold' => 1500],
+        '🙀' => ['label' => 'shocked', 'mix' => ['surprised' => 1, 'sad' => 0.2], 'mouth' => ['aa' => 1], 'head' => [0, 0.3], 'hold' => 3000],
+        '🫠' => ['label' => 'melting', 'mix' => ['relaxed' => 0.6, 'sad' => 0.3, 'blink' => 0.4], 'head' => [0, -0.3]],
+        '🫡' => ['label' => 'respect', 'mix' => ['relaxed' => 0.3, 'happy' => 0.2, 'angry' => 0.1], 'head' => [0, 0.1]],
+        '🥸' => ['label' => 'playful', 'mix' => ['happy' => 0.4, 'surprised' => 0.2]],
+        '🤥' => ['label' => 'sarcastic', 'mix' => ['happy' => 0.3, 'sad' => 0.1], 'eyes' => [1, 0]],
+        '🤡' => ['label' => 'playful', 'mix' => ['happy' => 1], 'mouth' => ['aa' => 0.4]],
+        '👻' => ['label' => 'surprised', 'mix' => ['surprised' => 0.6, 'happy' => 0.4], 'mouth' => ['oh' => 0.6]],
+        '💀' => ['label' => 'laughing', 'mix' => ['happy' => 0.5, 'blink' => 0.8], 'mouth' => ['aa' => 0.5], 'head' => [0, -0.2]],
+        '☠' => ['label' => 'laughing', 'mix' => ['happy' => 0.5, 'blink' => 0.8], 'mouth' => ['aa' => 0.5], 'head' => [0, -0.2]],
+        '🤖' => ['label' => 'robot', 'mix' => ['relaxed' => 0.3]],
+        '😮‍💨' => ['label' => 'relieved', 'mix' => ['sad' => 0.1, 'relaxed' => 0.7, 'blink' => 0.7], 'mouth' => ['ou' => 0.6], 'head' => [0, -0.2]],
+        '😵‍💫' => ['label' => 'dizzy', 'mix' => ['sad' => 0.2, 'surprised' => 0.3, 'blink' => 0.8], 'eyes' => [0.7, 0.5]],
+        '😶‍🌫' => ['label' => 'foggy', 'mix' => ['relaxed' => 0.2], 'eyes' => [0, -0.3], 'head' => [0, -0.2]],
+        '☹' => ['label' => 'sad', 'mix' => ['sad' => 0.5], 'mouth' => ['ee' => 0.2]],
+
+        // Gestures
+        '🤦' => ['label' => 'facepalm', 'mix' => ['sad' => 0.4, 'angry' => 0.1, 'blink' => 1], 'head' => [0, -1]],
+        '🙇' => ['label' => 'bow', 'mix' => ['relaxed' => 0.5, 'blink' => 0.6], 'head' => [0, -1]],
+        '🙅' => ['label' => 'no', 'mix' => ['angry' => 0.2, 'sad' => 0.2], 'head' => [0.6, 0]],
+        '🙆' => ['label' => 'ok', 'mix' => ['happy' => 0.5, 'relaxed' => 0.3]],
+        '🙋' => ['label' => 'raised hand', 'mix' => ['happy' => 0.8], 'mouth' => ['aa' => 0.3], 'eyes' => [0, 0.3], 'head' => [0, 0.3]],
+        '💁' => ['label' => 'casual', 'mix' => ['happy' => 0.3, 'relaxed' => 0.4], 'head' => [0.3, 0.2]],
+        '🤝' => ['label' => 'agree', 'mix' => ['happy' => 0.5, 'relaxed' => 0.3]],
+        '👋' => ['label' => 'hello', 'mix' => ['happy' => 0.7], 'mouth' => ['aa' => 0.2]],
+        '🤌' => ['label' => 'italian', 'mix' => ['happy' => 0.2, 'angry' => 0.2], 'mouth' => ['ou' => 0.2]],
+        '✌' => ['label' => 'peace', 'mix' => ['happy' => 0.7, 'blink' => 0.2]],
+        '🤙' => ['label' => 'chill', 'mix' => ['happy' => 0.5, 'relaxed' => 0.4]],
+        '👌' => ['label' => 'ok', 'mix' => ['happy' => 0.5, 'relaxed' => 0.3]],
+        '✊' => ['label' => 'determined', 'mix' => ['happy' => 0.3, 'angry' => 0.3], 'head' => [0, 0.3]],
+        '👊' => ['label' => 'determined', 'mix' => ['happy' => 0.3, 'angry' => 0.3], 'head' => [0, 0.3]],
+        '🫶' => ['label' => 'affection', 'mix' => ['happy' => 0.7, 'relaxed' => 0.5]],
+        '💃' => ['label' => 'dancing', 'mix' => ['happy' => 1], 'mouth' => ['aa' => 0.4], 'head' => [0, 0.3]],
+        '🕺' => ['label' => 'dancing', 'mix' => ['happy' => 1], 'mouth' => ['aa' => 0.4], 'head' => [0, 0.3]],
+        '🫂' => ['label' => 'hug', 'mix' => ['happy' => 0.3, 'relaxed' => 0.5, 'sad' => 0.2, 'blink' => 0.5]],
+
+        // Symbols, hearts, things
+        '💤' => ['label' => 'sleepy', 'mix' => ['relaxed' => 0.6, 'blink' => 1], 'head' => [0, -0.7]],
+        '💢' => ['label' => 'angry', 'mix' => ['angry' => 1], 'mouth' => ['ih' => 0.3]],
+        '💦' => ['label' => 'sweat', 'mix' => ['sad' => 0.2]],
+        '💯' => ['label' => 'great', 'mix' => ['happy' => 0.8, 'surprised' => 0.2], 'head' => [0, 0.3]],
+        '🔥' => ['label' => 'lit', 'mix' => ['happy' => 0.8], 'head' => [0, 0.3]],
+        '✨' => ['label' => 'sparkle', 'mix' => ['happy' => 0.6, 'surprised' => 0.2], 'eyes' => [0, 0.5]],
+        '⭐' => ['label' => 'sparkle', 'mix' => ['happy' => 0.7, 'surprised' => 0.2], 'eyes' => [0, 0.5]],
+        '🌟' => ['label' => 'sparkle', 'mix' => ['happy' => 0.7, 'surprised' => 0.2], 'eyes' => [0, 0.5]],
+        '💕' => ['label' => 'in_love', 'mix' => ['happy' => 0.7, 'relaxed' => 0.5]],
+        '💖' => ['label' => 'in_love', 'mix' => ['happy' => 0.7, 'relaxed' => 0.5]],
+        '💗' => ['label' => 'in_love', 'mix' => ['happy' => 0.7, 'relaxed' => 0.5]],
+        '💓' => ['label' => 'in_love', 'mix' => ['happy' => 0.7, 'relaxed' => 0.5]],
+        '💞' => ['label' => 'in_love', 'mix' => ['happy' => 0.7, 'relaxed' => 0.5]],
+        '💘' => ['label' => 'in_love', 'mix' => ['happy' => 0.7, 'relaxed' => 0.5]],
+        '🧡' => ['label' => 'affection', 'mix' => ['happy' => 0.6, 'relaxed' => 0.5]],
+        '💛' => ['label' => 'affection', 'mix' => ['happy' => 0.6, 'relaxed' => 0.5]],
+        '💙' => ['label' => 'affection', 'mix' => ['happy' => 0.6, 'relaxed' => 0.5]],
+        '💜' => ['label' => 'affection', 'mix' => ['happy' => 0.6, 'relaxed' => 0.5]],
+        '🤍' => ['label' => 'affection', 'mix' => ['happy' => 0.6, 'relaxed' => 0.5]],
+        '🤎' => ['label' => 'affection', 'mix' => ['happy' => 0.6, 'relaxed' => 0.5]],
+        '🖤' => ['label' => 'dark', 'mix' => ['sad' => 0.3, 'relaxed' => 0.3]],
+        '☕' => ['label' => 'coffee', 'mix' => ['happy' => 0.2, 'relaxed' => 0.6]],
+        '🍻' => ['label' => 'cheers', 'mix' => ['happy' => 0.7, 'relaxed' => 0.5, 'blink' => 0.3], 'head' => [0, 0.3]],
+        '🥂' => ['label' => 'cheers', 'mix' => ['happy' => 0.6, 'relaxed' => 0.4], 'head' => [0, 0.2]],
+        '🍷' => ['label' => 'relaxed', 'mix' => ['happy' => 0.3, 'relaxed' => 0.6]],
+        '🎂' => ['label' => 'celebrating', 'mix' => ['happy' => 0.9], 'mouth' => ['aa' => 0.3]],
+        '🎁' => ['label' => 'celebrating', 'mix' => ['happy' => 0.8, 'surprised' => 0.3]],
+        '🎶' => ['label' => 'music', 'mix' => ['happy' => 0.6, 'relaxed' => 0.4, 'blink' => 0.4]],
+        '🎵' => ['label' => 'music', 'mix' => ['happy' => 0.6, 'relaxed' => 0.4, 'blink' => 0.4]],
+        '💻' => ['label' => 'focused', 'mix' => ['angry' => 0.15, 'blink' => 0.25], 'eyes' => [0, -0.8], 'head' => [0, -1]],
+        '⌨' => ['label' => 'focused', 'mix' => ['angry' => 0.15, 'blink' => 0.25], 'eyes' => [0, -0.8], 'head' => [0, -1]],
+        '📱' => ['label' => 'focused', 'mix' => ['angry' => 0.1, 'blink' => 0.25], 'eyes' => [0, -0.8], 'head' => [0, -0.8]],
+        '📚' => ['label' => 'reading', 'mix' => ['relaxed' => 0.2, 'blink' => 0.2], 'eyes' => [0, -0.8], 'head' => [0, -0.8]],
+        '📖' => ['label' => 'reading', 'mix' => ['relaxed' => 0.2, 'blink' => 0.2], 'eyes' => [0, -0.8], 'head' => [0, -0.8]],
+        '💩' => ['label' => 'silly', 'mix' => ['happy' => 0.7], 'mouth' => ['aa' => 0.3]],
+        '✅' => ['label' => 'yes', 'mix' => ['happy' => 0.5, 'relaxed' => 0.3]],
+        '✔' => ['label' => 'yes', 'mix' => ['happy' => 0.5, 'relaxed' => 0.3]],
+        '❌' => ['label' => 'no', 'mix' => ['angry' => 0.3, 'sad' => 0.2]],
+        '❓' => ['label' => 'question', 'mix' => ['surprised' => 0.3], 'mouth' => ['ou' => 0.3], 'eyes' => [0.6, 0.5], 'head' => [0.2, 0.2]],
+        '❔' => ['label' => 'question', 'mix' => ['surprised' => 0.3], 'mouth' => ['ou' => 0.3], 'eyes' => [0.6, 0.5], 'head' => [0.2, 0.2]],
+        '❗' => ['label' => 'exclamation', 'mix' => ['surprised' => 0.6], 'mouth' => ['oh' => 0.4]],
+        '‼' => ['label' => 'exclamation', 'mix' => ['surprised' => 0.6], 'mouth' => ['oh' => 0.4]],
+    ];
+
+    // Variation selectors (❤ and ❤️ are the same emoji) and skin tones (👍🏽 is 👍) do not change the expression
+    $emoji = preg_replace('/[\x{FE0F}\x{1F3FB}-\x{1F3FF}]/u', '', $emoji);
+
+    if (!isset($emojis[$emoji])) {
+        return null;
+    }
+
+    return $emojis[$emoji] + ['mouth' => [], 'eyes' => null, 'head' => null, 'hold' => 0];
+}

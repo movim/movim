@@ -32,6 +32,8 @@
     </div>
 </main>
 
+<?php $this->widget('LiveAvatars');?>
+
 <?php if ($this->user?->hasUpload()) { ?>
     <?php $this->widget('Dictaphone');?>
     <?php $this->widget('Snap');?>

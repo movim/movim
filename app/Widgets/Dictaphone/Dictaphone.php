@@ -15,8 +15,7 @@ class Dictaphone extends Base
     public function ajaxHttpGet()
     {
         if ($this->me?->hasUpload()) {
-            $view = $this->tpl();
-            $this->rpc('MovimTpl.fill', '#dictaphone', $view->draw('_dictaphone'));
+            $this->rpc('MovimTpl.fill', '#dictaphone', $this->view('_dictaphone'));
             $this->rpc('Dictaphone.init');
         }
     }

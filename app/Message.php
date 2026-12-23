@@ -24,6 +24,7 @@ class Message extends Model
     protected $primaryKey = ['user_id', 'jidfrom', 'id'];
     public $incrementing = false;
     public $mucpm; // Only used in Message Payloads to detect composer/paused PM messages
+
     protected $guarded = [];
     protected $with = ['reactions', 'parent.from', 'resolvedUrl', 'replace', 'file'];
     protected $attributes = [
@@ -653,6 +654,18 @@ class Message extends Model
             $this->attributes['bundleid'] = (int) $omemoHeader->sid;
         }
 
+        // XEP-0107: User Mood
+        /*if (
+            isset($stanza->mood)
+            && $stanza->mood->attributes()->xmlns == 'http://jabber.org/protocol/mood'
+        ) {
+            $name = $stanza->mood->children()?->getName();
+
+            if ($name && moodToVRM($name) != null) {
+                $this->mood = $name;
+            }
+        }*/
+
         return $this;
     }
 
@@ -838,6 +851,7 @@ class Message extends Model
             'picture' => $this->attributes['picture'] ?? false,
             'parentmid' => $this->attributes['parentmid'] ?? null,
             'inline' => $this->attributes['inlines'] ?? null,
+            //'mood' => $this->attributes['mood'] ?? null,
         ];
 
         // Generate a proper mid

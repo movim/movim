@@ -273,6 +273,22 @@ main ul li .control>i {
     margin-left: 0;
 }
 
+/* Sparkles */
+
+span.icon.sparkles:after,
+span.icon.sparkles_hover:hover:after {
+    content: '';
+    background-image: url(../img/sparkles.svg);
+    width: 6rem;
+    position: absolute;
+    display: block;
+    height: 6rem;
+    top: -0.25rem;
+    left: 0;
+    background-size: 100%;
+    background-position: center;
+}
+
 /* Counter */
 
 span.icon span.counter {

@@ -50,6 +50,7 @@
             <div id="reply"></div>
             <ul class="list middle" id="embed"></ul>
             <div id="dictaphone"></div>
+            <div id="liveavatars"></div>
             <li class="emojis"></li>
             <li class="main">
                 <span class="primary icon gray active"
@@ -57,6 +58,15 @@
                     onclick="Stickers_ajaxShow('{$jid}')">
                     <a href="#" onclick="listIconClick(event);">
                         <i class="material-symbols">sticker</i>
+                    </a>
+                </span>
+                <span class="primary icon gray active sparkles_hover"
+                    id="liveavatars_toggle"
+                    style="margin-inline-start: 0;"
+                    title="{$c->__('vrm.title')}"
+                    onclick="LiveAvatars.toggle()">
+                    <a href="#">
+                        <i class="material-symbols {if="$open_chat && $open_chat.live_avatars"}fill{/if}">sentiment_excited</i>
                     </a>
                 </span>
                 {if="$c->me->hasUpload()"}

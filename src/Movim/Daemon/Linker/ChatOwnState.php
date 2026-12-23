@@ -8,8 +8,10 @@
 namespace Movim\Daemon\Linker;
 
 use App\User;
+use Movim\Widget\Wrapper;
 use Moxl\Xec\Action\Message\Composing;
 use Moxl\Xec\Action\Message\Paused;
+use Moxl\Xec\Payload\Packet;
 
 /**
  * This class handle all the outgoing chatstates
@@ -37,6 +39,13 @@ class ChatOwnState
             }
 
             $mc->setTo($to)->request();
+
+            Wrapper::getInstance()->iterate(
+                'chatownstate',
+                (new Packet)->pack(true),
+                user: $this->user,
+                sessionId: $this->user->session->id
+            );
 
             if ($this->_to !== null) {
                 $this->paused($this->_to, $this->_muc);
@@ -66,6 +75,13 @@ class ChatOwnState
         }
 
         $mp->setTo($to)->request();
+
+        Wrapper::getInstance()->iterate(
+            'chatownstate',
+            (new Packet)->pack(false),
+            user: $this->user,
+            sessionId: $this->user->session->id
+        );
     }
 
     public function halt()

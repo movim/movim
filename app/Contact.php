@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Movim\ImageSize;
 use Movim\Jid;
+use Movim\Librairies\VRMHandler;
 use Movim\Route;
 use React\Promise\PromiseInterface;
 use Respect\Validation\Validator;
@@ -22,7 +23,6 @@ class Contact extends Model
     {
         try {
             parent::save($options);
-
         } catch (\Exception $e) {
             // Race condition
         }
@@ -327,6 +327,19 @@ class Contact extends Model
         }
 
         return (new Jid($this->id))->username ?? $this->id;
+    }
+
+    public function getVRMUrlAttribute(): ?string
+    {
+        if ($this->attributes['vrm_file']) {
+            $vrmHandler = new VRMHandler;
+
+            if ($vrmHandler->fromfilename($this->attributes['vrm_file'])) {
+                return $vrmHandler->getUrl();
+            }
+        }
+
+        return null;
     }
 
     public function getAge()

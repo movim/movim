@@ -24,6 +24,7 @@ use Rain\Tpl;
 class Base
 {
     protected array $js = [];     // Contains javascripts
+    protected array $jsModules = []; // Contains javascripts
     protected array $css = [];    // Contains CSS files
     protected $ajax;        // Contains ajax client code
     protected ?string $name = null;
@@ -347,6 +348,14 @@ class Base
     }
 
     /**
+     * @brief returns the list of javascript modules to be loaded for the widget.
+     */
+    public function loadjsmodules(): array
+    {
+        return $this->jsModules;
+    }
+
+    /**
      * @brief Adds a CSS file to this widget.
      */
     protected function addcss(string $filename)
@@ -360,6 +369,14 @@ class Base
     protected function addjs(string $filename)
     {
         $this->js[] = $this->cacheFile($filename);
+    }
+
+    /**
+     * @brief Adds a javascript file to this widget.
+     */
+    protected function addjsmodule(string $filename)
+    {
+        $this->jsModules[] = $this->cacheFile($filename);
     }
 
     /**

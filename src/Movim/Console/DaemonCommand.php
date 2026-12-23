@@ -175,6 +175,7 @@ class DaemonCommand extends Command
             CACHE_PATH,
             PUBLIC_CACHE_PATH,
             PUBLIC_IMAGES_PATH,
+            PUBLIC_VRMS_PATH,
             config('paths.log'),
         ];
         $errors = [];

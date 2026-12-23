@@ -150,6 +150,8 @@ class Handler
             '887777451221e69bc638f4659ecfeffb' => 'Bookmark2', // bookmarks:0
             'c539a0a12da7913eef6b8b5292e31e68' => 'Bookmark2', // bookmarks:1
 
+            '7e2bf7404a6a2a56d42336da2cbfc84f' => 'LiveAvatar',
+
             '1040105fc01bfac8a5ab81324875e382' => 'Presence',
             '362b908ec9432a506f86bed0bae7bbb6' => 'Presence', // TLS
             'a0e8e987b067b6b0470606f4f90d5362' => 'Roster',

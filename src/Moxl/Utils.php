@@ -6,6 +6,7 @@ use App\Identity;
 use App\Post;
 use App\Subscription;
 use Illuminate\Support\Collection;
+use Moxl\Stanza\LiveAvatar;
 
 class Utils
 {
@@ -133,6 +134,8 @@ class Utils
             'urn:xmpp:bookmarks:0+notify',
             'urn:xmpp:bookmarks:1+notify',
             Subscription::PUBLIC_NODE . '+notify',
+
+            LiveAvatar::XMLNS . '+notify',
 
             'eu.siacs.conversations.axolotl.devicelist+notify',
 

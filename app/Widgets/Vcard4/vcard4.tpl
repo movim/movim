@@ -5,7 +5,8 @@
             document.addEventListener('DOMContentLoaded', function dcl() {
                 document.removeEventListener('DOMContentLoaded', dcl, false);
                 MovimWebsocket.attach(function() {
-                    Vcard4_ajaxGetVcard()
+                    Vcard4_ajaxGetVcard();
+                    LiveAvatarConfig_ajaxGet();
                 });
             }, false);
         </script>
@@ -15,4 +16,5 @@
             {$form}
         {/autoescape}
     </div>
+    <div id="liveavatarconfig"></div>
 </div>

@@ -252,6 +252,12 @@ main:not(.enabled) #chat_widget {
     padding-left: 2rem;
 }
 
+#chat_widget .chat_box form ul.list>li.main div textarea::placeholder {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
 #chat_widget .chat_box form ul.list>li.main.edit div textarea {
     padding-left: 5.5rem;
 }

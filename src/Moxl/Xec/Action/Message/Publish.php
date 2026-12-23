@@ -29,6 +29,9 @@ class Publish extends Action
     // OMEMO
     protected $_messageOMEMO;
 
+    // Mood
+    protected ?string $_mood = null;
+
     public function request()
     {
         $messageId = $this->store($this->_id);
@@ -51,7 +54,8 @@ class Publish extends Action
             replyId: $this->_replyid,
             replyTo: $this->_replyto,
             replyQuotedBodyLength: $this->_replyquotedbodylength,
-            messageOMEMO: $this->_messageOMEMO
+            messageOMEMO: $this->_messageOMEMO,
+            mood: $this->_mood
         ));
     }
 
