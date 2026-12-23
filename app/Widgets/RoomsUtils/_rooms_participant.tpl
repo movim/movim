@@ -62,7 +62,7 @@
                                     {$presence->affiliationTxt}
                             </span>
                         {elseif="$presence->mucaffiliation == 'admin'"}
-                            <span class="chip thin" title="{$c->__('affiliation.owner')}">
+                            <span class="chip thin" title="{$c->__('affiliation.admin')}">
                                 <i class="material-symbols icon fill gray">star</i>
                                 {$presence->affiliationTxt}
                             </span>
