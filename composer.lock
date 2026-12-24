@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "e9f1d0e5fa461c7ff0e79726bcefa13b",
+    "content-hash": "a6d31673f5a7ea6c1ac0d5a9594495ed",
     "packages": [
         {
             "name": "awobaz/compoships",
@@ -73,24 +73,24 @@
         },
         {
             "name": "brick/math",
-            "version": "0.14.8",
+            "version": "1.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/brick/math.git",
-                "reference": "63422359a44b7f06cae63c3b429b59e8efcc0629"
+                "reference": "2effe05d2177c451b86c6a073196a4034c02f211"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/brick/math/zipball/63422359a44b7f06cae63c3b429b59e8efcc0629",
-                "reference": "63422359a44b7f06cae63c3b429b59e8efcc0629",
+                "url": "https://api.github.com/repos/brick/math/zipball/2effe05d2177c451b86c6a073196a4034c02f211",
+                "reference": "2effe05d2177c451b86c6a073196a4034c02f211",
                 "shasum": ""
             },
             "require": {
                 "php": "^8.2"
             },
             "require-dev": {
-                "php-coveralls/php-coveralls": "^2.2",
-                "phpstan/phpstan": "2.1.22",
+                "phpstan/phpstan": "2.2.13",
+                "phpstan/phpstan-phpunit": "2.0.18",
                 "phpunit/phpunit": "^11.5"
             },
             "type": "library",
@@ -121,7 +121,7 @@
             ],
             "support": {
                 "issues": "https://github.com/brick/math/issues",
-                "source": "https://github.com/brick/math/tree/0.14.8"
+                "source": "https://github.com/brick/math/tree/1.0.0"
             },
             "funding": [
                 {
@@ -129,21 +129,21 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-02-10T14:33:43+00:00",
-            "published-time": "2026-02-10T14:36:13+00:00"
+            "time": "2026-09-12T10:28:18+00:00",
+            "published-time": "2026-09-12T12:23:30+00:00"
         },
         {
             "name": "cakephp/chronos",
-            "version": "3.5.2",
+            "version": "3.5.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/cakephp/chronos.git",
-                "reference": "14cdc15ced007a71fff2482d2b993223cb0c33a7"
+                "reference": "dc0798ddae2701ab75102960968b7ef8cdd9e347"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/cakephp/chronos/zipball/14cdc15ced007a71fff2482d2b993223cb0c33a7",
-                "reference": "14cdc15ced007a71fff2482d2b993223cb0c33a7",
+                "url": "https://api.github.com/repos/cakephp/chronos/zipball/dc0798ddae2701ab75102960968b7ef8cdd9e347",
+                "reference": "dc0798ddae2701ab75102960968b7ef8cdd9e347",
                 "shasum": ""
             },
             "require": {
@@ -189,21 +189,21 @@
                 "issues": "https://github.com/cakephp/chronos/issues",
                 "source": "https://github.com/cakephp/chronos"
             },
-            "time": "2026-11-27T22:13:13+00:00",
-            "published-time": "2026-11-27T22:13:57+00:00"
+            "time": "2026-12-20T10:32:59+00:00",
+            "published-time": "2026-12-20T10:56:23+00:00"
         },
         {
             "name": "cakephp/collection",
-            "version": "5.4.5",
+            "version": "5.4.6",
             "source": {
                 "type": "git",
                 "url": "https://github.com/cakephp/collection.git",
-                "reference": "2b5a5d149ceefcbdc9fa1ace13c1dd3eef36fbe9"
+                "reference": "16271bd17a267919c80a51e08f34205bc22cef10"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/cakephp/collection/zipball/2b5a5d149ceefcbdc9fa1ace13c1dd3eef36fbe9",
-                "reference": "2b5a5d149ceefcbdc9fa1ace13c1dd3eef36fbe9",
+                "url": "https://api.github.com/repos/cakephp/collection/zipball/16271bd17a267919c80a51e08f34205bc22cef10",
+                "reference": "16271bd17a267919c80a51e08f34205bc22cef10",
                 "shasum": ""
             },
             "require": {
@@ -247,21 +247,21 @@
                 "issues": "https://github.com/cakephp/cakephp/issues",
                 "source": "https://github.com/cakephp/collection"
             },
-            "time": "2026-10-09T16:48:13+00:00",
-            "published-time": "2026-11-22T18:53:55+00:00"
+            "time": "2026-12-18T05:28:19+00:00",
+            "published-time": "2026-12-20T22:02:14+00:00"
         },
         {
             "name": "cakephp/core",
-            "version": "5.4.5",
+            "version": "5.4.6",
             "source": {
                 "type": "git",
                 "url": "https://github.com/cakephp/core.git",
-                "reference": "55c9f6ec8a11f6c946cad5bc6e8da18d6d98ae06"
+                "reference": "869c607a6c97b2808583aa8543a01f602593c465"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/cakephp/core/zipball/55c9f6ec8a11f6c946cad5bc6e8da18d6d98ae06",
-                "reference": "55c9f6ec8a11f6c946cad5bc6e8da18d6d98ae06",
+                "url": "https://api.github.com/repos/cakephp/core/zipball/869c607a6c97b2808583aa8543a01f602593c465",
+                "reference": "869c607a6c97b2808583aa8543a01f602593c465",
                 "shasum": ""
             },
             "require": {
@@ -275,8 +275,10 @@
             },
             "suggest": {
                 "cakephp/cache": "To use Configure::store() and restore().",
+                "cakephp/console": "To use ConsoleApplicationInterface or console plugin interfaces.",
+                "cakephp/container": "To use the `cake` value of `App.container`.",
                 "cakephp/event": "To use PluginApplicationInterface or plugin applications.",
-                "league/container": "To use Container and ServiceProvider classes"
+                "cakephp/http": "To use HttpApplicationInterface or HTTP plugin interfaces."
             },
             "type": "library",
             "extra": {
@@ -315,21 +317,21 @@
                 "issues": "https://github.com/cakephp/cakephp/issues",
                 "source": "https://github.com/cakephp/core"
             },
-            "time": "2026-08-24T11:32:41+00:00",
-            "published-time": "2026-11-22T18:53:51+00:00"
+            "time": "2026-12-17T15:36:32+00:00",
+            "published-time": "2026-12-20T22:02:06+00:00"
         },
         {
             "name": "cakephp/database",
-            "version": "5.4.5",
+            "version": "5.4.6",
             "source": {
                 "type": "git",
                 "url": "https://github.com/cakephp/database.git",
-                "reference": "bdca4b2d116b00399ec71b4cba6e1fcf6a004f90"
+                "reference": "d6f092a9f7f7b16dbe9ff3ac50a78741d0868109"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/cakephp/database/zipball/bdca4b2d116b00399ec71b4cba6e1fcf6a004f90",
-                "reference": "bdca4b2d116b00399ec71b4cba6e1fcf6a004f90",
+                "url": "https://api.github.com/repos/cakephp/database/zipball/d6f092a9f7f7b16dbe9ff3ac50a78741d0868109",
+                "reference": "d6f092a9f7f7b16dbe9ff3ac50a78741d0868109",
                 "shasum": ""
             },
             "require": {
@@ -387,21 +389,21 @@
                 "issues": "https://github.com/cakephp/cakephp/issues",
                 "source": "https://github.com/cakephp/database"
             },
-            "time": "2026-11-17T07:37:48+00:00",
-            "published-time": "2026-11-22T18:54:11+00:00"
+            "time": "2026-12-20T08:44:30+00:00",
+            "published-time": "2026-12-20T22:02:31+00:00"
         },
         {
             "name": "cakephp/datasource",
-            "version": "5.4.5",
+            "version": "5.4.6",
             "source": {
                 "type": "git",
                 "url": "https://github.com/cakephp/datasource.git",
-                "reference": "2489db4370823600e49dbad5c553472c7c407c2d"
+                "reference": "7d24c40b8665df8411c3667cf3c7fc19c2df8512"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/cakephp/datasource/zipball/2489db4370823600e49dbad5c553472c7c407c2d",
-                "reference": "2489db4370823600e49dbad5c553472c7c407c2d",
+                "url": "https://api.github.com/repos/cakephp/datasource/zipball/7d24c40b8665df8411c3667cf3c7fc19c2df8512",
+                "reference": "7d24c40b8665df8411c3667cf3c7fc19c2df8512",
                 "shasum": ""
             },
             "require": {
@@ -415,7 +417,8 @@
                 "cakephp/cache": "^5.4.0"
             },
             "suggest": {
-                "cakephp/cache": "If you decide to use Query caching."
+                "cakephp/cache": "If you decide to use Query caching.",
+                "cakephp/database": "To use the ConnectionManager default className or database-backed datasources."
             },
             "type": "library",
             "extra": {
@@ -453,21 +456,21 @@
                 "issues": "https://github.com/cakephp/cakephp/issues",
                 "source": "https://github.com/cakephp/datasource"
             },
-            "time": "2026-11-13T15:47:30+00:00",
-            "published-time": "2026-11-22T18:54:20+00:00"
+            "time": "2026-12-20T08:44:30+00:00",
+            "published-time": "2026-12-20T22:02:40+00:00"
         },
         {
             "name": "cakephp/event",
-            "version": "5.4.5",
+            "version": "5.4.6",
             "source": {
                 "type": "git",
                 "url": "https://github.com/cakephp/event.git",
-                "reference": "6dc5fa98e26408cce41ccd7cc19c753754cc11af"
+                "reference": "0747e1e05da70a77b1459da4feb12a0122a8c874"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/cakephp/event/zipball/6dc5fa98e26408cce41ccd7cc19c753754cc11af",
-                "reference": "6dc5fa98e26408cce41ccd7cc19c753754cc11af",
+                "url": "https://api.github.com/repos/cakephp/event/zipball/0747e1e05da70a77b1459da4feb12a0122a8c874",
+                "reference": "0747e1e05da70a77b1459da4feb12a0122a8c874",
                 "shasum": ""
             },
             "require": {
@@ -509,21 +512,21 @@
                 "issues": "https://github.com/cakephp/cakephp/issues",
                 "source": "https://github.com/cakephp/event"
             },
-            "time": "2026-10-09T16:48:13+00:00",
-            "published-time": "2026-11-22T18:54:27+00:00"
+            "time": "2026-12-18T18:27:49+00:00",
+            "published-time": "2026-12-20T22:02:47+00:00"
         },
         {
             "name": "cakephp/utility",
-            "version": "5.4.5",
+            "version": "5.4.6",
             "source": {
                 "type": "git",
                 "url": "https://github.com/cakephp/utility.git",
-                "reference": "bc60a49daac4fdf05bcd3203873055b4669ac364"
+                "reference": "78d67049760695ce021120178a8da057b4f5749c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/cakephp/utility/zipball/bc60a49daac4fdf05bcd3203873055b4669ac364",
-                "reference": "bc60a49daac4fdf05bcd3203873055b4669ac364",
+                "url": "https://api.github.com/repos/cakephp/utility/zipball/78d67049760695ce021120178a8da057b4f5749c",
+                "reference": "78d67049760695ce021120178a8da057b4f5749c",
                 "shasum": ""
             },
             "require": {
@@ -575,8 +578,8 @@
                 "issues": "https://github.com/cakephp/cakephp/issues",
                 "source": "https://github.com/cakephp/utility"
             },
-            "time": "2026-11-13T15:48:05+00:00",
-            "published-time": "2026-11-22T18:55:21+00:00"
+            "time": "2026-12-18T18:27:49+00:00",
+            "published-time": "2026-12-20T22:03:42+00:00"
         },
         {
             "name": "carbonphp/carbon-doctrine-types",
@@ -652,6 +655,71 @@
             ],
             "time": "2026-09-06T14:11:38+00:00",
             "published-time": "2026-09-06T14:15:00+00:00"
+        },
+        {
+            "name": "cboden/ratchet",
+            "version": "0.4.x-dev",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/ratchetphp/Ratchet.git",
+                "reference": "e621c6c40bf684bbbb877102416ad5303d05a9cc"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/ratchetphp/Ratchet/zipball/e621c6c40bf684bbbb877102416ad5303d05a9cc",
+                "reference": "e621c6c40bf684bbbb877102416ad5303d05a9cc",
+                "shasum": ""
+            },
+            "require": {
+                "guzzlehttp/psr7": "^1.7|^2.0",
+                "php": ">=5.4.2",
+                "ratchet/rfc6455": "^0.4.0 | ^0.3.1",
+                "react/event-loop": "^1.0 || ^0.5 || ^0.4",
+                "react/socket": "^1.0 || ^0.8 || ^0.7 || ^0.6 || ^0.5",
+                "symfony/http-foundation": "^2.6|^3.0|^4.0|^5.0|^6.0|^7.0|^8.0",
+                "symfony/routing": "^2.6|^3.0|^4.0|^5.0|^6.0|^7.0|^8.0"
+            },
+            "require-dev": {
+                "phpunit/phpunit": "^9.6 || ^8.5 || ^5.7 || ^4.8.36"
+            },
+            "default-branch": true,
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "Ratchet\\": "src/Ratchet"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Chris Boden",
+                    "email": "cboden@gmail.com",
+                    "role": "Developer"
+                },
+                {
+                    "name": "Matt Bonneau",
+                    "role": "Developer"
+                }
+            ],
+            "description": "PHP WebSocket library",
+            "homepage": "http://socketo.me",
+            "keywords": [
+                "Ratchet",
+                "WebSockets",
+                "server",
+                "sockets",
+                "websocket"
+            ],
+            "support": {
+                "chat": "https://gitter.im/reactphp/reactphp",
+                "issues": "https://github.com/ratchetphp/Ratchet/issues",
+                "source": "https://github.com/ratchetphp/Ratchet/tree/0.4.x"
+            },
+            "time": "2026-06-14T13:01:18+00:00",
+            "published-time": "2026-06-14T13:01:22+00:00"
         },
         {
             "name": "cocur/slugify",
@@ -2054,32 +2122,33 @@
         },
         {
             "name": "illuminate/bus",
-            "version": "v12.77.0",
+            "version": "v13.49.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/illuminate/bus.git",
-                "reference": "9e70f409c744e0ba6b301fa608bb5b3c8c38669a"
+                "reference": "75692065c25b54d15be9cd0863ec038fb8a0706d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/illuminate/bus/zipball/9e70f409c744e0ba6b301fa608bb5b3c8c38669a",
-                "reference": "9e70f409c744e0ba6b301fa608bb5b3c8c38669a",
+                "url": "https://api.github.com/repos/illuminate/bus/zipball/75692065c25b54d15be9cd0863ec038fb8a0706d",
+                "reference": "75692065c25b54d15be9cd0863ec038fb8a0706d",
                 "shasum": ""
             },
             "require": {
-                "illuminate/collections": "^12.0",
-                "illuminate/contracts": "^12.0",
-                "illuminate/pipeline": "^12.0",
-                "illuminate/support": "^12.0",
-                "php": "^8.2"
+                "illuminate/collections": "^13.0",
+                "illuminate/conditionable": "^13.0",
+                "illuminate/contracts": "^13.0",
+                "illuminate/pipeline": "^13.0",
+                "illuminate/support": "^13.0",
+                "php": "^8.3"
             },
             "suggest": {
-                "illuminate/queue": "Required to use closures when chaining jobs (^12.0)."
+                "illuminate/queue": "Required to use closures when chaining jobs (^13.0)."
             },
             "type": "library",
             "extra": {
                 "branch-alias": {
-                    "dev-master": "12.x-dev"
+                    "dev-master": "13.0.x-dev"
                 }
             },
             "autoload": {
@@ -2103,40 +2172,40 @@
                 "issues": "https://github.com/laravel/framework/issues",
                 "source": "https://github.com/laravel/framework"
             },
-            "time": "2026-03-09T13:55:34+00:00",
-            "published-time": "2026-12-10T17:29:56+00:00"
+            "time": "2026-12-21T15:29:46+00:00",
+            "published-time": "2026-12-22T15:23:59+00:00"
         },
         {
             "name": "illuminate/collections",
-            "version": "v12.77.0",
+            "version": "v13.49.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/illuminate/collections.git",
-                "reference": "d49d5f78987fefa4fee2cef26b709e241a1732f9"
+                "reference": "9be90792ef3ca47d16780c4e85bc900632fd48dd"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/illuminate/collections/zipball/d49d5f78987fefa4fee2cef26b709e241a1732f9",
-                "reference": "d49d5f78987fefa4fee2cef26b709e241a1732f9",
+                "url": "https://api.github.com/repos/illuminate/collections/zipball/9be90792ef3ca47d16780c4e85bc900632fd48dd",
+                "reference": "9be90792ef3ca47d16780c4e85bc900632fd48dd",
                 "shasum": ""
             },
             "require": {
-                "illuminate/conditionable": "^12.0",
-                "illuminate/contracts": "^12.0",
-                "illuminate/macroable": "^12.0",
-                "php": "^8.2",
-                "symfony/polyfill-php83": "^1.33",
-                "symfony/polyfill-php84": "^1.33",
-                "symfony/polyfill-php85": "^1.33"
+                "illuminate/conditionable": "^13.0",
+                "illuminate/contracts": "^13.0",
+                "illuminate/macroable": "^13.0",
+                "php": "^8.3",
+                "symfony/polyfill-php84": "^1.36",
+                "symfony/polyfill-php85": "^1.36",
+                "symfony/polyfill-php86": "^1.36"
             },
             "suggest": {
-                "illuminate/http": "Required to convert collections to API resources (^12.0).",
-                "symfony/var-dumper": "Required to use the dump method (^7.2)."
+                "illuminate/http": "Required to convert collections to API resources (^13.0).",
+                "symfony/var-dumper": "Required to use the dump method (^7.4 || ^8.0)."
             },
             "type": "library",
             "extra": {
                 "branch-alias": {
-                    "dev-master": "12.x-dev"
+                    "dev-master": "13.0.x-dev"
                 }
             },
             "autoload": {
@@ -2164,30 +2233,30 @@
                 "issues": "https://github.com/laravel/framework/issues",
                 "source": "https://github.com/laravel/framework"
             },
-            "time": "2026-12-09T16:16:14+00:00",
-            "published-time": "2026-12-10T17:30:00+00:00"
+            "time": "2026-12-21T15:29:46+00:00",
+            "published-time": "2026-12-22T15:24:04+00:00"
         },
         {
             "name": "illuminate/conditionable",
-            "version": "v12.77.0",
+            "version": "v13.49.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/illuminate/conditionable.git",
-                "reference": "ec677967c1f2faf90b8428919124d2184a4c9b49"
+                "reference": "19dceb3868ceae88b68835b30d26af9c24c78882"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/illuminate/conditionable/zipball/ec677967c1f2faf90b8428919124d2184a4c9b49",
-                "reference": "ec677967c1f2faf90b8428919124d2184a4c9b49",
+                "url": "https://api.github.com/repos/illuminate/conditionable/zipball/19dceb3868ceae88b68835b30d26af9c24c78882",
+                "reference": "19dceb3868ceae88b68835b30d26af9c24c78882",
                 "shasum": ""
             },
             "require": {
-                "php": "^8.2"
+                "php": "^8.3"
             },
             "type": "library",
             "extra": {
                 "branch-alias": {
-                    "dev-master": "12.x-dev"
+                    "dev-master": "13.0.x-dev"
                 }
             },
             "autoload": {
@@ -2211,33 +2280,33 @@
                 "issues": "https://github.com/laravel/framework/issues",
                 "source": "https://github.com/laravel/framework"
             },
-            "time": "2025-05-13T15:08:45+00:00",
-            "published-time": "2026-12-10T17:30:01+00:00"
+            "time": "2026-12-14T15:38:21+00:00",
+            "published-time": "2026-12-22T15:24:06+00:00"
         },
         {
             "name": "illuminate/container",
-            "version": "v12.77.0",
+            "version": "v13.49.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/illuminate/container.git",
-                "reference": "9abe9dba6b3f5220205ce143069c975a601e4294"
+                "reference": "96cd9ba66d06d417141d5b9481852e826f04f228"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/illuminate/container/zipball/9abe9dba6b3f5220205ce143069c975a601e4294",
-                "reference": "9abe9dba6b3f5220205ce143069c975a601e4294",
+                "url": "https://api.github.com/repos/illuminate/container/zipball/96cd9ba66d06d417141d5b9481852e826f04f228",
+                "reference": "96cd9ba66d06d417141d5b9481852e826f04f228",
                 "shasum": ""
             },
             "require": {
-                "illuminate/contracts": "^12.0",
-                "illuminate/reflection": "^12.0",
-                "php": "^8.2",
-                "psr/container": "^1.1.1|^2.0.1",
-                "symfony/polyfill-php84": "^1.33",
-                "symfony/polyfill-php85": "^1.33"
+                "illuminate/contracts": "^13.0",
+                "illuminate/reflection": "^13.0",
+                "php": "^8.3",
+                "psr/container": "^1.1.1 || ^2.0.1",
+                "symfony/polyfill-php84": "^1.36",
+                "symfony/polyfill-php85": "^1.36"
             },
             "provide": {
-                "psr/container-implementation": "1.1|2.0"
+                "psr/container-implementation": "1.1 || 2.0"
             },
             "suggest": {
                 "illuminate/auth": "Required to use the Auth attribute",
@@ -2250,7 +2319,7 @@
             "type": "library",
             "extra": {
                 "branch-alias": {
-                    "dev-master": "12.x-dev"
+                    "dev-master": "13.0.x-dev"
                 }
             },
             "autoload": {
@@ -2274,32 +2343,32 @@
                 "issues": "https://github.com/laravel/framework/issues",
                 "source": "https://github.com/laravel/framework"
             },
-            "time": "2026-03-16T14:05:01+00:00",
-            "published-time": "2026-12-10T17:30:09+00:00"
+            "time": "2026-12-21T15:12:47+00:00",
+            "published-time": "2026-12-22T15:24:16+00:00"
         },
         {
             "name": "illuminate/contracts",
-            "version": "v12.77.0",
+            "version": "v13.49.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/illuminate/contracts.git",
-                "reference": "c16fd7ba7d8e6b8f336639ceb6b7e1ff6ed0efb5"
+                "reference": "6859c4b96f26a2561f94b4b5e034cd827848e3b2"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/illuminate/contracts/zipball/c16fd7ba7d8e6b8f336639ceb6b7e1ff6ed0efb5",
-                "reference": "c16fd7ba7d8e6b8f336639ceb6b7e1ff6ed0efb5",
+                "url": "https://api.github.com/repos/illuminate/contracts/zipball/6859c4b96f26a2561f94b4b5e034cd827848e3b2",
+                "reference": "6859c4b96f26a2561f94b4b5e034cd827848e3b2",
                 "shasum": ""
             },
             "require": {
-                "php": "^8.2",
-                "psr/container": "^1.1.1|^2.0.1",
-                "psr/simple-cache": "^1.0|^2.0|^3.0"
+                "php": "^8.3",
+                "psr/container": "^1.1.1 || ^2.0.1",
+                "psr/simple-cache": "^1.0 || ^2.0 || ^3.0"
             },
             "type": "library",
             "extra": {
                 "branch-alias": {
-                    "dev-master": "12.x-dev"
+                    "dev-master": "13.0.x-dev"
                 }
             },
             "autoload": {
@@ -2323,51 +2392,52 @@
                 "issues": "https://github.com/laravel/framework/issues",
                 "source": "https://github.com/laravel/framework"
             },
-            "time": "2026-06-09T13:20:54+00:00",
-            "published-time": "2026-12-10T17:30:10+00:00"
+            "time": "2026-12-14T15:36:58+00:00",
+            "published-time": "2026-12-22T15:24:17+00:00"
         },
         {
             "name": "illuminate/database",
-            "version": "v12.77.0",
+            "version": "v13.49.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/illuminate/database.git",
-                "reference": "190b65fe084654d8324354c76e862de65f45ed2b"
+                "reference": "6c468923d78ff4aefc9288e931e5e2f7da5e7a34"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/illuminate/database/zipball/190b65fe084654d8324354c76e862de65f45ed2b",
-                "reference": "190b65fe084654d8324354c76e862de65f45ed2b",
+                "url": "https://api.github.com/repos/illuminate/database/zipball/6c468923d78ff4aefc9288e931e5e2f7da5e7a34",
+                "reference": "6c468923d78ff4aefc9288e931e5e2f7da5e7a34",
                 "shasum": ""
             },
             "require": {
-                "brick/math": "^0.11|^0.12|^0.13|^0.14",
+                "brick/math": "^0.14.2 || ^0.15 || ^0.16 || ^0.17 || ^0.18 || ^0.19 || ^0.20 || ^1.0",
                 "ext-pdo": "*",
-                "illuminate/collections": "^12.0",
-                "illuminate/container": "^12.0",
-                "illuminate/contracts": "^12.0",
-                "illuminate/macroable": "^12.0",
-                "illuminate/support": "^12.0",
-                "laravel/serializable-closure": "^1.3|^2.0",
-                "php": "^8.2",
-                "symfony/polyfill-php83": "^1.33",
-                "symfony/polyfill-php84": "^1.34",
-                "symfony/polyfill-php85": "^1.34"
+                "illuminate/collections": "^13.0",
+                "illuminate/conditionable": "^13.0",
+                "illuminate/container": "^13.0",
+                "illuminate/contracts": "^13.0",
+                "illuminate/macroable": "^13.0",
+                "illuminate/support": "^13.0",
+                "laravel/serializable-closure": "^2.0.10",
+                "php": "^8.3",
+                "symfony/polyfill-php84": "^1.36",
+                "symfony/polyfill-php85": "^1.36",
+                "symfony/polyfill-php86": "^1.36"
             },
             "suggest": {
                 "ext-filter": "Required to use the Postgres database driver.",
                 "fakerphp/faker": "Required to use the eloquent factory builder (^1.24).",
-                "illuminate/console": "Required to use the database commands (^12.0).",
-                "illuminate/events": "Required to use the observers with Eloquent (^12.0).",
-                "illuminate/filesystem": "Required to use the migrations (^12.0).",
-                "illuminate/http": "Required to convert Eloquent models to API resources (^12.0).",
-                "illuminate/pagination": "Required to paginate the result set (^12.0).",
-                "symfony/finder": "Required to use Eloquent model factories (^7.2)."
+                "illuminate/console": "Required to use the database commands (^13.0).",
+                "illuminate/events": "Required to use the observers with Eloquent (^13.0).",
+                "illuminate/filesystem": "Required to use the migrations (^13.0).",
+                "illuminate/http": "Required to convert Eloquent models to API resources (^13.0).",
+                "illuminate/pagination": "Required to paginate the result set (^13.0).",
+                "symfony/finder": "Required to use Eloquent model factories (^7.4 || ^8.0)."
             },
             "type": "library",
             "extra": {
                 "branch-alias": {
-                    "dev-master": "12.x-dev"
+                    "dev-master": "13.0.x-dev"
                 }
             },
             "autoload": {
@@ -2397,36 +2467,37 @@
                 "issues": "https://github.com/laravel/framework/issues",
                 "source": "https://github.com/laravel/framework"
             },
-            "time": "2026-12-10T16:49:25+00:00",
-            "published-time": "2026-12-10T17:30:15+00:00"
+            "time": "2026-12-22T14:49:12+00:00",
+            "published-time": "2026-12-22T15:24:24+00:00"
         },
         {
             "name": "illuminate/events",
-            "version": "v12.77.0",
+            "version": "v13.49.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/illuminate/events.git",
-                "reference": "ff22aa6017bdbd90ace660f50638ed9c580ba555"
+                "reference": "3ab8453e0f5cb4922a20c3f6bfef0c67f98aac83"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/illuminate/events/zipball/ff22aa6017bdbd90ace660f50638ed9c580ba555",
-                "reference": "ff22aa6017bdbd90ace660f50638ed9c580ba555",
+                "url": "https://api.github.com/repos/illuminate/events/zipball/3ab8453e0f5cb4922a20c3f6bfef0c67f98aac83",
+                "reference": "3ab8453e0f5cb4922a20c3f6bfef0c67f98aac83",
                 "shasum": ""
             },
             "require": {
-                "illuminate/bus": "^12.0",
-                "illuminate/collections": "^12.0",
-                "illuminate/container": "^12.0",
-                "illuminate/contracts": "^12.0",
-                "illuminate/macroable": "^12.0",
-                "illuminate/support": "^12.0",
-                "php": "^8.2"
+                "illuminate/bus": "^13.0",
+                "illuminate/collections": "^13.0",
+                "illuminate/container": "^13.0",
+                "illuminate/contracts": "^13.0",
+                "illuminate/macroable": "^13.0",
+                "illuminate/reflection": "^13.0",
+                "illuminate/support": "^13.0",
+                "php": "^8.3"
             },
             "type": "library",
             "extra": {
                 "branch-alias": {
-                    "dev-master": "12.x-dev"
+                    "dev-master": "13.0.x-dev"
                 }
             },
             "autoload": {
@@ -2453,21 +2524,21 @@
                 "issues": "https://github.com/laravel/framework/issues",
                 "source": "https://github.com/laravel/framework"
             },
-            "time": "2026-03-05T16:20:14+00:00",
-            "published-time": "2026-12-10T17:30:19+00:00"
+            "time": "2026-12-18T15:30:36+00:00",
+            "published-time": "2026-12-22T15:24:30+00:00"
         },
         {
             "name": "illuminate/macroable",
-            "version": "v12.77.0",
+            "version": "v13.49.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/illuminate/macroable.git",
-                "reference": "e295d62d89dcdb87e2b1bd70dd14d074a0ed73cc"
+                "reference": "8565f7a15a46d8a810e2c9d8988c5d47bbe8e52a"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/illuminate/macroable/zipball/e295d62d89dcdb87e2b1bd70dd14d074a0ed73cc",
-                "reference": "e295d62d89dcdb87e2b1bd70dd14d074a0ed73cc",
+                "url": "https://api.github.com/repos/illuminate/macroable/zipball/8565f7a15a46d8a810e2c9d8988c5d47bbe8e52a",
+                "reference": "8565f7a15a46d8a810e2c9d8988c5d47bbe8e52a",
                 "shasum": ""
             },
             "require": {
@@ -2476,7 +2547,7 @@
             "type": "library",
             "extra": {
                 "branch-alias": {
-                    "dev-master": "12.x-dev"
+                    "dev-master": "13.0.x-dev"
                 }
             },
             "autoload": {
@@ -2500,36 +2571,37 @@
                 "issues": "https://github.com/laravel/framework/issues",
                 "source": "https://github.com/laravel/framework"
             },
-            "time": "2026-03-30T19:05:19+00:00",
-            "published-time": "2026-12-10T17:30:29+00:00"
+            "time": "2026-12-14T15:38:21+00:00",
+            "published-time": "2026-12-22T15:24:43+00:00"
         },
         {
             "name": "illuminate/pipeline",
-            "version": "v12.77.0",
+            "version": "v13.49.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/illuminate/pipeline.git",
-                "reference": "b6a14c20d69a44bf0a6fba664a00d23ca71770ee"
+                "reference": "e62e546b0676c00c67cd2d285200ce847402e780"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/illuminate/pipeline/zipball/b6a14c20d69a44bf0a6fba664a00d23ca71770ee",
-                "reference": "b6a14c20d69a44bf0a6fba664a00d23ca71770ee",
+                "url": "https://api.github.com/repos/illuminate/pipeline/zipball/e62e546b0676c00c67cd2d285200ce847402e780",
+                "reference": "e62e546b0676c00c67cd2d285200ce847402e780",
                 "shasum": ""
             },
             "require": {
-                "illuminate/contracts": "^12.0",
-                "illuminate/macroable": "^12.0",
-                "illuminate/support": "^12.0",
-                "php": "^8.2"
+                "illuminate/conditionable": "^13.0",
+                "illuminate/contracts": "^13.0",
+                "illuminate/macroable": "^13.0",
+                "illuminate/support": "^13.0",
+                "php": "^8.3"
             },
             "suggest": {
-                "illuminate/database": "Required to use database transactions (^12.0)."
+                "illuminate/database": "Required to use database transactions (^13.0)."
             },
             "type": "library",
             "extra": {
                 "branch-alias": {
-                    "dev-master": "12.x-dev"
+                    "dev-master": "13.0.x-dev"
                 }
             },
             "autoload": {
@@ -2553,32 +2625,32 @@
                 "issues": "https://github.com/laravel/framework/issues",
                 "source": "https://github.com/laravel/framework"
             },
-            "time": "2025-08-20T13:36:50+00:00",
-            "published-time": "2026-12-10T17:30:38+00:00"
+            "time": "2026-12-14T15:38:21+00:00",
+            "published-time": "2026-12-22T15:24:54+00:00"
         },
         {
             "name": "illuminate/reflection",
-            "version": "v12.77.0",
+            "version": "v13.49.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/illuminate/reflection.git",
-                "reference": "348cf5da9de89b596d7723be6425fb048e2bf4bb"
+                "reference": "64ad175d5ecc33d413c10869f76b68315c4e8cf3"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/illuminate/reflection/zipball/348cf5da9de89b596d7723be6425fb048e2bf4bb",
-                "reference": "348cf5da9de89b596d7723be6425fb048e2bf4bb",
+                "url": "https://api.github.com/repos/illuminate/reflection/zipball/64ad175d5ecc33d413c10869f76b68315c4e8cf3",
+                "reference": "64ad175d5ecc33d413c10869f76b68315c4e8cf3",
                 "shasum": ""
             },
             "require": {
-                "illuminate/collections": "^12.0",
-                "illuminate/contracts": "^12.0",
-                "php": "^8.2"
+                "illuminate/collections": "^13.0",
+                "illuminate/contracts": "^13.0",
+                "php": "^8.3"
             },
             "type": "library",
             "extra": {
                 "branch-alias": {
-                    "dev-master": "12.x-dev"
+                    "dev-master": "13.0.x-dev"
                 }
             },
             "autoload": {
@@ -2605,21 +2677,21 @@
                 "issues": "https://github.com/laravel/framework/issues",
                 "source": "https://github.com/laravel/framework"
             },
-            "time": "2026-02-25T15:25:18+00:00",
-            "published-time": "2026-12-10T17:30:41+00:00"
+            "time": "2026-12-18T15:30:36+00:00",
+            "published-time": "2026-12-22T15:25:00+00:00"
         },
         {
             "name": "illuminate/support",
-            "version": "v12.77.0",
+            "version": "v13.49.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/illuminate/support.git",
-                "reference": "53c8aa169e682202ccd473d691eeb6df37dd31c8"
+                "reference": "e5eced58f1b7c1f63e80bd675e6525aaa5f79d31"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/illuminate/support/zipball/53c8aa169e682202ccd473d691eeb6df37dd31c8",
-                "reference": "53c8aa169e682202ccd473d691eeb6df37dd31c8",
+                "url": "https://api.github.com/repos/illuminate/support/zipball/e5eced58f1b7c1f63e80bd675e6525aaa5f79d31",
+                "reference": "e5eced58f1b7c1f63e80bd675e6525aaa5f79d31",
                 "shasum": ""
             },
             "require": {
@@ -2627,15 +2699,14 @@
                 "ext-ctype": "*",
                 "ext-filter": "*",
                 "ext-mbstring": "*",
-                "illuminate/collections": "^12.0",
-                "illuminate/conditionable": "^12.0",
-                "illuminate/contracts": "^12.0",
-                "illuminate/macroable": "^12.0",
-                "illuminate/reflection": "^12.0",
+                "illuminate/collections": "^13.0",
+                "illuminate/conditionable": "^13.0",
+                "illuminate/contracts": "^13.0",
+                "illuminate/macroable": "^13.0",
+                "illuminate/reflection": "^13.0",
                 "nesbot/carbon": "^3.8.4",
-                "php": "^8.2",
-                "symfony/polyfill-php83": "^1.33",
-                "symfony/polyfill-php85": "^1.33",
+                "php": "^8.3",
+                "symfony/polyfill-php85": "^1.36",
                 "voku/portable-ascii": "^2.0.2"
             },
             "conflict": {
@@ -2645,20 +2716,20 @@
                 "spatie/once": "*"
             },
             "suggest": {
-                "illuminate/filesystem": "Required to use the Composer class (^12.0).",
-                "laravel/serializable-closure": "Required to use the once function (^1.3|^2.0).",
+                "illuminate/filesystem": "Required to use the Composer class (^13.0).",
+                "laravel/serializable-closure": "Required to use the once function (^2.0.10).",
                 "league/commonmark": "Required to use Str::markdown() and Stringable::markdown() (^2.7).",
-                "league/uri": "Required to use the Uri class (^7.5.1).",
+                "league/uri": "Required to use the Uri class (^7.6).",
                 "ramsey/uuid": "Required to use Str::uuid() (^4.7).",
-                "symfony/process": "Required to use the Composer class (^7.2).",
-                "symfony/uid": "Required to use Str::ulid() (^7.2).",
-                "symfony/var-dumper": "Required to use the dd function (^7.2).",
+                "symfony/process": "Required to use the Composer class (^7.4 || ^8.0).",
+                "symfony/uid": "Required to use Str::ulid() (^7.4 || ^8.0).",
+                "symfony/var-dumper": "Required to use the dd function (^7.4 || ^8.0).",
                 "vlucas/phpdotenv": "Required to use the Env class and env helper (^5.6.1)."
             },
             "type": "library",
             "extra": {
                 "branch-alias": {
-                    "dev-master": "12.x-dev"
+                    "dev-master": "13.0.x-dev"
                 }
             },
             "autoload": {
@@ -2686,8 +2757,8 @@
                 "issues": "https://github.com/laravel/framework/issues",
                 "source": "https://github.com/laravel/framework"
             },
-            "time": "2026-12-01T16:53:23+00:00",
-            "published-time": "2026-12-10T17:30:53+00:00"
+            "time": "2026-12-22T15:07:00+00:00",
+            "published-time": "2026-12-22T15:25:12+00:00"
         },
         {
             "name": "laravel/serializable-closure",
@@ -2752,17 +2823,82 @@
             "published-time": "2026-11-10T16:11:08+00:00"
         },
         {
-            "name": "league/commonmark",
-            "version": "2.10.15",
+            "name": "lcobucci/clock",
+            "version": "3.7.0",
             "source": {
                 "type": "git",
-                "url": "https://github.com/thephpleague/commonmark.git",
-                "reference": "6834fd5fd833f721fdfe2786b91a06516a47acd9"
+                "url": "https://github.com/lcobucci/clock.git",
+                "reference": "f7739b066e14fe528a586f02aa22d4b2ba2acb38"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/thephpleague/commonmark/zipball/6834fd5fd833f721fdfe2786b91a06516a47acd9",
-                "reference": "6834fd5fd833f721fdfe2786b91a06516a47acd9",
+                "url": "https://api.github.com/repos/lcobucci/clock/zipball/f7739b066e14fe528a586f02aa22d4b2ba2acb38",
+                "reference": "f7739b066e14fe528a586f02aa22d4b2ba2acb38",
+                "shasum": ""
+            },
+            "require": {
+                "php": "~8.4.0 || ~8.5.0 || ~8.6.0",
+                "psr/clock": "^1.0"
+            },
+            "provide": {
+                "psr/clock-implementation": "1.0"
+            },
+            "require-dev": {
+                "infection/infection": "^0.35.8",
+                "lcobucci/coding-standard": "^12.1",
+                "phpstan/extension-installer": "^1.4.3",
+                "phpstan/phpstan": "^2.3.4",
+                "phpstan/phpstan-deprecation-rules": "^2.0.5",
+                "phpstan/phpstan-phpunit": "^2.1.1",
+                "phpstan/phpstan-strict-rules": "^2.1",
+                "phpunit/phpunit": "^13.4.5"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "Lcobucci\\Clock\\": "src"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Luís Cobucci",
+                    "email": "lcobucci@gmail.com"
+                }
+            ],
+            "description": "Yet another clock abstraction",
+            "support": {
+                "issues": "https://github.com/lcobucci/clock/issues",
+                "source": "https://github.com/lcobucci/clock/tree/3.7.0"
+            },
+            "funding": [
+                {
+                    "url": "https://github.com/lcobucci",
+                    "type": "github"
+                },
+                {
+                    "url": "https://www.patreon.com/lcobucci",
+                    "type": "patreon"
+                }
+            ],
+            "time": "2026-11-01T20:20:04+00:00",
+            "published-time": "2026-11-01T20:21:16+00:00"
+        },
+        {
+            "name": "league/commonmark",
+            "version": "2.11.2",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/thephpleague/commonmark.git",
+                "reference": "e1721303431039810a04f0adab57fa1f84524bd7"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/thephpleague/commonmark/zipball/e1721303431039810a04f0adab57fa1f84524bd7",
+                "reference": "e1721303431039810a04f0adab57fa1f84524bd7",
                 "shasum": ""
             },
             "require": {
@@ -2799,7 +2935,7 @@
             "type": "library",
             "extra": {
                 "branch-alias": {
-                    "dev-main": "2.11-dev"
+                    "dev-main": "2.12-dev"
                 }
             },
             "autoload": {
@@ -2852,8 +2988,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-18T04:09:16+00:00",
-            "published-time": "2026-12-18T04:16:28+00:00"
+            "time": "2026-12-23T22:35:43+00:00",
+            "published-time": "2026-12-23T22:37:23+00:00"
         },
         {
             "name": "league/config",
@@ -3210,16 +3346,16 @@
         },
         {
             "name": "nesbot/carbon",
-            "version": "3.16.0",
+            "version": "3.16.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/CarbonPHP/carbon.git",
-                "reference": "17cc63d03fd9ccef4e72e5c6f9bfe884f3d3467c"
+                "reference": "c4507bf22f272f3d632e77322a5e17a86f1de766"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/CarbonPHP/carbon/zipball/17cc63d03fd9ccef4e72e5c6f9bfe884f3d3467c",
-                "reference": "17cc63d03fd9ccef4e72e5c6f9bfe884f3d3467c",
+                "url": "https://api.github.com/repos/CarbonPHP/carbon/zipball/c4507bf22f272f3d632e77322a5e17a86f1de766",
+                "reference": "c4507bf22f272f3d632e77322a5e17a86f1de766",
                 "shasum": ""
             },
             "require": {
@@ -3308,8 +3444,8 @@
                     "type": "opencollective"
                 }
             ],
-            "time": "2026-12-17T21:43:21+00:00",
-            "published-time": "2026-12-17T21:57:37+00:00"
+            "time": "2026-12-21T21:25:25+00:00",
+            "published-time": "2026-12-21T21:38:54+00:00"
         },
         {
             "name": "nette/schema",
@@ -3657,20 +3793,20 @@
         },
         {
             "name": "php-http/discovery",
-            "version": "1.21.0",
+            "version": "1.22.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/php-http/discovery.git",
-                "reference": "ada129ac8a187eadcd9ebaaa48ff6f989bd179f6"
+                "reference": "8fdd81fe05de32d28b33391771124a6080f6b8ce"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/php-http/discovery/zipball/ada129ac8a187eadcd9ebaaa48ff6f989bd179f6",
-                "reference": "ada129ac8a187eadcd9ebaaa48ff6f989bd179f6",
+                "url": "https://api.github.com/repos/php-http/discovery/zipball/8fdd81fe05de32d28b33391771124a6080f6b8ce",
+                "reference": "8fdd81fe05de32d28b33391771124a6080f6b8ce",
                 "shasum": ""
             },
             "require": {
-                "composer-plugin-api": "^1.0|^2.0",
+                "composer-plugin-api": "^1.0 || ^2.2",
                 "php": "^7.1 || ^8.0"
             },
             "conflict": {
@@ -3685,11 +3821,9 @@
                 "psr/http-message-implementation": "*"
             },
             "require-dev": {
-                "composer/composer": "^1.0.2|^2.0",
+                "composer/composer": "^2.2.27",
                 "php-http/httplug": "^1.0 || ^2.0",
                 "php-http/message-factory": "^1.0",
-                "phpspec/phpspec": "^5.1 || ^6.1 || ^7.3 || ^8.0",
-                "sebastian/comparator": "^3.0.5 || ^4.0.8",
                 "symfony/phpunit-bridge": "^6.4.4 || ^7.0.1 || ^8.0"
             },
             "type": "composer-plugin",
@@ -3729,10 +3863,10 @@
             ],
             "support": {
                 "issues": "https://github.com/php-http/discovery/issues",
-                "source": "https://github.com/php-http/discovery/tree/1.21.0"
+                "source": "https://github.com/php-http/discovery/tree/1.22.0"
             },
-            "time": "2026-11-29T13:21:59+00:00",
-            "published-time": "2026-11-29T13:22:22+00:00"
+            "time": "2026-12-22T15:19:57+00:00",
+            "published-time": "2026-12-22T15:21:17+00:00"
         },
         {
             "name": "php-http/httplug",
@@ -3920,73 +4054,6 @@
             ],
             "time": "2026-08-24T00:54:40+00:00",
             "published-time": "2026-08-24T01:09:05+00:00"
-        },
-        {
-            "name": "plesk/ratchetphp",
-            "version": "v1.0.6",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/plesk/ratchetphp.git",
-                "reference": "3152ad7c236d77a3e50fe0e02ec64bfa2277b56c"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/plesk/ratchetphp/zipball/3152ad7c236d77a3e50fe0e02ec64bfa2277b56c",
-                "reference": "3152ad7c236d77a3e50fe0e02ec64bfa2277b56c",
-                "shasum": ""
-            },
-            "require": {
-                "guzzlehttp/psr7": "^2.5.0",
-                "php": "^8.0",
-                "ratchet/rfc6455": "^0.4.0",
-                "react/event-loop": "^1.4.0",
-                "react/socket": "^1.13.0",
-                "symfony/http-foundation": "^5.4.24 || ^6.0 || ^7.0",
-                "symfony/routing": "^5.4.22 || ^6.0 || ^7.0"
-            },
-            "require-dev": {
-                "phpunit/phpunit": "^9.6.9",
-                "squizlabs/php_codesniffer": "^3.7"
-            },
-            "type": "library",
-            "autoload": {
-                "psr-4": {
-                    "Ratchet\\": "src/Ratchet"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "Chris Boden",
-                    "email": "cboden@gmail.com",
-                    "role": "Developer"
-                },
-                {
-                    "name": "Matt Bonneau",
-                    "role": "Developer"
-                },
-                {
-                    "name": "Alexey Yuzhakov",
-                    "role": "Developer"
-                }
-            ],
-            "description": "PHP WebSocket library",
-            "homepage": "http://socketo.me",
-            "keywords": [
-                "Ratchet",
-                "WebSockets",
-                "server",
-                "sockets",
-                "websocket"
-            ],
-            "support": {
-                "source": "https://github.com/plesk/ratchetphp/tree/v1.0.6"
-            },
-            "time": "2025-03-10T09:15:54+00:00",
-            "published-time": "2025-03-10T09:16:50+00:00"
         },
         {
             "name": "psr/cache",
@@ -5138,23 +5205,24 @@
         },
         {
             "name": "react/promise",
-            "version": "v2.11.0",
+            "version": "v3.3.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/reactphp/promise.git",
-                "reference": "1a8460931ea36dc5c76838fec5734d55c88c6831"
+                "reference": "23444f53a813a3296c1368bb104793ce8d88f04a"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/reactphp/promise/zipball/1a8460931ea36dc5c76838fec5734d55c88c6831",
-                "reference": "1a8460931ea36dc5c76838fec5734d55c88c6831",
+                "url": "https://api.github.com/repos/reactphp/promise/zipball/23444f53a813a3296c1368bb104793ce8d88f04a",
+                "reference": "23444f53a813a3296c1368bb104793ce8d88f04a",
                 "shasum": ""
             },
             "require": {
-                "php": ">=5.4.0"
+                "php": ">=7.1.0"
             },
             "require-dev": {
-                "phpunit/phpunit": "^9.6 || ^5.7 || ^4.8.36"
+                "phpstan/phpstan": "1.12.28 || 1.4.10",
+                "phpunit/phpunit": "^9.6 || ^7.5"
             },
             "type": "library",
             "autoload": {
@@ -5198,7 +5266,7 @@
             ],
             "support": {
                 "issues": "https://github.com/reactphp/promise/issues",
-                "source": "https://github.com/reactphp/promise/tree/v2.11.0"
+                "source": "https://github.com/reactphp/promise/tree/v3.3.0"
             },
             "funding": [
                 {
@@ -5206,8 +5274,8 @@
                     "type": "open_collective"
                 }
             ],
-            "time": "2023-11-16T16:16:50+00:00",
-            "published-time": "2023-11-16T16:17:43+00:00"
+            "time": "2025-08-19T18:57:03+00:00",
+            "published-time": "2025-08-19T19:13:36+00:00"
         },
         {
             "name": "react/promise-timer",
@@ -5735,27 +5803,27 @@
         },
         {
             "name": "spomky-labs/pki-framework",
-            "version": "1.6.4",
+            "version": "1.7.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Spomky-Labs/pki-framework.git",
-                "reference": "7768557b0dfce77f4be5fa45085fedf195b3b589"
+                "reference": "1b1f82dcc32c7d88257d73262899748160bbf135"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Spomky-Labs/pki-framework/zipball/7768557b0dfce77f4be5fa45085fedf195b3b589",
-                "reference": "7768557b0dfce77f4be5fa45085fedf195b3b589",
+                "url": "https://api.github.com/repos/Spomky-Labs/pki-framework/zipball/1b1f82dcc32c7d88257d73262899748160bbf135",
+                "reference": "1b1f82dcc32c7d88257d73262899748160bbf135",
                 "shasum": ""
             },
             "require": {
                 "brick/math": "^0.10|^0.11|^0.12|^0.13|^0.14|^0.15|^0.16|^0.17|^0.18|^0.19|^0.20|^1.0",
                 "ext-mbstring": "*",
-                "php": ">=8.1"
+                "php": ">=8.1",
+                "symfony/polyfill-intl-normalizer": "^1.20"
             },
             "require-dev": {
                 "ext-gmp": "*",
                 "ext-openssl": "*",
-                "roave/security-advisories": "dev-latest",
                 "symfony/string": "^6.4|^7.0|^8.0",
                 "symfony/var-dumper": "^6.4|^7.0|^8.0"
             },
@@ -5763,7 +5831,7 @@
                 "ext-bcmath": "For better performance (or GMP)",
                 "ext-gmp": "For better performance (or BCMath)",
                 "ext-openssl": "For OpenSSL based cyphering",
-                "ext-sodium": "To verify Ed25519 signatures where the OpenSSL extension has no EdDSA"
+                "ext-sodium": "To verify Ed25519 signatures and derive missing Ed25519 and X25519 public keys where the OpenSSL extension cannot"
             },
             "type": "library",
             "autoload": {
@@ -5818,7 +5886,7 @@
             ],
             "support": {
                 "issues": "https://github.com/Spomky-Labs/pki-framework/issues",
-                "source": "https://github.com/Spomky-Labs/pki-framework/tree/1.6.4"
+                "source": "https://github.com/Spomky-Labs/pki-framework/tree/1.7.0"
             },
             "funding": [
                 {
@@ -5830,8 +5898,8 @@
                     "type": "patreon"
                 }
             ],
-            "time": "2026-12-05T22:21:51+00:00",
-            "published-time": "2026-12-05T22:27:39+00:00"
+            "time": "2026-12-23T21:13:03+00:00",
+            "published-time": "2026-12-24T10:18:23+00:00"
         },
         {
             "name": "symfony/clock",
@@ -6977,6 +7045,87 @@
             "published-time": "2026-11-15T14:20:22+00:00"
         },
         {
+            "name": "symfony/polyfill-php86",
+            "version": "v1.44.1",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/symfony/polyfill-php86.git",
+                "reference": "f21550b79a9ab7aafc90c05837329890eed078af"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/symfony/polyfill-php86/zipball/f21550b79a9ab7aafc90c05837329890eed078af",
+                "reference": "f21550b79a9ab7aafc90c05837329890eed078af",
+                "shasum": ""
+            },
+            "require": {
+                "php": ">=7.2"
+            },
+            "type": "library",
+            "extra": {
+                "thanks": {
+                    "url": "https://github.com/symfony/polyfill",
+                    "name": "symfony/polyfill"
+                }
+            },
+            "autoload": {
+                "files": [
+                    "bootstrap.php"
+                ],
+                "psr-4": {
+                    "Symfony\\Polyfill\\Php86\\": ""
+                },
+                "classmap": [
+                    "Resources/stubs"
+                ]
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Nicolas Grekas",
+                    "email": "p@tchwork.com"
+                },
+                {
+                    "name": "Symfony Community",
+                    "homepage": "https://symfony.com/contributors"
+                }
+            ],
+            "description": "Symfony polyfill backporting some PHP 8.6+ features to lower PHP versions",
+            "homepage": "https://symfony.com",
+            "keywords": [
+                "compatibility",
+                "polyfill",
+                "portable",
+                "shim"
+            ],
+            "support": {
+                "source": "https://github.com/symfony/polyfill-php86/tree/v1.44.1"
+            },
+            "funding": [
+                {
+                    "url": "https://symfony.com/sponsor",
+                    "type": "custom"
+                },
+                {
+                    "url": "https://github.com/fabpot",
+                    "type": "github"
+                },
+                {
+                    "url": "https://github.com/nicolas-grekas",
+                    "type": "github"
+                },
+                {
+                    "url": "https://tidelift.com/funding/github/packagist/symfony/symfony",
+                    "type": "tidelift"
+                }
+            ],
+            "time": "2026-12-05T12:28:43+00:00",
+            "published-time": "2026-12-05T15:40:21+00:00"
+        },
+        {
             "name": "symfony/polyfill-time",
             "version": "v1.42.0",
             "source": {
@@ -7503,146 +7652,6 @@
             "published-time": "2026-11-04T11:25:31+00:00"
         },
         {
-            "name": "thecodingmachine/safe",
-            "version": "v2.5.0",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/thecodingmachine/safe.git",
-                "reference": "3115ecd6b4391662b4931daac4eba6b07a2ac1f0"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/thecodingmachine/safe/zipball/3115ecd6b4391662b4931daac4eba6b07a2ac1f0",
-                "reference": "3115ecd6b4391662b4931daac4eba6b07a2ac1f0",
-                "shasum": ""
-            },
-            "require": {
-                "php": "^8.0"
-            },
-            "require-dev": {
-                "phpstan/phpstan": "^1.5",
-                "phpunit/phpunit": "^9.5",
-                "squizlabs/php_codesniffer": "^3.2",
-                "thecodingmachine/phpstan-strict-rules": "^1.0"
-            },
-            "type": "library",
-            "extra": {
-                "branch-alias": {
-                    "dev-master": "2.2.x-dev"
-                }
-            },
-            "autoload": {
-                "files": [
-                    "deprecated/apc.php",
-                    "deprecated/array.php",
-                    "deprecated/datetime.php",
-                    "deprecated/libevent.php",
-                    "deprecated/misc.php",
-                    "deprecated/password.php",
-                    "deprecated/mssql.php",
-                    "deprecated/stats.php",
-                    "deprecated/strings.php",
-                    "lib/special_cases.php",
-                    "deprecated/mysqli.php",
-                    "generated/apache.php",
-                    "generated/apcu.php",
-                    "generated/array.php",
-                    "generated/bzip2.php",
-                    "generated/calendar.php",
-                    "generated/classobj.php",
-                    "generated/com.php",
-                    "generated/cubrid.php",
-                    "generated/curl.php",
-                    "generated/datetime.php",
-                    "generated/dir.php",
-                    "generated/eio.php",
-                    "generated/errorfunc.php",
-                    "generated/exec.php",
-                    "generated/fileinfo.php",
-                    "generated/filesystem.php",
-                    "generated/filter.php",
-                    "generated/fpm.php",
-                    "generated/ftp.php",
-                    "generated/funchand.php",
-                    "generated/gettext.php",
-                    "generated/gmp.php",
-                    "generated/gnupg.php",
-                    "generated/hash.php",
-                    "generated/ibase.php",
-                    "generated/ibmDb2.php",
-                    "generated/iconv.php",
-                    "generated/image.php",
-                    "generated/imap.php",
-                    "generated/info.php",
-                    "generated/inotify.php",
-                    "generated/json.php",
-                    "generated/ldap.php",
-                    "generated/libxml.php",
-                    "generated/lzf.php",
-                    "generated/mailparse.php",
-                    "generated/mbstring.php",
-                    "generated/misc.php",
-                    "generated/mysql.php",
-                    "generated/network.php",
-                    "generated/oci8.php",
-                    "generated/opcache.php",
-                    "generated/openssl.php",
-                    "generated/outcontrol.php",
-                    "generated/pcntl.php",
-                    "generated/pcre.php",
-                    "generated/pgsql.php",
-                    "generated/posix.php",
-                    "generated/ps.php",
-                    "generated/pspell.php",
-                    "generated/readline.php",
-                    "generated/rpminfo.php",
-                    "generated/rrd.php",
-                    "generated/sem.php",
-                    "generated/session.php",
-                    "generated/shmop.php",
-                    "generated/sockets.php",
-                    "generated/sodium.php",
-                    "generated/solr.php",
-                    "generated/spl.php",
-                    "generated/sqlsrv.php",
-                    "generated/ssdeep.php",
-                    "generated/ssh2.php",
-                    "generated/stream.php",
-                    "generated/strings.php",
-                    "generated/swoole.php",
-                    "generated/uodbc.php",
-                    "generated/uopz.php",
-                    "generated/url.php",
-                    "generated/var.php",
-                    "generated/xdiff.php",
-                    "generated/xml.php",
-                    "generated/xmlrpc.php",
-                    "generated/yaml.php",
-                    "generated/yaz.php",
-                    "generated/zip.php",
-                    "generated/zlib.php"
-                ],
-                "classmap": [
-                    "lib/DateTime.php",
-                    "lib/DateTimeImmutable.php",
-                    "lib/Exceptions/",
-                    "deprecated/Exceptions/",
-                    "generated/Exceptions/"
-                ]
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "description": "PHP core functions that throw exceptions instead of returning FALSE on error",
-            "support": {
-                "issues": "https://github.com/thecodingmachine/safe/issues",
-                "source": "https://github.com/thecodingmachine/safe/tree/v2.5.0"
-            },
-            "time": "2023-04-05T11:54:14+00:00",
-            "published-time": "2023-04-09T13:17:37+00:00"
-        },
-        {
             "name": "vlucas/phpdotenv",
             "version": "v5.8.1",
             "source": {
@@ -7804,24 +7813,24 @@
         },
         {
             "name": "web-token/jwt-library",
-            "version": "4.3.1",
+            "version": "4.3.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/web-token/jwt-library.git",
-                "reference": "f04599474d46d782106b9656f3d4a89aa8868794"
+                "reference": "2e224c93969b1bdc3e1797bf92a3aa0f37f1652d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/web-token/jwt-library/zipball/f04599474d46d782106b9656f3d4a89aa8868794",
-                "reference": "f04599474d46d782106b9656f3d4a89aa8868794",
+                "url": "https://api.github.com/repos/web-token/jwt-library/zipball/2e224c93969b1bdc3e1797bf92a3aa0f37f1652d",
+                "reference": "2e224c93969b1bdc3e1797bf92a3aa0f37f1652d",
                 "shasum": ""
             },
             "require": {
-                "brick/math": "^0.12|^0.13|^0.14|^0.15|^0.16|^0.17|^0.18|^0.19|^0.20|^1.0",
+                "brick/math": "^0.12 || ^0.13 || ^0.14 || ^0.15 || ^0.16 || ^0.17 || ^0.18 || ^0.19 || ^0.20 || ^1.0",
                 "php": ">=8.2",
                 "psr/clock": "^1.0",
                 "spomky-labs/pki-framework": "^1.2.1",
-                "symfony/deprecation-contracts": "^2.5|^3.0",
+                "symfony/deprecation-contracts": "^2.5 || ^3.0",
                 "web-token/jwt-rsa15": "^4.3",
                 "web-token/jwt-unsecured": "^4.3"
             },
@@ -7879,7 +7888,7 @@
                 "symfony"
             ],
             "support": {
-                "source": "https://github.com/web-token/jwt-library/tree/4.3.1"
+                "source": "https://github.com/web-token/jwt-library/tree/4.3.2"
             },
             "funding": [
                 {
@@ -7891,21 +7900,21 @@
                     "type": "patreon"
                 }
             ],
-            "time": "2026-12-04T08:34:22+00:00",
-            "published-time": "2026-12-04T09:05:13+00:00"
+            "time": "2026-12-07T12:53:47+00:00",
+            "published-time": "2026-12-24T10:40:48+00:00"
         },
         {
             "name": "web-token/jwt-rsa15",
-            "version": "4.3.1",
+            "version": "4.3.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/web-token/jwt-rsa15.git",
-                "reference": "a5b6ab912f9d9d775a09612e504a9d97c98bb644"
+                "reference": "3af9b866964509fb7186c9190330b483cdf04f9b"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/web-token/jwt-rsa15/zipball/a5b6ab912f9d9d775a09612e504a9d97c98bb644",
-                "reference": "a5b6ab912f9d9d775a09612e504a9d97c98bb644",
+                "url": "https://api.github.com/repos/web-token/jwt-rsa15/zipball/3af9b866964509fb7186c9190330b483cdf04f9b",
+                "reference": "3af9b866964509fb7186c9190330b483cdf04f9b",
                 "shasum": ""
             },
             "require": {
@@ -7953,23 +7962,23 @@
                 "symfony"
             ],
             "support": {
-                "source": "https://github.com/web-token/jwt-rsa15/tree/4.3.1"
+                "source": "https://github.com/web-token/jwt-rsa15/tree/4.3.2"
             },
-            "time": "2026-08-29T19:33:34+00:00",
-            "published-time": "2026-12-04T09:05:13+00:00"
+            "time": "2026-12-07T09:47:45+00:00",
+            "published-time": "2026-12-24T10:40:48+00:00"
         },
         {
             "name": "web-token/jwt-unsecured",
-            "version": "4.3.1",
+            "version": "4.3.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/web-token/jwt-unsecured.git",
-                "reference": "0e092afc284993f80d57f7645385c212bb04f929"
+                "reference": "2774ea112e27c23ce58c383f88accee4724596ad"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/web-token/jwt-unsecured/zipball/0e092afc284993f80d57f7645385c212bb04f929",
-                "reference": "0e092afc284993f80d57f7645385c212bb04f929",
+                "url": "https://api.github.com/repos/web-token/jwt-unsecured/zipball/2774ea112e27c23ce58c383f88accee4724596ad",
+                "reference": "2774ea112e27c23ce58c383f88accee4724596ad",
                 "shasum": ""
             },
             "require": {
@@ -8017,100 +8026,45 @@
                 "symfony"
             ],
             "support": {
-                "source": "https://github.com/web-token/jwt-unsecured/tree/4.3.1"
+                "source": "https://github.com/web-token/jwt-unsecured/tree/4.3.2"
             },
-            "time": "2026-11-08T12:30:03+00:00",
-            "published-time": "2026-12-04T09:05:13+00:00"
-        },
-        {
-            "name": "wyrihaximus/constants",
-            "version": "1.6.0",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/WyriHaximus/php-constants.git",
-                "reference": "32ceffdd881593c7fa24d8fcbf9deb58687484cb"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/WyriHaximus/php-constants/zipball/32ceffdd881593c7fa24d8fcbf9deb58687484cb",
-                "reference": "32ceffdd881593c7fa24d8fcbf9deb58687484cb",
-                "shasum": ""
-            },
-            "require": {
-                "php": "^8 || ^7 || ^5.3"
-            },
-            "type": "library",
-            "autoload": {
-                "files": [
-                    "src/Boolean/constants_include.php",
-                    "src/ComposerAutoloader/constants_include.php",
-                    "src/HTTPStatusCodes/constants_include.php",
-                    "src/Numeric/constants_include.php"
-                ]
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "Cees-Jan Kiewiet",
-                    "email": "ceesjank@gmail.com",
-                    "homepage": "https://www.wyrihaximus.net/"
-                }
-            ],
-            "description": "Collection of constants for PHP",
-            "support": {
-                "issues": "https://github.com/WyriHaximus/php-constants/issues",
-                "source": "https://github.com/WyriHaximus/php-constants/tree/1.6.0"
-            },
-            "funding": [
-                {
-                    "url": "https://github.com/WyriHaximus",
-                    "type": "github"
-                }
-            ],
-            "time": "2020-11-28T12:04:43+00:00",
-            "published-time": "2020-11-28T12:06:22+00:00"
+            "time": "2026-12-07T09:47:45+00:00",
+            "published-time": "2026-12-24T10:40:48+00:00"
         },
         {
             "name": "wyrihaximus/react-cron",
-            "version": "4.0.0",
+            "version": "5.3.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/WyriHaximus/reactphp-cron.git",
-                "reference": "80c24d6ad2850fde0453ad8c377ab2801fc957ca"
+                "reference": "7fba905d6a00a06f3b8c22fe48515c31bb313b89"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/WyriHaximus/reactphp-cron/zipball/80c24d6ad2850fde0453ad8c377ab2801fc957ca",
-                "reference": "80c24d6ad2850fde0453ad8c377ab2801fc957ca",
+                "url": "https://api.github.com/repos/WyriHaximus/reactphp-cron/zipball/7fba905d6a00a06f3b8c22fe48515c31bb313b89",
+                "reference": "7fba905d6a00a06f3b8c22fe48515c31bb313b89",
                 "shasum": ""
             },
             "require": {
-                "dragonmantank/cron-expression": "^3.1",
-                "php": "^8.1",
-                "react/async": "^4",
-                "react/event-loop": "^1.3",
-                "react/promise": "^2.9",
-                "thecodingmachine/safe": "^2.4",
-                "wyrihaximus/constants": "^1.6",
-                "wyrihaximus/react-mutex": "^3.1",
-                "wyrihaximus/react-mutex-contracts": "^2.1"
+                "dragonmantank/cron-expression": "^3.4.0",
+                "evenement/evenement": "^3.0.2",
+                "lcobucci/clock": "^3.2",
+                "php": "^8.4",
+                "psr/clock": "^1.0",
+                "react/async": "^4.3",
+                "react/event-loop": "^1.5",
+                "react/promise": "^3.2",
+                "wyrihaximus/react-mutex": "^3.2",
+                "wyrihaximus/react-mutex-contracts": "^2.3"
             },
             "conflict": {
                 "azjezz/psl": "<2"
             },
             "require-dev": {
-                "wyrihaximus/async-test-utilities": "^5.0.25"
+                "wyrihaximus/async-test-utilities": "^10.2.0",
+                "wyrihaximus/makefiles": "^0.7.5"
             },
             "type": "library",
-            "extra": {
-                "unused": [
-                    "wyrihaximus/react-mutex",
-                    "wyrihaximus/react-mutex-contracts"
-                ]
-            },
             "autoload": {
                 "psr-4": {
                     "WyriHaximus\\React\\": "src/"
@@ -8123,7 +8077,7 @@
             "description": "⏱️ Cronlike scheduler running inside the ReactPHP Event Loop",
             "support": {
                 "issues": "https://github.com/WyriHaximus/reactphp-cron/issues",
-                "source": "https://github.com/WyriHaximus/reactphp-cron/tree/4.0.0"
+                "source": "https://github.com/WyriHaximus/reactphp-cron/tree/5.3.0"
             },
             "funding": [
                 {
@@ -8131,8 +8085,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2023-01-27T08:49:21+00:00",
-            "published-time": "2023-01-29T21:20:41+00:00"
+            "time": "2025-10-01T09:31:23+00:00",
+            "published-time": "2025-10-01T09:33:36+00:00"
         },
         {
             "name": "wyrihaximus/react-mutex",
@@ -8185,24 +8139,24 @@
         },
         {
             "name": "wyrihaximus/react-mutex-contracts",
-            "version": "2.2.0",
+            "version": "2.3.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/WyriHaximus/reactphp-mutex-contracts.git",
-                "reference": "e35f24345859a6a9cbbab287351f6e4580424236"
+                "reference": "f26364e212f58ec57805ac908321b85107170116"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/WyriHaximus/reactphp-mutex-contracts/zipball/e35f24345859a6a9cbbab287351f6e4580424236",
-                "reference": "e35f24345859a6a9cbbab287351f6e4580424236",
+                "url": "https://api.github.com/repos/WyriHaximus/reactphp-mutex-contracts/zipball/f26364e212f58ec57805ac908321b85107170116",
+                "reference": "f26364e212f58ec57805ac908321b85107170116",
                 "shasum": ""
             },
             "require": {
                 "php": "^8.2",
-                "react/promise": "^2.8 || ^3.0"
+                "react/promise": "^3.1"
             },
             "require-dev": {
-                "wyrihaximus/async-test-utilities": "^7.1"
+                "wyrihaximus/async-test-utilities": "^7.3"
             },
             "type": "library",
             "autoload": {
@@ -8217,7 +8171,7 @@
             "description": "Mutex locking contracts for ReactPHP projects",
             "support": {
                 "issues": "https://github.com/WyriHaximus/reactphp-mutex-contracts/issues",
-                "source": "https://github.com/WyriHaximus/reactphp-mutex-contracts/tree/2.2.0"
+                "source": "https://github.com/WyriHaximus/reactphp-mutex-contracts/tree/2.3.0"
             },
             "funding": [
                 {
@@ -8225,30 +8179,31 @@
                     "type": "github"
                 }
             ],
-            "time": "2024-03-11T18:38:04+00:00",
-            "published-time": "2024-03-11T18:43:45+00:00"
+            "time": "2024-03-17T20:43:12+00:00",
+            "published-time": "2024-03-17T20:45:46+00:00"
         },
         {
             "name": "wyrihaximus/ticking-promise",
-            "version": "3.1.0",
+            "version": "3.2.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/WyriHaximus/TickingPromise.git",
-                "reference": "4dbeb4873718f0427742da05108de647025333c6"
+                "reference": "6a6076e7edc778b912ff5a231bfdb155aa49081d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/WyriHaximus/TickingPromise/zipball/4dbeb4873718f0427742da05108de647025333c6",
-                "reference": "4dbeb4873718f0427742da05108de647025333c6",
+                "url": "https://api.github.com/repos/WyriHaximus/TickingPromise/zipball/6a6076e7edc778b912ff5a231bfdb155aa49081d",
+                "reference": "6a6076e7edc778b912ff5a231bfdb155aa49081d",
                 "shasum": ""
             },
             "require": {
-                "php": "^8.2",
-                "react/event-loop": "^1.4",
-                "react/promise": "^2.10 || ^3.0"
+                "php": "^8.4",
+                "react/event-loop": "^1.6.0",
+                "react/promise": "^3.3.0"
             },
             "require-dev": {
-                "wyrihaximus/async-test-utilities": "^7.2.0"
+                "wyrihaximus/async-test-utilities": "^12.1.0",
+                "wyrihaximus/makefiles": "^0.10.3"
             },
             "type": "library",
             "autoload": {
@@ -8273,7 +8228,7 @@
             "description": "⏲️ Wrapping ticks into a promise",
             "support": {
                 "issues": "https://github.com/WyriHaximus/TickingPromise/issues",
-                "source": "https://github.com/WyriHaximus/TickingPromise/tree/3.1.0"
+                "source": "https://github.com/WyriHaximus/TickingPromise/tree/3.2.0"
             },
             "funding": [
                 {
@@ -8281,8 +8236,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2023-11-03T06:34:56+00:00",
-            "published-time": "2023-11-03T06:37:04+00:00"
+            "time": "2026-04-12T13:38:18+00:00",
+            "published-time": "2026-04-12T13:40:01+00:00"
         }
     ],
     "packages-dev": [
@@ -8360,7 +8315,9 @@
     ],
     "aliases": [],
     "minimum-stability": "stable",
-    "stability-flags": {},
+    "stability-flags": {
+        "cboden/ratchet": 20
+    },
     "prefer-stable": false,
     "prefer-lowest": false,
     "platform": {

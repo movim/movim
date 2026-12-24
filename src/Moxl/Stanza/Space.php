@@ -6,9 +6,9 @@ use Moxl\Utils;
 
 class Space
 {
-    public const NAMESPACE = 'urn:xmpp:spaces:0';
+    public const XMLNS = 'urn:xmpp:spaces:0';
     public const NODE_CONFIG = [
-        'pubsub#type' => Space::NAMESPACE,
+        'pubsub#type' => Space::XMLNS,
         'pubsub#notify_retract' => 'true',
         'pubsub#persist_items' => 'true',
         'pubsub#purge_offline' => 'false',

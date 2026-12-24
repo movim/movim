@@ -23,33 +23,32 @@
 
         "fabiang/sasl": "^2.2.1",
         "rain/raintpl": "^3.1.1",
-        "embed/embed": "^4.4.19",
-        "league/commonmark": "^2.10.3",
+        "embed/embed": "^4.8",
+        "league/commonmark": "^2.11",
 
         "respect/validation": "^2.5",
-        "ezyang/htmlpurifier": "^4.19.1",
-        "cocur/slugify": "^4.7.1",
+        "ezyang/htmlpurifier": "^4.19",
+        "cocur/slugify": "^4.8",
         "dflydev/fig-cookies": "^3.2",
         "defuse/php-encryption": "^2.4",
 
-        "robmorgan/phinx": "^0.16.12",
-        "illuminate/database": "^12.69.2",
-        "illuminate/events": "^12.69.2",
-        "doctrine/dbal": "^4.5",
-        "monolog/monolog": "^3.12",
-
-        "plesk/ratchetphp": "^1.0.6",
+        "robmorgan/phinx": "^0.16",
+        "illuminate/database": "^13",
+        "illuminate/events": "^13",
+        "doctrine/dbal": "^4.6",
+        "monolog/monolog": "^3.14",
         "react/child-process": "^0.6.7",
-        "react/http": "^1.11.1",
+        "react/http": "^1.12",
         "react/dns": "^1.14",
         "ratchet/pawl": "^0.4.3",
         "react/promise-timer": "^1.11",
         "minishlink/web-push": "^11.0",
-        "vlucas/phpdotenv": "^5.7",
+        "vlucas/phpdotenv": "^5.8",
         "awobaz/compoships": "^3.1",
-        "wyrihaximus/react-cron": "^4.0",
-        "nyholm/psr7": "^1.8.2",
-        "guzzlehttp/guzzle": "^7.15.5"
+        "wyrihaximus/react-cron": "^5.3",
+        "nyholm/psr7": "^1.8.3",
+        "guzzlehttp/guzzle": "^7.19",
+        "cboden/ratchet": "^0.4@dev"
     },
     "config": {
         "platform": {

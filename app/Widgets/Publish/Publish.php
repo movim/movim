@@ -322,7 +322,7 @@ class Publish extends Base
                 'url' => $url,
             ]);
 
-            $embed->resolve()->then(function (Url $url) use ($embed) {
+            $embed->resolve(null)->then(function (Url $url) use ($embed) {
                 $this->rpc('MovimTpl.append', '#publishembeds', $this->view('_publish_url', [
                     'url' => $url,
                     'embed' => $embed

@@ -31,7 +31,7 @@ class CommunityHeader extends Base
     {
         $info = $packet->content;
 
-        if ($info->type == Space::NAMESPACE) {
+        if ($info->type == Space::XMLNS) {
             $this->rpc('MovimUtils.redirect', $this->route(
                 'space',
                 [$info->server, $info->node]

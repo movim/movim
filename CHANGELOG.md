@@ -19,6 +19,7 @@ v0.36
 * Update the XEP-xxxx: Bookmarks hierarchy implementation to the new flow
 * Add an indicator for ongoing calls in Spaces (divya)
 * Add a per-participant audio control
+* Add support for PHP 8.5 and 8.6
 
 v0.35.5
 ---------------------------

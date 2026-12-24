@@ -71,7 +71,7 @@ class Info extends Model
 
     public function scopeSpace(Builder $query)
     {
-        return $query->where('type', Space::NAMESPACE);
+        return $query->where('type', Space::XMLNS);
     }
 
     public function scopeToRefresh(Builder $query)
@@ -320,7 +320,7 @@ class Info extends Model
 
     public function isSpace(): bool
     {
-        return $this->type == Space::NAMESPACE;
+        return $this->type == Space::XMLNS;
     }
 
     public function isGroupChat(): bool

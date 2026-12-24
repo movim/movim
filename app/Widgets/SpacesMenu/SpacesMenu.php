@@ -90,7 +90,7 @@ class SpacesMenu extends Base
             ->where('node', $packet->content['node'])
             ->first()
         ) {
-            if ($info->type == Space::NAMESPACE) {
+            if ($info->type == Space::XMLNS) {
                 $this->ajaxHttpGet();
             }
         }
