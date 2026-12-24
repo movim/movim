@@ -710,7 +710,16 @@ class Post extends Model
                     }
                     break;
                 case 'alternate':
-                    if (Validator::url()->isValid($enc['href'])) {
+                    $href = (string) $enc['href'];
+                    // FILTER_VALIDATE_URL requires a scheme, while Movim
+                    // supports scheme-less public links to support both HTTP &
+                    // HTTPS. Prepending a scheme only to satisfy the
+                    // validator.
+                    $hopefulURL = str_starts_with($href, '//')
+                        ? 'https:' . $href
+                        : $href;
+
+                    if (Validator::url()->isValid($hopefulURL)) {
                         $this->open = true;
                         $att->category = 'open';
                     }
