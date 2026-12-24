@@ -7,7 +7,7 @@
                     <i class="material-symbols fill">star</i>
                 </span>
             {elseif="$value->mucaffiliation == 'admin'"}
-                <span class="control icon tiny gray" title="{$c->__('affiliation.owner')}">
+                <span class="control icon tiny gray" title="{$c->__('affiliation.admin')}">
                     <i class="material-symbols fill">star</i>
                 </span>
             {/if}
