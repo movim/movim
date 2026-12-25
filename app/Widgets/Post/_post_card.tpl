@@ -185,7 +185,8 @@
                         {$liked = $post->isLiked($c->me)}
 
                         {if="$liked"}
-                            <a class="button narrow icon flat red" onclick="MovimUtils.reload('{$c->route('post', [$post->server, $post->node, $post->nodeid])}')" href="#">
+                            <a class="button narrow icon flat red" href="#"
+                               onclick="this.classList.add('disabled'); this.classList.replace('red', 'gray'); this.querySelector('i').classList.remove('fill'); PostActions_ajaxUnlike('{$post->server}', '{$post->node}', '{$post->nodeid}'); return false;">
                                 {if="$post->likes->count() > 0"}{$post->likes->count()}{/if}
                                 <i class="material-symbols fill">favorite</i>
                             </a>
