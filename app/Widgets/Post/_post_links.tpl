@@ -30,6 +30,7 @@
 {/loop}
 
 {loop="$post->files"}
+    {if="!typeIsVideo((string)$value->type)"}
     <li>
         <span class="primary icon gray">
             <span class="material-symbols">{if="$value->type"}{$value->type|mimeToIcon}{else}attach_file{/if}</span>
@@ -48,5 +49,6 @@
             </p>
         </div>
     </li>
+    {/if}
 {/loop}
 </ul>

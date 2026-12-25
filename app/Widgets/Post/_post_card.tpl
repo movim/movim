@@ -124,6 +124,12 @@
                         >
                     {/loop}
                 {/if}
+                {loop="$post->videos"}
+                    <video class="big_picture" controls preload="metadata" playsinline
+                           type="{$value->type}"
+                           src="{$value->href}">
+                    </video>
+                {/loop}
             </div>
         </section>
     {else}
@@ -153,6 +159,12 @@
                         >
                     {/loop}
                 {/if}
+                {loop="$post->videos"}
+                    <video class="big_picture" controls preload="metadata" playsinline
+                           type="{$value->type}"
+                           src="{$value->href}">
+                    </video>
+                {/loop}
                 {autoescape="off"}
                     {$post->getContent(true)}
                 {/autoescape}
