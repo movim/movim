@@ -739,6 +739,10 @@ class Chat extends Base
 
             if ($quotable) {
                 $p->setReplyto($reply->jidfrom . '/' . $reply->resource);
+            }
+
+            // The quote is not part of the encrypted payload, the fallback range would truncate the decrypted reply
+            if ($quotable && ! $messageOMEMOHeader) {
                 $matches = [];
                 preg_match_all('/^/m', $reply->body, $matches);
 
