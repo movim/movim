@@ -584,6 +584,14 @@
         </implements>
         <implements>
             <xmpp:SupportedXep>
+                <xmpp:xep rdf:resource="https://xmpp.org/extensions/xep-0401.html"/>
+                <xmpp:status>partial</xmpp:status>
+                <xmpp:version>0.6.0</xmpp:version>
+                <xmpp:note>User invitations can only be created</xmpp:note>
+            </xmpp:SupportedXep>
+        </implements>
+        <implements>
+            <xmpp:SupportedXep>
                 <xmpp:xep rdf:resource="https://xmpp.org/extensions/xep-0402.html"/>
                 <xmpp:status>complete</xmpp:status>
                 <xmpp:version>1.2.0</xmpp:version>
