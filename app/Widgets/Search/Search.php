@@ -8,9 +8,15 @@ use App\Info;
 use App\Post;
 use App\Widgets\ContactActions\ContactActions;
 use App\Widgets\Post\Post as WidgetPost;
+use BaconQrCode\Renderer\Image\SvgImageBackEnd;
+use BaconQrCode\Renderer\ImageRenderer;
+use BaconQrCode\Renderer\RendererStyle\RendererStyle;
+use BaconQrCode\Writer;
 use Illuminate\Database\Capsule\Manager as DB;
 use Illuminate\Database\Eloquent\Collection;
+use Movim\Librairies\XMPPtoForm;
 use Movim\Widget\Base;
+use Moxl\Xec\Action\AdHoc\Command;
 use Moxl\Xec\Action\ExtendedChannelSearch\Search as RoomSearch;
 use Respect\Validation\Validator;
 
@@ -151,6 +157,57 @@ class Search extends Base
     {
         $contact = new ContactActions($this->me, sessionId: $this->sessionId);
         $contact->ajaxChat($jid, $muc);
+    }
+
+    /**
+     * XEP-0401: ask the server for an invitation, or share our own address if it can't create one
+     */
+    public function ajaxInvite()
+    {
+        $this->xmpp(new Command)
+            ->setTo($this->me->session->host)
+            ->setNode('urn:xmpp:invite#invite')
+            ->query()
+            ->then(
+                fn (\SimpleXMLElement $stanza) => $this->showInvitation($stanza),
+                fn () => $this->showInvitation()
+            );
+    }
+
+    private function showInvitation(?\SimpleXMLElement $stanza = null)
+    {
+        $form = isset($stanza->command->x)
+            ? (new XMPPtoForm)->getArray($stanza->command->x)
+            : [];
+
+        $link = 'xmpp:' . $this->me->id . '?roster';
+        $expire = null;
+
+        if (str_starts_with($form['uri'] ?? '', 'xmpp:')) {
+            $landingUrl = $form['landing-url'] ?? '';
+
+            $link = preg_match('#^https?://#i', $landingUrl) && Validator::url()->isValid($landingUrl)
+                ? $landingUrl
+                : $form['uri'];
+
+            // The registry of the XEP names this field "expiry"
+            $expire = $form['expire'] ?? $form['expiry'] ?? null;
+        }
+
+        $this->dialog($this->view('_search_invite', [
+            'link' => $link,
+            'qrcode' => $this->prepareQrCode($link),
+            'expire' => $expire && strtotime($expire) ? $this->prepareDate($expire) : null,
+        ]));
+    }
+
+    private function prepareQrCode(string $content): string
+    {
+        $svg = (new Writer(new ImageRenderer(new RendererStyle(256), new SvgImageBackEnd)))
+            ->writeString($content);
+
+        // Drop the XML declaration, the SVG is inlined in the page
+        return substr($svg, strpos($svg, '<svg'));
     }
 
     public function prepareTicket(Post $post)
