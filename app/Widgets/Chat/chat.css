@@ -695,7 +695,7 @@ li div.bubble.file:not(.audio):after {
 
 @media screen and (min-width: 1025px) {
 
-    #chat_widget li .bubble div:not(.encrypted):hover p:not(.retracted)~ul.reactions:empty~span.reaction,
+    #chat_widget li .bubble div:hover p:not(.retracted)~ul.reactions:empty~span.reaction,
     #chat_widget li .bubble div:hover p:not(.retracted)~span.reply {
         display: inline-flex;
         position: absolute;
@@ -714,10 +714,6 @@ li div.bubble.file:not(.audio):after {
 
     #chat_widget li .bubble div:hover ul.reactions:empty~span.reaction~span.reply {
         left: calc(100% - 7rem + 3.5rem);
-    }
-
-    #chat_widget li .bubble div.encrypted:hover ul.reactions:empty~span.reaction~span.reply {
-        left: calc(100% - 7rem);
     }
 }
 
