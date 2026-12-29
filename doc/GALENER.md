@@ -84,9 +84,6 @@ listen:
 For Prosody, here is an example config snippet in `prosody.cfg.lua`:
 
 ```
--- Global section
-component_interfaces = { "*", "::" } -- Prosody listens on port 5347 for components by default
-
 -- SFU component
 Component "sfu.xmpp.server"
   component_secret = "<galener_password>"
