@@ -250,8 +250,13 @@ class XMPPtoForm
 
     private function outTitle($s)
     {
-        $title = $this->html->createElement('h3', $s);
-        $this->html->appendChild($title);
+        $li = $this->html->createElement('li');
+        $this->list->appendChild($li);
+
+        $container = $this->html->createElement('div');
+        $li->appendChild($container);
+
+        $container->appendChild($this->html->createElement('h3', $s));
     }
 
     private function outImage(string $src)
@@ -265,7 +270,15 @@ class XMPPtoForm
 
     private function outP($s)
     {
-        $this->html->appendChild($this->html->createElement('p', $s));
+        $li = $this->html->createElement('li');
+        $this->list->appendChild($li);
+
+        $container = $this->html->createElement('div');
+        $li->appendChild($container);
+
+        $p = $this->html->createElement('p', $s);
+        $p->setAttribute('class', 'all');
+        $container->appendChild($p);
     }
 
     private function outMultiP($arr)

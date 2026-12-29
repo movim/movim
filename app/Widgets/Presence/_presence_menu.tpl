@@ -24,7 +24,7 @@
         </ul>
     </header>
 
-    <ul class="list active">
+    <ul class="list active middle">
         <li title="{$c->__('status.visit_blog')}"
             onclick="MovimUtils.reload('{$c->route('contact', $c->me->id)}')"
         >
@@ -58,7 +58,7 @@
             </li>
         {/if}
 
-        <hr />
+        <hr style="margin: 0.5rem 0;"/>
 
         <li onclick="MovimUtils.reload('{$c->route('configuration')}')"
             title="{$c->__('page.configuration')}">
