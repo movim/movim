@@ -71,6 +71,7 @@ class Session extends Model
                 $join->on('top.id', 'rosters.jid');
             }
         )
+            ->orderByRaw('top.number is null')
             ->orderByRaw('-top.number')
             ->orderBy('jid');
     }
