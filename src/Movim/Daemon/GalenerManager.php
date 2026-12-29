@@ -30,7 +30,7 @@ class GalenerManager
 
         if (
             config('galener.xmpp_host')
-            && Validator::domain()->validate(config('galener.xmpp_host'))
+            && Validator::domain(false)->validate(config('galener.xmpp_host'))
             && ! empty(config('galener.xmpp_password'))
         ) {
             if (empty(config('galener.galene_path')) || ! file_exists(config('galener.galene_path'))) {
