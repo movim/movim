@@ -913,7 +913,7 @@ class Chat extends Base
                         ->delete();
                 }
 
-                $newEmojis = $emojis->filter(fn($value, $key) => $value->emoji != $emoji);
+                $newEmojis = $emojis->filter(fn ($value, $key) => $value->emoji != $emoji);
             }
 
             $r->setTo($parentMessage->jidfrom != $parentMessage->user_id
