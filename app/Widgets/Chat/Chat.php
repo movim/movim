@@ -48,10 +48,10 @@ class Chat extends Base
         $this->registerEvent('carbons', 'onMessage');
         $this->registerEvent('message', 'onMessage');
         $this->registerEvent('presence', 'onPresence', ['chat', 'space*']);
-        $this->registerEvent('retracted', 'onRetracted');
-        $this->registerEvent('moderated', 'onRetracted');
+        $this->registerEvent('retracted', 'onMessageReceipt');
+        $this->registerEvent('moderated', 'onMessageReceipt');
         $this->registerEvent('receiptack', 'onMessageReceipt');
-        $this->registerEvent('pubsub_getitem_messageresolved', 'onPostResolved');
+        $this->registerEvent('pubsub_getitem_messageresolved', 'onMessage');
         $this->registerEvent('displayed', 'onMessage', ['chat', 'space*']);
         $this->registerEvent('mam_get_handle', 'onMAMRetrieved', ['chat', 'space*']);
         $this->registerEvent('chatstate', 'onChatState', 'chat');
@@ -62,9 +62,9 @@ class Chat extends Base
 
         $this->registerEvent('chat_counter', 'onCounter', 'chat');
 
-        $this->registerEvent('jingle_message', 'onJingleMessage');
-        $this->registerEvent('muji_message', 'onMujiMessage');
-        $this->registerEvent('muc_event_message', 'onMucEventMessage');
+        $this->registerEvent('jingle_message', 'onMessage');
+        $this->registerEvent('muji_message', 'onMessage');
+        $this->registerEvent('muc_event_message', 'onMessage');
 
         $this->registerEvent('bob_request_handle', 'onSticker');
 
@@ -102,34 +102,9 @@ class Chat extends Base
         }
     }
 
-    public function onJingleMessage(Packet $packet)
-    {
-        $this->onMessage($packet);
-    }
-
-    public function onMujiMessage(Packet $packet)
-    {
-        $this->onMessage($packet);
-    }
-
-    public function onMucEventMessage(Packet $packet)
-    {
-        $this->onMessage($packet);
-    }
-
     public function onMessageReceipt(Packet $packet)
     {
         $this->onMessage($packet, history: false, receipt: true);
-    }
-
-    public function onRetracted(Packet $packet)
-    {
-        $this->onMessage($packet, history: false, receipt: true);
-    }
-
-    public function onPostResolved(Packet $packet)
-    {
-        $this->onMessage($packet);
     }
 
     public function onCounter(Packet $packet)
@@ -209,8 +184,7 @@ class Chat extends Base
                 : null;
 
             if (
-                $contact != null
-                && ! $message->isMuc()
+                ! $message->isMuc()
                 && ! $message->retracted
                 && ! $message->oldid
             ) {
@@ -624,8 +598,6 @@ class Chat extends Base
 
     /**
      * @brief Send a resolved message
-     *
-     * @return void
      */
     public function sendMessage(
         string $id,
@@ -638,7 +610,7 @@ class Chat extends Base
         ?bool $mucReceipts = false,
         ?MessageOmemoHeader $messageOMEMOHeader = null,
         ?string $urlId = null,
-    ) {
+    ): void {
         if (! Validator::uuid(4)->validate($id) || !validateJid($to)) {
             return;
         }
@@ -859,10 +831,8 @@ class Chat extends Base
 
     /**
      * @brief Send a correction message
-     *
-     * @return void
      */
-    public function ajaxHttpDaemonCorrect(string $id, string $to, string $mid, string $message = '')
+    public function ajaxHttpDaemonCorrect(string $id, string $to, string $mid, string $message = ''): void
     {
         $replace = $this->me->messages()
             ->where('mid', $mid)
@@ -943,7 +913,7 @@ class Chat extends Base
                         ->delete();
                 }
 
-                $newEmojis = $emojis->filter(fn ($value, $key) => $value->emoji != $emoji);
+                $newEmojis = $emojis->filter(fn($value, $key) => $value->emoji != $emoji);
             }
 
             $r->setTo($parentMessage->jidfrom != $parentMessage->user_id
@@ -986,10 +956,8 @@ class Chat extends Base
 
     /**
      * @brief Get the last message sent
-     *
-     * @return void
      */
-    public function ajaxLast(string $to, $muc = false)
+    public function ajaxLast(string $to, $muc = false): void
     {
         $m = $this->me->getLastMessage($to, $muc);
 
@@ -1014,7 +982,7 @@ class Chat extends Base
 
         if (
             $m
-            && ! isset($m->sticker_cid)
+            && ! isset($m->sticker_cid_hash)
             && ! isset($m->file)
             && ! empty($m->body)
         ) {
@@ -1024,11 +992,8 @@ class Chat extends Base
 
     /**
      * @brief Get a sent message
-     *
-     * @param  string  $mid
-     * @return void
      */
-    public function ajaxEdit($mid)
+    public function ajaxEdit(string $mid): void
     {
         $m = $this->me->messages()
             ->where('mid', $mid)
@@ -1036,7 +1001,7 @@ class Chat extends Base
 
         if (
             $m
-            && ! isset($m->sticker_cid)
+            && ! isset($m->sticker_cid_hash)
             && ! isset($m->file)
         ) {
             $this->rpc('Chat.setTextarea', htmlspecialchars_decode($m->body), $mid);
@@ -1045,18 +1010,16 @@ class Chat extends Base
 
     /**
      * @brief Reply to a message
-     *
-     * @param  string  $mid
-     * @return void
      */
-    public function ajaxHttpDaemonReply($mid)
+    public function ajaxHttpDaemonReply(string $mid): void
     {
         $message = $this->me->messages()
             ->where('mid', $mid)
             ->first();
 
         if (
-            $message->isClassic()
+            $message
+            && $message->isClassic()
             && (($message->isMuc() && $message->stanzaid)
                 || (! $message->isMuc() && $message->messageid))
         ) {
@@ -1077,10 +1040,8 @@ class Chat extends Base
 
     /**
      * @brief Send a "composing" message
-     *
-     * @return void
      */
-    public function ajaxSendComposing(string $to, ?bool $muc = false)
+    public function ajaxSendComposing(string $to, ?bool $muc = false): void
     {
         if (! validateJid($to)) {
             return;
@@ -1145,6 +1106,8 @@ class Chat extends Base
             ->get();
 
         if ($messages->count() > 0) {
+            $this->preloadMucPresences($messages);
+
             foreach ($messages as $message) {
                 $this->prepareMessage($message);
             }
@@ -1308,18 +1271,7 @@ class Chat extends Base
             Message::whereIn('mid', $messagesClear->where('seen', false)->pluck('mid'))->update(['seen' => true]);
         }
 
-        // Prepare the muc presences if possible
-        $firstMessage = $messages->first();
-        if ($firstMessage && $firstMessage->isMuc()) {
-            $this->_mucPresences = $this->me->session->presences()
-                ->where('jid', $firstMessage->jidfrom)
-                ->where('muc', true)
-                ->whereIn('resource', $messages->pluck('resource')->unique())
-                ->get()
-                ->keyBy(function ($presence) {
-                    return $presence->jid . $presence->resource;
-                });
-        }
+        $this->preloadMucPresences($messages);
 
         if (! $seenOnly) {
             $messages = $messages->reverse();
@@ -1386,6 +1338,23 @@ class Chat extends Base
         }
     }
 
+    private function preloadMucPresences($messages)
+    {
+        // Prepare the muc presences if possible
+        $firstMessage = $messages->first();
+
+        if ($firstMessage && $firstMessage->isMuc()) {
+            $this->_mucPresences = $this->me->session->presences()
+                ->where('jid', $firstMessage->jidfrom)
+                ->where('muc', true)
+                ->whereIn('resource', $messages->pluck('resource')->unique())
+                ->get()
+                ->keyBy(function ($presence) {
+                    return $presence->jid . $presence->resource;
+                });
+        }
+    }
+
     public function prepareMessage(&$message, $jid = null): array
     {
         if ($jid != $message->jidto && $jid != $message->jidfrom && $jid != null) {
@@ -1448,17 +1417,16 @@ class Chat extends Base
         if (isset($message->sticker_cid_hash) && isset($message->sticker_cid_algorythm)) {
             $stickerImage = $message->stickerImage;
 
-            if (
-                ! $stickerImage
-                && $message->jidfrom != $message->session
-            ) {
-                $this->xmpp(new Request)
-                    ->setTo($message->jidfrom)
-                    ->setResource($message->resource)
-                    ->setHash($message->sticker_cid_hash)
-                    ->setAlgorythm($message->sticker_cid_algorythm)
-                    ->setMessagemid($message->mid)
-                    ->request();
+            if (! $stickerImage) {
+                if ($message->jidfrom != $message->session) {
+                    $this->xmpp(new Request)
+                        ->setTo($message->jidfrom)
+                        ->setResource($message->resource)
+                        ->setHash($message->sticker_cid_hash)
+                        ->setAlgorythm($message->sticker_cid_algorythm)
+                        ->setMessagemid($message->mid)
+                        ->request();
+                }
             } else {
                 $stickerSize = $stickerImage->getGeometry();
 
@@ -1492,24 +1460,26 @@ class Chat extends Base
             if ($message->postid != null) {
                 $post = $message->post()->first();
 
-                if ($post->isStory()) {
-                    $story = AppPost::myStories($this->me, $message->postid)->first();
+                if ($post) {
+                    if ($post->isStory()) {
+                        $story = AppPost::myStories($this->me, $message->postid)->first();
 
-                    if ($story) {
-                        $p = new Post($this->me, sessionId: $this->sessionId);
-                        $message->card = $p->prepareTicket($story);
-                        $message->story = true;
+                        if ($story) {
+                            $p = new Post($this->me, sessionId: $this->sessionId);
+                            $message->card = $p->prepareTicket($story);
+                            $message->story = true;
+                        } else {
+                            $view = $this->tpl();
+                            $view->assign('post', $post);
+                            $message->body = $view->draw('_chat_story_forbidden');
+                        }
                     } else {
-                        $view = $this->tpl();
-                        $view->assign('post', $post);
-                        $message->body = $view->draw('_chat_story_forbidden');
-                    }
-                } else {
-                    $p = new Post($this->me, sessionId: $this->sessionId);
-                    $message->card = $p->prepareTicket($post);
+                        $p = new Post($this->me, sessionId: $this->sessionId);
+                        $message->card = $p->prepareTicket($post);
 
-                    if ($message->body == null) {
-                        $message->body = '';
+                        if ($message->body == null) {
+                            $message->body = '';
+                        }
                     }
                 }
             } elseif (isset($message->file) && $message->file->type != 'xmpp') {
@@ -1532,9 +1502,7 @@ class Chat extends Base
             && ! $message->card && ! $message->sticker
         ) {
             $resolved = $message->resolvedUrl;
-            if ($resolved) {
-                $message->card = $this->prepareEmbed($resolved);
-            }
+            $message->card = $this->prepareEmbed($resolved);
 
             if ($message->body == null) {
                 $message->body = '';
