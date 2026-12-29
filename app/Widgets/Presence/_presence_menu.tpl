@@ -24,7 +24,7 @@
         </ul>
     </header>
 
-    <ul class="list active middle">
+    <ul class="list active">
         <li title="{$c->__('status.visit_blog')}"
             onclick="MovimUtils.reload('{$c->route('contact', $c->me->id)}')"
         >
