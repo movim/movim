@@ -52,6 +52,7 @@ class Conference extends Model
         return $this->hasMany(Presence::class, ['jid', 'session_id'], ['conference', 'session_id'])
             ->where('resource', '!=', '')
             ->where('value', '<', 5)
+            ->orderByRaw("case when mucaffiliation = 'owner' then 0 else 1 end")
             ->orderBy('mucrole')
             ->orderBy('mucaffiliation')
             ->orderBy('value')
@@ -167,8 +168,9 @@ class Conference extends Model
         return $this->hasMany(Member::class, 'conference', 'conference')
             ->where('affiliation', '!=', 'outcast')
             ->where('affiliation', '!=', 'none')
-            ->orderBy('role')
-            ->orderBy('affiliation', 'desc');
+            ->orderByRaw("case when affiliation = 'owner' then 0 else 1 end")
+            ->orderBy('affiliation')
+            ->orderBy('role');
     }
 
     public function messages()
