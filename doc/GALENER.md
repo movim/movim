@@ -70,7 +70,7 @@ First, you need to create a new XMPP component on your XMPP server.
 For ejabberd, here is an example of the SFU component declaration in `ejabberd.yml`:
 
 ```
-listen
+listen:
   -
     port: 5347
     module: ejabberd_service
@@ -84,15 +84,12 @@ listen
 For Prosody, here is an example config snippet in `prosody.cfg.lua`:
 
 ```
--- Global section
-component_interfaces = { "::" } -- Prosody listens on port 5347 for components by default
-
 -- SFU component
 Component "sfu.xmpp.server"
   component_secret = "<galener_password>"
 ```
 
-Then reload your XMPP server.
+Then restart your XMPP server.
 
 ## Galene for Movim Setup
 
@@ -231,8 +228,8 @@ After configuring your STUN/TURN server with [`mod_external_services`](https://p
 
 ```
 external_service_access = {
-  "<sfu.test.com>" -- your SFU service subdomain
-  "<test.com>"     -- add other necessary domains, like your virtual hosts
+  "<sfu.test.com>", -- your SFU service subdomain
+  "<test.com>"      -- add other necessary domains, like your virtual hosts
 }
 ```
 
@@ -247,8 +244,8 @@ VirtualHost "<test.com>"
   }
 
   external_service_access = {
-    "<sfu.test.com>" -- your SFU service subdomain
-    "<test.com>"     -- also allow users on this virtual host
+    "<sfu.test.com>", -- your SFU service subdomain
+    "<test.com>"      -- also allow users on this virtual host
   }
 ```
 
