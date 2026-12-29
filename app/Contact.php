@@ -65,6 +65,7 @@ class Contact extends Model
             from presences
             group by jid) as presences
             '), 'presences.jid', '=', 'contacts.id')
+            ->orderByRaw('presences.value is null')
             ->orderBy('presences.value', 'asc');
     }
 
