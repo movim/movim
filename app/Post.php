@@ -154,6 +154,13 @@ class Post extends Model
         return $this->resolveAttachments()->where('category', 'file');
     }
 
+    public function getVideosAttribute()
+    {
+        return $this->resolveAttachments()
+            ->where('category', 'file')
+            ->filter(fn ($attachment) => typeIsVideo((string) $attachment->type));
+    }
+
     public function getPicturesAttribute()
     {
         return $this->resolveAttachments()

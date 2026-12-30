@@ -30,23 +30,25 @@
 {/loop}
 
 {loop="$post->files"}
-    <li>
-        <span class="primary icon gray">
-            <span class="material-symbols">{if="$value->type"}{$value->type|mimeToIcon}{else}attach_file{/if}</span>
-        </span>
-        <div>
-            <p class="line">
-                <a
-                    href="{$value->href}"
-                    class="enclosure"
-                    {if="isset($value->type)"}
-                        type="{$value->type}"
-                    {/if}
-                    target="_blank">
-                    {$value->href|urldecode}
-                </a>
-            </p>
-        </div>
-    </li>
+    {if="!typeIsVideo((string)$value->type)"}
+        <li>
+            <span class="primary icon gray">
+                <span class="material-symbols">{if="$value->type"}{$value->type|mimeToIcon}{else}attach_file{/if}</span>
+            </span>
+            <div>
+                <p class="line">
+                    <a
+                        href="{$value->href}"
+                        class="enclosure"
+                        {if="isset($value->type)"}
+                            type="{$value->type}"
+                        {/if}
+                        target="_blank">
+                        {$value->href|urldecode}
+                    </a>
+                </p>
+            </div>
+        </li>
+    {/if}
 {/loop}
 </ul>
