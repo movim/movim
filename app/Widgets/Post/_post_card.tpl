@@ -186,7 +186,7 @@
 
                         {if="$liked"}
                             <a class="button narrow icon flat red" href="#"
-                               onclick="this.classList.add('disabled'); this.classList.replace('red', 'gray'); this.querySelector('i').classList.remove('fill'); PostActions_ajaxUnlike('{$post->server}', '{$post->node}', '{$post->nodeid}'); return false;">
+                            onclick="this.classList.add('disabled'); PostActions_ajaxUnlike('{$post->server}', '{$post->node}', '{$post->nodeid}')">
                                 {if="$post->likes->count() > 0"}{$post->likes->count()}{/if}
                                 <i class="material-symbols fill">favorite</i>
                             </a>
