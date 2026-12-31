@@ -22,7 +22,7 @@ class Presence extends Event
                             in_array($item->attributes()->affiliation, ['owner', 'admin'])
                             && is_array($this->node->stanza->xpath('//status[@code=110]'))
                         ) {
-                            $conference->xmppSetAdmin();
+                            $conference->xmppSetMember();
                         }
                     } else {
                         if (is_array($this->node->stanza->xpath('//status[@code=110]'))) {
