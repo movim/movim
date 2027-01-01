@@ -11,6 +11,9 @@ use Movim\Bootstrap;
 use Psr\Http\Message\ServerRequestInterface;
 use React\Http\HttpServer;
 use React\Http\Message\Response;
+use React\Http\Middleware\RequestBodyBufferMiddleware;
+use React\Http\Middleware\RequestBodyParserMiddleware;
+use React\Http\Middleware\StreamingRequestMiddleware;
 use React\Socket\SocketServer;
 
 class Api
@@ -48,7 +51,13 @@ class Api
             );
         };
 
-        $server = new HttpServer($handler);
+        // By default React ignores the bodies over 64kB, use the post_max_size limit instead
+        $server = new HttpServer(
+            new StreamingRequestMiddleware,
+            new RequestBodyBufferMiddleware(ini_get('post_max_size') ?: PHP_INT_MAX),
+            new RequestBodyParserMiddleware,
+            $handler
+        );
         $server->on('error', fn (\Throwable $e) => (new Bootstrap)->exceptionHandler($e));
         $server->listen($socket);
     }
