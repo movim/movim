@@ -105,11 +105,11 @@ class Linker
         timeout($this->dns->resolveAll('_xmpps-client._tcp.' . $host, Message::TYPE_SRV), 3.0)
             ->then(
                 function ($resolved) use (&$results) {
-                    $results['directtls'] = $resolved;
+                    $results['directtls'] = $this->pickSRVRecord($resolved);
                     $this->handleClientDNS($results);
                 },
                 function ($rejected) use (&$results) {
-                    $results['directtls'] = false;
+                    $results['directtls'] = null;
                     $this->handleClientDNS($results);
                 }
             );
@@ -117,11 +117,11 @@ class Linker
         timeout($this->dns->resolveAll('_xmpp-client._tcp.' . $host, Message::TYPE_SRV), 3.0)
             ->then(
                 function ($resolved) use (&$results) {
-                    $results['starttls'] = $resolved;
+                    $results['starttls'] = $this->pickSRVRecord($resolved);
                     $this->handleClientDNS($results);
                 },
                 function ($rejected) use (&$results) {
-                    $results['starttls'] = false;
+                    $results['starttls'] = null;
                     $this->handleClientDNS($results);
                 }
             );
@@ -232,6 +232,19 @@ class Linker
         $this->writeOut($message);
     }
 
+    /**
+     * @brief Get the available record with the lowest priority
+     */
+    private function pickSRVRecord(array $records): ?array
+    {
+        // A root target means that the service is not available, react/dns returns it as an empty string
+        $records = array_filter($records, fn (array $record) => ! in_array($record['target'], ['', '.']));
+
+        usort($records, fn (array $a, array $b) => $a['priority'] <=> $b['priority']);
+
+        return $records[0] ?? null;
+    }
+
     private function handleClientDNS(array $results)
     {
         if (count($results) > 1) {
@@ -239,28 +252,25 @@ class Linker
             $directTLSSocket = false;
             $host = null;
 
-            if (
-                $results['directtls'] !== false && $results['directtls'][0]['target'] !== '.'
-                && $results['starttls'] !== false && $results['starttls'][0]['target'] !== '.'
-            ) {
-                if ($results['starttls'][0]['priority'] < $results['directtls'][0]['priority']) {
-                    $host = $results['starttls'][0]['target'];
-                    $port = $results['starttls'][0]['port'];
+            if ($results['directtls'] && $results['starttls']) {
+                if ($results['starttls']['priority'] < $results['directtls']['priority']) {
+                    $host = $results['starttls']['target'];
+                    $port = $results['starttls']['port'];
                     logOut(colorize('Picked STARTTLS', 'blue'), sid: $this->sessionId);
                 } else {
-                    $host = $results['directtls'][0]['target'];
-                    $port = $results['directtls'][0]['port'];
+                    $host = $results['directtls']['target'];
+                    $port = $results['directtls']['port'];
                     $directTLSSocket = true;
                     logOut(colorize('Picked DirectTLS', 'blue'), sid: $this->sessionId);
                 }
-            } elseif ($results['directtls'] !== false && $results['directtls'][0]['target'] !== '.') {
-                $host = $results['directtls'][0]['target'];
-                $port = $results['directtls'][0]['port'];
+            } elseif ($results['directtls']) {
+                $host = $results['directtls']['target'];
+                $port = $results['directtls']['port'];
                 $directTLSSocket = true;
                 logOut(colorize('Picked DirectTLS', 'blue'), sid: $this->sessionId);
-            } elseif ($results['starttls'] !== false && $results['starttls'][0]['target'] !== '.') {
-                $host = $results['starttls'][0]['target'];
-                $port = $results['starttls'][0]['port'];
+            } elseif ($results['starttls']) {
+                $host = $results['starttls']['target'];
+                $port = $results['starttls']['port'];
                 logOut(colorize('Picked STARTTLS', 'blue'), sid: $this->sessionId);
             } else {
                 // No SRV, we fallback to the default host
