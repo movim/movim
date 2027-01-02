@@ -31,6 +31,7 @@ class Rooms extends Base
         $this->registerEvent('disco_request_handle', 'onDiscoRequest');
 
         $this->registerEvent('muc_destroy_handle', 'onDestroyed', 'chat');
+        $this->registerEvent('muc_destroy_error', 'onDestroyError', 'chat');
 
         $this->registerEvent('chatstate', 'onChatState', 'chat');
         $this->registerEvent('message', 'onMessage');
@@ -152,6 +153,11 @@ class Rooms extends Base
         $this->rpc('Chat_ajaxGet');
 
         $this->toast($this->__('chatrooms.destroyed'));
+    }
+
+    public function onDestroyError(Packet $packet)
+    {
+        $this->toast($this->__('chatrooms.destroy_error'));
     }
 
     public function onConnected(Packet $packet)
