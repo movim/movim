@@ -89,7 +89,7 @@ class Conference
      */
     public function sendXMPP(?DOMDocument $dom = null)
     {
-        ($this->sendXMPP)($dom);
+        ($this->sendXMPP)(Utils::removeNamespace($dom));
     }
 
     public function xmppJoin()
@@ -104,9 +104,9 @@ class Conference
         $this->sendXMPP($this->generatePresence());
     }
 
-    public function xmppSetAdmin()
+    public function xmppSetMember()
     {
-        // We set the conference user admin in the room
+        // We change the conference user's affiliation to member in the room
         $dom = new DOMDocument('1.0', 'UTF-8');
         $iq = $dom->createElement('iq');
         $dom->appendChild($iq);
@@ -115,7 +115,7 @@ class Conference
         $iq->setAttribute('type', 'set');
         $iq->setAttribute('id', \generateKey());
 
-        $xml = $dom->importNode(Muc::changeAffiliations([$this->getSFUJid() => 'admin']), true);
+        $xml = $dom->importNode(Muc::changeAffiliations([$this->getSFUJid() => 'member']), true);
         $iq->appendChild($xml);
 
         $this->sendXMPP($dom);
@@ -207,12 +207,12 @@ class Conference
 
     private function generatePresence(): DOMDocument
     {
-        $presence = Utils::removeNamespace(Presence::maker(
+        $presence = Presence::maker(
             to: $this->getRoomJid(),
             from: $this->getSFUJid(),
             muc: true,
             withCaps: false
-        ));
+        );
 
         // Adding capabilities
 
