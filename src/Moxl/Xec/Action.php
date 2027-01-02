@@ -63,7 +63,7 @@ abstract class Action extends Payload
     final public function maybeReject(string $errorId): bool
     {
         if ($this->deferred) {
-            $this->deferred->reject($errorId);
+            $this->deferred->reject(new \Exception($errorId));
             return true;
         }
 

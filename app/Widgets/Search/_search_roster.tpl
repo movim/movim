@@ -3,6 +3,9 @@
         <div>
             <p>{$c->__('page.contacts')}</p>
         </div>
+        <span class="chip active" onclick="Search_ajaxInvite(); Drawer.clear();">
+            <i class="material-symbols">person_add</i> {$c->__('button.invite')}
+        </span>
     </li>
     {loop="$contacts"}
         <li
@@ -104,15 +107,21 @@
         </li>
     {/if}
 {else}
-    <ul class="list thick">
-        <li>
-            <span class="primary icon blue">
-                <i class="material-symbols">help</i>
-            </span>
-            <div>
-                <p>{$c->__('search.no_contacts_title')}</p>
-                <p>{$c->__('search.no_contacts_text')}</p>
-            </div>
-        </li>
-    </ul>
+    <li>
+        <span class="primary icon blue">
+            <i class="material-symbols">help</i>
+        </span>
+        <div>
+            <p>{$c->__('search.no_contacts_title')}</p>
+            <p>{$c->__('search.no_contacts_text')}</p>
+        </div>
+    </li>
+    <li class="active" onclick="Search_ajaxInvite(); Drawer.clear();">
+        <span class="primary icon gray">
+            <i class="material-symbols">person_add</i>
+        </span>
+        <div>
+            <p class="line">{$c->__('search.invite_title')}</p>
+        </div>
+    </li>
 {/if}

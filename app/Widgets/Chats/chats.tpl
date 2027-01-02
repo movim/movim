@@ -8,6 +8,9 @@
         {loop="$filters"}
             <span class="chip active" data-filter="{$value}" onclick="Chats.setFilter(this.dataset.filter)">{$c->__('chats_filter.' . $value)}</span>
         {/loop}
+        <span class="chip active invite" title="{$c->__('button.invite')}" onclick="Search_ajaxInvite()">
+            <i class="material-symbols">person_add</i>
+        </span>
     </li>
 </ul>
 <ul id="chats" class="list middle active">

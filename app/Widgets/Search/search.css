@@ -14,3 +14,12 @@
 #search ul#roster li.showall {
     margin-top: 1rem;
 }
+
+#search_invite .qrcode svg {
+    display: block;
+    width: 28rem;
+    max-width: 100%;
+    height: auto;
+    margin: 2rem auto;
+    border-radius: 1rem;
+}

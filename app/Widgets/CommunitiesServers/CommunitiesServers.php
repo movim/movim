@@ -43,8 +43,8 @@ class CommunitiesServers extends Base
                 $this->toast($this->__('communities.disco'));
                 $this->ajaxHttpGet();
                 $this->rpc('Dialog_ajaxClear');
-            }, function (string $errorid) {
-                if ($errorid == 'errorRemoteServerNotFound') {
+            }, function (\Exception $error) {
+                if ($error->getMessage() == 'errorRemoteServerNotFound') {
                     $this->toast($this->__('page.not_found'));
                     return;
                 }
